@@ -687,7 +687,7 @@ const BUILTIN = [
 ];
 
 // ---------- Settings ----------
-const APP_VERSION = '2026-12-02c (custom habit lists & quantity)';
+const APP_VERSION = '2026-12-03a (snacks with drinks)';
 const DEFAULTS = {voiceURI:'', voiceRate:1.0, voicePitch:1.0, manualMode:'auto', plan:null, theme:'auto', maxSpeed:8.0, guard:true, guardHr:158, guardSec:30, guardDrop:0.3, autoStop:true, voice:true, hook:'', key:'', msDist:500, msTime:600, msHalf:true, msRounds:true, msRecords:true, msSummary:true, lat:30.70, lon:76.72};
 let S = Object.assign({}, DEFAULTS, load('pt_settings', {}));
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -2642,6 +2642,13 @@ function habPresets(t){ const L = S.habLists && S.habLists[t]; return Array.isAr
 function habOccs(){ const L = S.habLists && S.habLists.occ; return Array.isArray(L) && L.length ? L : OCCASIONS; }
 function saveHabList(t, list){ S.habLists = {...(S.habLists || {}), [t]: list}; save('pt_settings', S); }
 const occLabel = k => ((habOccs().find(o => o[0] === k) || OCCASIONS.find(o => o[0] === k)) || [k, k])[1];
+// snacks eaten with drinks (multi-select, stays for the evening like the occasion); kind matters for digestion
+const SNACK_KIND = {grilled: 'Grilled / tandoori', fried: 'Fried', rich: 'Rich / gravy', light: 'Light'};
+const SNACKS_DEF = [['🍗 Chicken tikka / tandoori', 'grilled'], ['🍗 Chicken fry / chilli', 'fried'], ['🍖 Mutton', 'rich'], ['🐟 Fish tikka', 'grilled'], ['🐟 Fish fry', 'fried'],
+  ['🥚 Eggs', 'light'], ['🥗 Salad', 'light'], ['🥜 Peanuts / chana', 'light'], ['🧀 Paneer tikka', 'grilled'], ['🍟 Fries / pakora', 'fried']];
+function habSnacks(){ const L = S.habLists && S.habLists.snk; return Array.isArray(L) && L.length ? L : SNACKS_DEF; }
+const snackKind = l => ((habSnacks().find(s => s[0] === l) || SNACKS_DEF.find(s => s[0] === l)) || [l, 'light'])[1];
+const splitSnacks = v => String(v || '').split(' · ').map(x => x.trim()).filter(Boolean);
 // occasion + note stay selected while you keep logging (same evening); cleared after 6 h without a log
 function habCtx(){ const c = load('pt_hab_ctx', {}); return c.at && Date.now() - c.at < 6 * 3600e3 ? c : {occ: '', note: ''}; }                                       // ask about digestion after these
 function habGoals(){ const g = (S.goals && S.goals.habits) || {}; return {sugar: g.sugar ?? 25, junk: g.junk ?? 2, alc: g.alc ?? 7, afd: g.afd ?? 4}; }
@@ -2661,7 +2668,7 @@ function habStreak(rows){ rows = rows || habRows(); const g = habGoals(), first 
 let habType = 'alcohol', habHistType = 'alcohol', habHistRng = '2w', habWhen = null, habQty = 1, habEditing = null;
 function addHabit(e){
   e.id = newId('h'); e.updated_at = new Date().toISOString();
-  const cx = habCtx(); e.occasion = cx.occ || ''; e.notes = cx.note || e.notes || ''; save('pt_hab_ctx', {...cx, at: Date.now()});
+  const cx = habCtx(); e.snacks = e.type === 'alcohol' ? (cx.snacks || []).join(' · ') : ''; e.occasion = cx.occ || ''; e.notes = cx.note || e.notes || ''; save('pt_hab_ctx', {...cx, at: Date.now()});
   const all = load('pt_habits', []); all.push(e); save('pt_habits', all); Sync.enqueue({type: 'habit', data: e});
   const v = e.type === 'alcohol' ? `${e.value} std drink${e.value === 1 ? '' : 's'}` : e.type === 'sugar' ? `${e.value} g sugar` : `${e.value} serving${e.value === 1 ? '' : 's'}`;
   showBanner(`Saved ${e.item} (${v}).`); renderHabits(); renderSummary();
@@ -2704,9 +2711,10 @@ function renderHabits(){
       ${wk.kcal ? ` · alcohol ≈ ${Math.round(wk.kcal)} kcal this week` : ''}</div>
     <div class="note">Clean day = no alcohol, sugar within your limit, no junk. Limits are in Settings → Goals → Habits.</div>`;
   // ---- digestion question for fried / heavy / fast food (1 h – 3 days old, unanswered)
-  const ask = rows.filter(r => r.type === 'junk' && ASK_CATS.includes(r.cat) && !r.discomfort && r.date >= localDate(new Date(Date.now() - 3 * DAY))
+  const heavySnk = r => r.type === 'alcohol' && splitSnacks(r.snacks).some(s => ['fried', 'rich'].includes(snackKind(s)));
+  const ask = rows.filter(r => ((r.type === 'junk' && ASK_CATS.includes(r.cat)) || (heavySnk(r) && !rows.some(o => o.type === 'alcohol' && o.date === r.date && o.discomfort))) && !r.discomfort && r.date >= localDate(new Date(Date.now() - 3 * DAY))
     && Date.now() - new Date(r.date + 'T' + (r.time || '12:00') + ':00').getTime() > 3600e3).pop();
-  if(ask){ $('habAsk').style.display = ''; $('habAsk').innerHTML = `<div class="h3" style="margin:0">Any digestive discomfort after ${esc(ask.item.toLowerCase())}?</div>
+  if(ask){ $('habAsk').style.display = ''; $('habAsk').innerHTML = `<div class="h3" style="margin:0">Any digestive discomfort after ${ask.type === 'alcohol' ? 'drinks with ' + esc(splitSnacks(ask.snacks).map(s => s.replace(/^\S+\s/, '')).join(', ').toLowerCase()) : esc(ask.item.toLowerCase())}?</div>
       <div class="small">${fmtShort(ask.date)} ${esc(ask.time || '')}. Your answers show which foods your digestion handles.</div>
       <div class="row" style="gap:6px;margin-top:8px">${[['none', '🙂 None'], ['mild', '😕 Mild'], ['bad', '😣 Bad'], ['skip', 'Skip']].map(([k, l]) => `<button class="${k === 'skip' ? 'ghost' : ''} grow" data-ans="${k}" style="${k === 'skip' ? '' : 'background:var(--card2);color:var(--text)'}">${l}</button>`).join('')}</div>`;
     $('habAsk').querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const all = load('pt_habits', []), x = all.find(y => y.id === ask.id); if(!x) return;
@@ -2726,6 +2734,9 @@ function renderHabits(){
     <div class="occs">${OCC.map(([k, l]) => `<button data-occ="${esc(k)}" class="${habCtx().occ === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
     <div id="habEdOccBox"></div>
     <input id="habNote" placeholder="Note (optional), e.g. Rahul's birthday" value="${esc(habCtx().note || '')}" style="margin-top:6px">
+    ${habType === 'alcohol' ? `<div class="row" style="justify-content:space-between;align-items:baseline;margin-top:10px"><label style="margin:0">Snacks with the drinks <span class="small">(pick any · stays for the evening)</span></label><button class="ghost" id="habEdSnk" style="padding:3px 9px;font-size:12px">✎ Edit</button></div>
+    <div class="occs" id="habSnk">${habSnacks().map(([l, k]) => `<button data-snk="${esc(l)}" class="${(habCtx().snacks || []).includes(l) ? 'on' : ''}" title="${SNACK_KIND[k] || ''}">${esc(l)}</button>`).join('')}</div>
+    <div id="habEdSnkBox"></div>` : ''}
     <div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><div class="occs" id="habQty" style="margin:0"><span class="small" style="align-self:center;margin-right:2px">Quantity</span>${qtys.map(([v, l]) => `<button data-q="${v}" class="${habQty === v ? 'on' : ''}">× ${l}</button>`).join('')}</div>
       <button class="ghost" id="habEdList" style="padding:3px 9px;font-size:12px;white-space:nowrap">✎ Edit buttons</button></div>
     <div id="habEdListBox"></div>
@@ -2740,6 +2751,33 @@ function renderHabits(){
   $('habLog').querySelectorAll('[data-occ]').forEach(b => b.onclick = () => { const cx = habCtx(), occ = cx.occ === b.dataset.occ ? '' : b.dataset.occ;
     save('pt_hab_ctx', {...cx, occ, note: $('habNote').value, at: Date.now()}); $('habLog').querySelectorAll('[data-occ]').forEach(x => x.classList.toggle('on', x.dataset.occ === occ)); });
   $('habNote').oninput = () => save('pt_hab_ctx', {...habCtx(), note: $('habNote').value, at: Date.now()});
+  if($('habSnk')){
+    $('habSnk').querySelectorAll('[data-snk]').forEach(b => b.onclick = () => { const cx = habCtx(), cur = new Set(cx.snacks || []), l = b.dataset.snk;
+      cur.has(l) ? cur.delete(l) : cur.add(l); const snacks = [...cur];
+      save('pt_hab_ctx', {...cx, snacks, note: $('habNote').value, at: Date.now()}); b.classList.toggle('on', cur.has(l));
+      // snacks picked after the drinks were logged: add them to this evening's drink entries too
+      const since = Date.now() - 6 * 3600e3, all = load('pt_habits', []); let ch = 0;
+      all.forEach(x => { if(x.type === 'alcohol' && new Date(x.date + 'T' + (x.time || '20:00') + ':00').getTime() >= since){
+        const j = snacks.join(' · '); if(x.snacks !== j){ x.snacks = j; x.updated_at = new Date().toISOString(); Sync.enqueue({type: 'habit', data: x}); ch++; } } });
+      if(ch) save('pt_habits', all); });
+    $('habEdSnk').onclick = () => { const box = $('habEdSnkBox'); if(box.innerHTML){ box.innerHTML = ''; return; }
+      const list = habSnacks().map(([l, k]) => ({l, k}));
+      const draw = () => { box.innerHTML = `<div class="edbox"><div class="small" style="margin-bottom:4px">Snacks: edit, reorder (▲), delete (✕) or add. The type is used for the digestion check.</div>
+          ${list.map((x, i) => `<div class="edrow"><div class="edl"><input data-i="${i}" data-f="l" value="${esc(x.l)}" placeholder="e.g. 🦐 Prawns fry">
+            <select data-i="${i}" data-f="k">${Object.entries(SNACK_KIND).map(([k, v]) => `<option value="${k}" ${x.k === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+            <div class="edc"><button class="ghost" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="ghost" data-del="${i}">✕</button></div></div>`).join('')}
+          <div class="row" style="gap:6px;margin-top:8px"><button class="ghost grow" data-add>＋ Add</button><button class="ghost grow" data-reset>Reset to defaults</button></div>
+          <div class="row" style="gap:6px;margin-top:6px"><button class="ghost grow" data-cancel>Cancel</button><button class="primary grow" data-save>Save</button></div></div>`;
+        const read = () => box.querySelectorAll('[data-i]').forEach(el => { list[+el.dataset.i][el.dataset.f] = el.value; });
+        box.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { read(); const i = +b.dataset.up; [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); });
+        box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { read(); list.splice(+b.dataset.del, 1); draw(); });
+        box.querySelector('[data-add]').onclick = () => { read(); list.push({l: '', k: 'grilled'}); draw(); const ins = box.querySelectorAll('[data-f="l"]'); ins[ins.length - 1].focus(); };
+        box.querySelector('[data-reset]').onclick = () => { if(!confirm('Put back the built-in snack list?')) return; const L = {...(S.habLists || {})}; delete L.snk; S.habLists = L; save('pt_settings', S); renderHabits(); };
+        box.querySelector('[data-cancel]').onclick = () => { box.innerHTML = ''; };
+        box.querySelector('[data-save]').onclick = () => { read(); const out = list.filter(x => x.l.trim()).map(x => [x.l.trim(), x.k]);
+          if(!out.length) return showBanner('Keep at least one snack (or use Reset to defaults).'); saveHabList('snk', out); renderHabits(); showBanner('Snacks saved.'); }; };
+      draw(); };
+  }
   $('habQty').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { habQty = +b.dataset.q; $('habQty').querySelectorAll('[data-q]').forEach(x => x.classList.toggle('on', +x.dataset.q === habQty)); });
   const qn = (q, name) => q === 1 ? name : `${qtys.find(x => x[0] === q)?.[1] || q} × ${name}`;
   const logPreset = (p, w, q) => {
@@ -2798,7 +2836,7 @@ function renderHabits(){
   const L = rows.slice(0, 40);
   $('habList').innerHTML = L.length ? L.map(r => `<div class="hrow"><div style="font-size:20px">${HAB[r.type] ? HAB[r.type].icon : '•'}</div><div class="hx"><b>${esc(r.item)}</b>
       <div class="small">${fmtShort(r.date)} ${esc(r.time || '')} · ${r.type === 'alcohol' ? `${r.value} std${r.amount ? ` · ${r.amount} ml` : ''}` : r.type === 'sugar' ? `${r.value} g` : `${r.value} serv · ${JUNK_CAT[r.cat] || ''}`}
-      ${r.occasion ? `<span class="badge">${occLabel(r.occasion)}</span>` : ''}${r.notes && r.notes !== 'seconds' ? `<div class="small" style="font-style:italic">“${esc(r.notes)}”</div>` : ''}
+      ${r.occasion ? `<span class="badge">${occLabel(r.occasion)}</span>` : ''}${r.snacks ? `<div class="small">with ${esc(r.snacks)}</div>` : ''}${r.notes && r.notes !== 'seconds' ? `<div class="small" style="font-style:italic">“${esc(r.notes)}”</div>` : ''}
       ${r.discomfort && r.discomfort !== 'skip' ? `<span class="badge">${{none: '🙂 no discomfort', mild: '😕 mild', bad: '😣 bad'}[r.discomfort]}</span>` : ''}${r.hk === 'saved' ? '<span class="badge"> Health</span>' : ''}</div></div>
       <button class="ghost" style="padding:4px 10px" data-hedit="${esc(r.id)}">✎</button><button class="ghost" style="padding:4px 10px" data-hdel="${esc(r.id)}">✕</button></div>
       <div class="hedit" id="he_${esc(r.id)}" style="display:none"></div>`).join('') : '<div class="small">Nothing logged yet.</div>';
@@ -2806,11 +2844,13 @@ function renderHabits(){
   $('habList').querySelectorAll('[data-hedit]').forEach(b => b.onclick = () => { const id = b.dataset.hedit, box = $('he_' + id), r = load('pt_habits', []).find(x => x.id === id); if(!r) return;
     if(box.style.display !== 'none'){ box.style.display = 'none'; return; }
     box.style.display = ''; box.innerHTML = `<div class="occs">${habOccs().map(([k, l]) => `<button data-eo="${esc(k)}" class="${r.occasion === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
+      ${r.type === 'alcohol' ? `<div class="small" style="margin-top:6px">Snacks</div><div class="occs">${habSnacks().map(([l]) => `<button data-es="${esc(l)}" class="${splitSnacks(r.snacks).includes(l) ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>` : ''}
       <input class="heNote" placeholder="Note (optional)" value="${esc(r.notes && r.notes !== 'seconds' ? r.notes : '')}" style="margin-top:6px"><button class="primary heSave" style="width:100%;margin-top:6px">Save</button>`;
-    let occ = r.occasion || '';
+    let occ = r.occasion || ''; const sn = new Set(splitSnacks(r.snacks));
+    box.querySelectorAll('[data-es]').forEach(x => x.onclick = () => { sn.has(x.dataset.es) ? sn.delete(x.dataset.es) : sn.add(x.dataset.es); x.classList.toggle('on', sn.has(x.dataset.es)); });
     box.querySelectorAll('[data-eo]').forEach(x => x.onclick = () => { occ = occ === x.dataset.eo ? '' : x.dataset.eo; box.querySelectorAll('[data-eo]').forEach(y => y.classList.toggle('on', y.dataset.eo === occ)); });
     box.querySelector('.heSave').onclick = () => { const all = load('pt_habits', []), x = all.find(y => y.id === id); if(!x) return;
-      x.occasion = occ; x.notes = box.querySelector('.heNote').value.trim(); x.updated_at = new Date().toISOString(); save('pt_habits', all); Sync.enqueue({type: 'habit', data: x}); renderHabits(); }; });
+      x.occasion = occ; if(x.type === 'alcohol') x.snacks = [...sn].join(' · '); x.notes = box.querySelector('.heNote').value.trim(); x.updated_at = new Date().toISOString(); save('pt_habits', all); Sync.enqueue({type: 'habit', data: x}); renderHabits(); }; });
   bindTips('#tab-habits');
 }
 function renderHabHist(rows, g){
@@ -2862,6 +2902,14 @@ function renderHabInsights(rows, g){
   if(sess.length){ const withFood = sess.filter(s => s.junk || s.sugar), dj = sess.reduce((a, s) => a + s.junk, 0), dsg = sess.reduce((a, s) => a + s.sugar, 0);
     const dryDays = Math.max(1, 90 - drinkD.length), otherJunk = rows.filter(r => r.type === 'junk' && r.date >= since && !drinkD.includes(r.date)).reduce((a, r) => a + r.value, 0);
     out.push(`<b>🍺 → 🍟🍬 Drinks and food</b>: on <b>${withFood.length} of ${sess.length}</b> drinking day${sess.length === 1 ? '' : 's'} you also had junk or sweets within 6 h of the first drink (avg ${f1(dj / sess.length)} junk servings and ${Math.round(dsg / sess.length)} g sugar per drinking day${otherJunk ? `, vs ${f1(otherJunk / dryDays * 1)} junk servings on other days` : ''}).`); }
+  // 2a) snacks with drinks
+  const snDays = {}; drinkD.forEach(d => { const s = new Set(); rows.filter(r => r.type === 'alcohol' && r.date === d).forEach(r => splitSnacks(r.snacks).forEach(x => s.add(x))); snDays[d] = s; });
+  const withSn = drinkD.filter(d => snDays[d].size);
+  if(withSn.length){ const cnt = {}; withSn.forEach(d => snDays[d].forEach(x => cnt[x] = (cnt[x] || 0) + 1));
+    const friedD = withSn.filter(d => [...snDays[d]].some(x => snackKind(x) === 'fried')).length, lightOnly = withSn.filter(d => [...snDays[d]].every(x => ['light', 'grilled'].includes(snackKind(x)))).length;
+    const dig = rows.filter(r => r.type === 'alcohol' && ['none', 'mild', 'bad'].includes(r.discomfort) && r.snacks);
+    out.push(`<b>🍗 Snacks with drinks</b> (${withSn.length} of ${drinkD.length} drinking days logged): ${Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${esc(k)} ×${n}`).join(' · ')}` +
+      `<div class="small" style="margin-top:2px">Fried snacks on ${friedD} day${friedD === 1 ? '' : 's'} · only grilled/light snacks on ${lightOnly}${dig.length ? ` · discomfort after ${dig.filter(r => r.discomfort !== 'none').length} of ${dig.length} heavy-snack evenings` : ''}</div>`); }
   // 2b) occasions: why it happened
   const occRows = rows.filter(r => r.occasion && r.date >= since);
   if(occRows.length){ const lines = Object.keys(HAB).map(t => { const by = {}; occRows.filter(r => r.type === t).forEach(r => { const k = r.occasion; by[k] = by[k] || new Set(); by[k].add(r.date); });
