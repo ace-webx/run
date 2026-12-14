@@ -166,6 +166,37 @@
   .hbox .hv{font-size:22px;font-weight:700;margin-top:2px}
   .hbox .hv small{font-size:12px;color:var(--muted);font-weight:600}
   .hbox .hd{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .lfcard{padding:12px}
+  .wpwarn{background:var(--banner-bg);border:1px solid var(--banner-line);color:var(--warn);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;gap:4px}
+  .wpok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-text);border-radius:12px;padding:8px 10px;font-size:12.5px}
+  .wpday{border-top:1px solid var(--line);padding:10px 0}.wpday.today b{color:var(--accent)}
+  .wpitem{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--card2);border-radius:10px;padding:6px 8px;margin-top:6px;font-size:14px}
+  .wppick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.wppick .small{width:100%}
+  .lfiv{border-radius:14px;padding:12px 14px;margin-top:8px;background:var(--card2);color:var(--muted)}
+  .lfiv.work{background:rgba(213,81,129,.14);color:var(--s5)} .lfiv.rest{background:rgba(57,135,229,.14);color:var(--s1)} .lfiv.warm,.lfiv.cool{background:rgba(25,158,112,.14);color:var(--s3)}
+  .lfivt{font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--text)}
+  .lfcnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:6px}
+  .lfcnt label{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);background:var(--card2);border-radius:10px;padding:4px 4px 6px}
+  .lfcnt label.on{outline:2px solid var(--s5);color:var(--s5)}
+  .lfcnt input{text-align:center;font-size:18px;font-weight:700;padding:6px 2px;margin-top:2px;background:var(--card)}
+  .lftot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;background:var(--card2);border-radius:12px;padding:10px 12px;margin:4px 0 8px}
+  .lftot .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .lfdots{display:flex;gap:4px;margin-top:8px}.lfdots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.lfdots i.d{background:currentColor}.lfdots i.c{background:currentColor;opacity:.45}
+  .lfhead{display:flex;gap:6px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.3px}
+  .lfset{display:flex;gap:6px;align-items:center;margin-top:6px}
+  .lfset .lfn{width:30px;flex-shrink:0;text-align:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--card2);border-radius:8px;padding:9px 0}
+  .lfset.drop .lfn{color:var(--bad)}
+  .lfset input.lfi{flex:1;min-width:0;padding:9px 8px;text-align:center;font-size:16px;font-weight:600}
+  .lfset.done input.lfi{background:var(--ok-bg);border-color:var(--ok-line)}
+  .lfok{width:44px;height:40px;flex-shrink:0;padding:0;border:2px solid var(--line);background:transparent;font-size:18px;color:var(--good)}
+  .lfset.done .lfok{background:var(--good);border-color:var(--good);color:var(--bg)}
+  .lfx{width:28px;flex-shrink:0;padding:6px 0;background:transparent;color:var(--muted);font-size:12px}
+  .lfsm{padding:6px 9px;font-size:12.5px}
+  .lfsm.on{background:var(--s6);color:#fff;border-color:var(--s6)}
+  .lfsug{font-size:12.5px;background:var(--card2);border-radius:10px;padding:7px 10px;margin:8px 0 2px}
+  .lfsug.up{background:var(--ok-bg);color:var(--ok-text)}
+  .lfnote{margin-top:8px;font-size:13px;padding:8px 10px}
+  .lfrest{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:10px}
   .hbar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
   .hbar i{display:block;height:100%;border-radius:3px}
   .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -195,6 +226,7 @@
   .stk .u{font-size:12px;font-weight:600;color:var(--muted)}
   .stk .l{font-size:12.5px;font-weight:600;margin-top:4px}
   .stk .b{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+  .hsec-off{display:none !important}
   .sumrow{display:flex;align-items:center;gap:16px}
   .sumrings{flex:0 0 132px}
   .sumleg{flex:1;min-width:0}
@@ -289,20 +321,24 @@
 <div class="tab on" id="tab-home">
   <div class="hello"><div class="small" id="homeDate"></div><h2 id="homeHello">Summary</h2></div>
   <div class="banner" id="expiryBanner" style="display:none"></div>
-  <div class="card" id="sumCard"></div>
-  <div class="card" id="streakCard" style="display:none"></div>
-  <div class="card" id="todoCard"></div>
-  <div class="card" id="suppCard" style="display:none"></div>
-  <div class="sumtiles" id="sumTiles"></div>
-  <div class="card" id="hkCard" style="display:none"></div>
-  <div class="card" id="readyCard" style="display:none"></div>
-  <div class="card" id="coachCard" style="display:none"></div>
-  <div class="card" id="todayCard"></div>
-  <div class="card"><div class="h3">This week</div><div id="weekProg"></div></div>
-  <div class="card"><div class="h3">Kilometres</div><div id="homeKm"></div><div id="homeKmLegend" class="legend"></div><div id="homeKmChart"></div></div>
-  <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">Trends</div><span class="small">Last 4 weeks vs the 8 before</span></div><div class="trends" id="homeTrends"></div></div>
-  <div class="card"><div class="h3">Heart rate at your run speed</div><div class="small">Lower = fitter. Continuous treadmill runs.</div><div id="trendLegendH" class="legend"></div><div id="homeTrendChart"></div></div>
-  <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">Recent sessions</div><button class="ghost" style="padding:6px 10px" data-goto="reports">See all</button></div><div id="homeRecent"></div></div>
+  <div class="card" id="sumCard" data-sec="rings"></div>
+  <div class="card" id="fuelCard" data-sec="fuel"></div>
+  <div class="card" id="liftCard" data-sec="lift"></div>
+  <div class="card" id="streakCard" data-sec="streaks" style="display:none"></div>
+  <div class="card" id="todoCard" data-sec="todos"></div>
+  <div class="card" id="suppCard" data-sec="supps" style="display:none"></div>
+  <div class="sumtiles" id="sumTiles" data-sec="tiles"></div>
+  <div class="card" id="hkCard" data-sec="watch" style="display:none"></div>
+  <div class="card" id="readyCard" data-sec="ready" style="display:none"></div>
+  <div class="card" id="coachCard" data-sec="coach" style="display:none"></div>
+  <div class="card" id="todayCard" data-sec="today"></div>
+  <div class="card" data-sec="week"><div class="h3">This week</div><div id="weekProg"></div></div>
+  <div class="card" data-sec="k5" id="k5Card"></div>
+  <div class="card" data-sec="km"><div class="h3">Kilometres</div><div id="homeKm"></div><div id="homeKmLegend" class="legend"></div><div id="homeKmChart"></div></div>
+  <div class="card" data-sec="trends"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">Trends</div><span class="small">Last 4 weeks vs the 8 before</span></div><div class="trends" id="homeTrends"></div></div>
+  <div class="card" data-sec="hr"><div class="h3">Heart rate at your run speed</div><div class="small">Lower = fitter. Continuous treadmill runs.</div><div id="trendLegendH" class="legend"></div><div id="homeTrendChart"></div></div>
+  <div class="card" data-sec="recent"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">Recent sessions</div><button class="ghost" style="padding:6px 10px" data-goto="reports">See all</button></div><div id="homeRecent"></div></div>
+  <button class="ghost" id="editHomeBtn" style="width:100%;margin:4px 0 16px">✎ Customise Home</button>
 </div>
 
 <!-- LABS (opened from the Home tile) -->
@@ -313,6 +349,26 @@
   <div class="card" id="labDetail" style="display:none"></div>
   <div class="card" id="labAll"></div>
   <div class="card" id="labAdd"></div>
+</div>
+
+<!-- STRENGTH (opened from the Home card) -->
+<div class="tab" id="tab-lift">
+  <div class="row" style="align-items:center;gap:10px;margin:6px 0 12px"><button class="ghost" id="liftBack" style="padding:6px 12px">‹ Home</button><h2 style="margin:0">Strength</h2></div>
+  <div class="card" id="lfTop"></div>
+  <div id="lfWork" style="display:none"></div>
+  <div class="card" id="lfWeek"></div>
+  <div class="card" id="lfSkipC" style="display:none"></div>
+  <div class="card" id="lfProg"></div>
+  <div class="card" id="lfHist"></div>
+  <div class="card"><details><summary class="h3" style="cursor:pointer">Settings & import from LiftLog</summary>
+    <div class="fgrid" style="margin-top:10px"><label class="small">Rest between sets (s)<input id="lfRestIn" type="number" inputmode="numeric" min="15" max="600"></label>
+      <label class="small">Weight step when progressing (kg)<input id="lfIncIn" type="number" inputmode="decimal" step="0.5" min="0.5" max="10"></label></div>
+    <div class="small" style="margin-top:12px">Skipping finisher: add Skipping at the end of these workouts</div><div class="seg" id="lfFin" style="margin-top:6px"></div>
+    <div class="small" style="margin-top:6px">Rest per exercise: tap the ⏱ button on an exercise during a workout (skipping defaults to 30 s).</div>
+    <div class="small" style="margin-top:12px">Import your LiftLog history: paste LiftLog's Apps Script URL (LiftLog → Settings → Step 2), or paste the JSON from the <b>FullBackup</b> tab's DataJSON cell. Run <b>Backup Everything</b> in LiftLog first so the backup is current. Safe to run again: workouts already imported are skipped.</div>
+    <textarea id="lfImpIn" rows="2" style="width:100%;margin-top:8px;min-height:60px" placeholder="https://script.google.com/macros/s/…/exec"></textarea>
+    <button class="primary" id="lfImpGo" style="width:100%;margin-top:8px">Import from LiftLog</button><div class="small" id="lfImpSt" style="margin-top:6px"></div>
+  </details></div>
 </div>
 
 <!-- HABITS (opened from the Home tile) -->
@@ -328,6 +384,10 @@
 
 <!-- WORKOUTS -->
 <div class="tab" id="tab-workouts">
+  <div class="sxseg" id="libSeg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 4px"><button data-lib="plan">📅 Plan</button><button data-lib="treadmill" class="on">🏃 Tread</button><button data-lib="strength">💪 Strength</button><button data-lib="skipping">❤️ Skip</button></div>
+  <div id="libPlan" class="card" style="display:none"></div>
+  <div id="libStrength" style="display:none"></div>
+  <div id="libSkip" style="display:none"></div>
   <div id="wkListView">
     <button class="primary" id="btnNewWk" style="width:100%;margin:10px 0">＋ New workout</button>
     <div class="card"><div class="h3">My workouts</div><div id="wkCustomList"></div></div>
@@ -393,7 +453,7 @@
     <button class="ghost grow" id="btnSkip">Skip step ⏭</button>
     <button class="ghost grow" id="btnEndWk">End workout</button>
   </div>
-  <div class="note">📱 Keep this screen open: iPhone pauses web apps while you use other apps, so speed changes can't be sent then. If you do switch away, the app catches up when you return.</div>
+  <div class="note" id="bgNote">📱 Keep this screen open: iPhone pauses web apps while you use other apps, so speed changes can't be sent then. If you do switch away, the app catches up when you return.</div>
 </div>
 
 <!-- LIVE METRICS -->
@@ -508,6 +568,11 @@
 
 
 <div class="tab" id="tab-settings">
+  <div class="card" id="homeSetCard">
+    <h3 style="margin:0">Home screen</h3>
+    <div class="small">Choose what Home shows and in which order.</div>
+    <div id="homeEditor"></div>
+  </div>
   <div class="card" id="suppSetCard">
     <h3 style="margin:0">Supplements</h3>
     <div class="small">Your daily checklist on Home, with reminders. Set a phase and a review date so nothing runs longer than planned.</div>
@@ -571,6 +636,7 @@
     <label>Apps Script Web App URL</label><input id="sHook" placeholder="https://script.google.com/macros/s/.../exec">
     <label>Secret key</label><input id="sKey" type="password" placeholder="Same as KEY in the Apps Script" autocomplete="off">
     <button class="ghost" id="btnSyncNow" style="margin-top:8px">Save &amp; sync now</button>
+    <div id="bkStatus" class="small" style="margin-top:10px"></div>
   </div>
   <div class="card">
     <button class="blue" id="btnSaveSettings" style="width:100%">Save settings</button>
@@ -717,11 +783,12 @@ const BUILTIN = [
 ];
 
 // ---------- Settings ----------
-const APP_VERSION = '2026-12-08c (Outdo · Better than yesterday)';
+const APP_VERSION = '2026-12-14k (weekly plan)';
 const DEFAULTS = {voiceURI:'', voiceRate:1.0, voicePitch:1.0, manualMode:'auto', plan:null, theme:'auto', maxSpeed:8.0, guard:true, guardHr:158, guardSec:30, guardDrop:0.3, autoStop:true, voice:true, hook:'', key:'', msDist:500, msTime:600, msHalf:true, msRounds:true, msRecords:true, msSummary:true, lat:30.70, lon:76.72};
 let S = Object.assign({}, DEFAULTS, load('pt_settings', {}));
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
-function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  if(typeof BACKUP_KEYS !== 'undefined' && BACKUP_KEYS.includes(k)) scheduleBackup(); }
 
 // ---------- Live state ----------
 const st = {
@@ -966,7 +1033,8 @@ async function startWorkout(wk){
   if(wk.locked && !confirm('This one is Phase 3 and not unlocked in your plan yet (earliest early December). Start anyway?')) return;
   unlockAudio(); keepAwake(true);
   nativeStepKm = {};
-  Object.assign(W, {active:true, wk, steps:flattenSteps(wk.steps), idx:0, msCfg:null, stepSec:0, stepDist:0, stepLog:[], warned:false, override:null, guardSec:0, stepdowns:0, done:false});
+  if(waterRem().skipWorkout){ const est = flattenSteps(wk.steps).reduce((a, x) => a + (x.kind === 'dist' ? x.value * 600 : x.value), 0); planWaterReminders(Date.now() + (est + 600) * 1000); }
+  Object.assign(W, {active:true, wk, steps:flattenSteps(wk.steps), idx:0, msCfg:null, stepSec:0, stepDist:0, stepLog:[], warned:false, override:null, guardSec:0, stepdowns:0, done:false, workSec:0, tmBase:null, resumedAt:0, wasResumed:false, nativeTotals:null});
   clearLive();
   resetSession();
   W.stepStartDist = curDist();
@@ -1006,7 +1074,7 @@ function workoutTick(dt){
   if(!W.active || W.done) return;
   const step = W.steps[W.idx];
   const moving = st.speed > 0.3;
-  W.stepSec += dt;
+  W.stepSec += dt; W.workSec = (W.workSec || 0) + dt;
   const rem = stepRemainingSec(step);
   const next = W.steps[W.idx + 1];
 
@@ -1136,9 +1204,16 @@ const MS = {                                          // page-side tracker (Blue
 };
 // The native side counts the whole workout (time, distance, kcal) even while the page is frozen or reloaded.
 function noteNativeTotals(s){ if(s && s.hasTotals && s.sessionSec > 0) W.nativeTotals = {sec: s.sessionSec, m: s.sessionM, kcal: s.sessionKcal, at: Date.now()}; }
-function applyNativeTotals(){
+// The page trusts the treadmill's own clock while it has it. The native totals are only a backup for when the page
+// lost track: it was reloaded mid-workout, or it never got the treadmill's clock.
+// TIME shown and saved: during a planned workout it is the workout's own clock (the same seconds that move the steps,
+// which match the treadmill console); otherwise the belt time.
+function sessSec(){ return (W.active || W.ending) && W.workSec > 0 ? W.workSec : st.beltSec; }
+function pageLostTrack(){ return !st.hadClock; }   // only when the treadmill's own clock never reached the page this session (its counter is the truth)
+function applyNativeTotals(force){
   const nt = W.nativeTotals; if(!NATIVE || !nt) return;
-  if(nt.sec > st.beltSec + 5){ log(`Using the native clock: ${mmss(nt.sec)} (page had ${mmss(st.beltSec)})`); st.beltSec = nt.sec; }
+  if(!force && !pageLostTrack()) return;
+  if(nt.sec > st.beltSec + 20){ log(`Using the native clock: ${mmss(nt.sec)} (page had ${mmss(st.beltSec)})`); st.beltSec = nt.sec; }
   if(nt.m / 1000 > sessionDistKm() + 0.03){ log(`Using native distance: ${(nt.m / 1000).toFixed(2)} km (page had ${sessionDistKm().toFixed(2)})`);
     if(st.distance != null) st.distAtStart = st.distance - nt.m; else st.ownDist = nt.m; }
   if(nt.kcal > 0 && st.kcal != null && st.kcalAtStart != null && nt.kcal > st.kcal - st.kcalAtStart + 2) st.kcalAtStart = st.kcal - nt.kcal;
@@ -1147,8 +1222,9 @@ let nativeStepKm = {};
 async function syncFromNative(){
   if(!NATIVE || !W.active || W.done) return;
   let s; try{ s = await TM.call('status'); }catch(e){ return; }
-  noteNativeTotals(s);
+  noteNativeTotals(s); applyNativeTotals();
   if(!W.active || W.done) return;
+  const trust = s.done || pageLostTrack();
   const posOf = (i, sec) => W.steps.slice(0, i).reduce((a, x) => a + (x.kind === 'dist' ? 0 : x.value), 0) + sec;
   const total = posOf(W.steps.length, 0), mine = posOf(W.idx, W.stepSec);
   // the native side measured each finished step with the treadmill's own distance: prefer that over our estimate
@@ -1160,6 +1236,7 @@ async function syncFromNative(){
   if(theirs == null) return;
   const delta = theirs - mine;
   if(s.done && s.spokeSummary) W.nativeDone = true;
+  if(!trust){ if(Math.abs(delta) > 5) log(`Native runner differs by ${Math.round(delta)}s: following the treadmill's clock`); return; }
   if(delta > 2){ log(`Native runner is ${Math.round(delta)}s ahead${s.done ? ' (workout finished)' : ''}: catching up`); catchUp(delta + (s.done ? 1 : 0), true); }
 }
 function logStep(){                                 // record time + distance of the step just finished (or ended early)
@@ -1183,11 +1260,14 @@ function finishWorkout(manual){
   if(!W.active) return;
   applyNativeTotals();
   if(W.idx < W.steps.length) logStep();             // ended early: keep the partial step
-  W.done = true; W.active = false; syncNative();
+  W.ending = true; W.done = true; W.active = false; syncNative();
+  setTimeout(() => planWaterReminders(), 2000);
+  if(window.startBackgroundWork) setTimeout(window.startBackgroundWork, 5000);
   if(manual) speak('Workout ended');
-  else if(!W.nativeDone){ const cfg = W.msCfg || (W.msCfg = buildMilestones()); speak(summaryText(sessionDistKm(), st.beltSec, cfg)); }   // the native side already said it if it finished in the background
+  else if(!W.nativeDone){ const cfg = W.msCfg || (W.msCfg = buildMilestones()); speak(summaryText(sessionDistKm(), sessSec(), cfg)); }   // the native side already said it if it finished in the background
   if(S.autoStop || manual) stopBelt();
   endSession(W.wk.name);
+  W.ending = false;
   clearLive();
   document.getElementById('wkCard').style.display = 'none';
   keepAwake(false);
@@ -1195,7 +1275,7 @@ function finishWorkout(manual){
 
 // ---------- Session stats & history ----------
 function resetSession(){
-  Object.assign(st, {elOffset:null, lastEl:null, beltSec:0, ownDist:0, runSec:0, runDist:0, zoneSec:[0,0,0,0,0], hrSum:0, hrN:0, hrMax:0, sessionStarted:true, sessionStartAt:new Date(), distAtStart: st.distance, kcalAtStart: st.kcal});
+  Object.assign(st, {elOffset:null, lastEl:null, hadClock:false, tmAcc:0, tmSegStart:null, tmLast:null, beltSec:0, ownDist:0, runSec:0, runDist:0, zoneSec:[0,0,0,0,0], hrSum:0, hrN:0, hrMax:0, sessionStarted:true, sessionStartAt:new Date(), distAtStart: st.distance, kcalAtStart: st.kcal});
 }
 function sessionKcal(){
   if(st.kcal == null) return null;
@@ -1214,9 +1294,9 @@ function buildSession(name){
     date: localDate(st.sessionStartAt),
     time: st.sessionStartAt.toTimeString().slice(0,5), started_at: st.sessionStartAt.toISOString(),
     workout: name, source: 'app',
-    duration_min: mins(st.beltSec),
+    duration_min: mins(sessSec()),
     distance_km: +sessionDistKm().toFixed(2),
-    avg_speed: +(sessionDistKm() / (st.beltSec/3600) || 0).toFixed(2),
+    avg_speed: +(sessionDistKm() / (sessSec()/3600) || 0).toFixed(2),
     run_speed: st.runSec > 30 ? +(st.runDist / st.runSec * 3.6).toFixed(1) : '',
     run_min: mins(st.runSec),
     avg_hr: hasHr ? Math.round(st.hrSum/st.hrN) : '',
@@ -1573,6 +1653,45 @@ async function readJson(res){
   try{ return JSON.parse(t); }
   catch(e){ log('Sheet replied with non-JSON:', t.slice(0, 160)); throw new Error(/<html|<!DOCTYPE/i.test(t) ? 'the script returned a web page instead of data (not deployed as "Anyone", or a script error)' : 'unexpected reply'); }
 }
+// ---------- Settings backup to the Sheet (supplements, goals, custom lists, reminders, overrides) ----------
+// Connection details (Script URL + key) stay on this device only; you type those on a new install, then everything else comes back.
+const BACKUP_KEYS = ['pt_settings', 'pt_ready_log', 'pt_steps_ign', 'pt_todo_snooze', 'pt_habits_start', 'pt_supp_log'];
+let bkTimer = null;
+function scheduleBackup(){ clearTimeout(bkTimer); bkTimer = setTimeout(runBackup, 8000); }
+function bkValue(k){ let v = load(k, null); if(v == null) return null;
+  if(k === 'pt_settings'){ v = {...v}; delete v.hook; delete v.key; }
+  if(k === 'pt_supp_log'){ const cut = localDate(new Date(Date.now() - 400 * DAY)); v = Object.fromEntries(Object.entries(v).filter(([d]) => d >= cut)); }
+  return JSON.stringify(v); }
+function runBackup(){
+  if(!Sync.configured()) return; const sent = load('pt_bk_sent', {}); let n = 0;
+  BACKUP_KEYS.forEach(k => { const v = bkValue(k); if(v == null || sent[k] === v.length + ':' + v.slice(0, 40) + v.slice(-40)) return;
+    Sync.enqueue({type: 'setting', data: {id: k, value: v, updated_at: new Date().toISOString()}}); sent[k] = v.length + ':' + v.slice(0, 40) + v.slice(-40); n++; });
+  if(n){ localStorage.setItem('pt_bk_sent', JSON.stringify(sent)); localStorage.setItem('pt_bk_at', JSON.stringify(Date.now())); renderBackupStatus(); }
+}
+function applyRestore(rows){
+  rows.forEach(r => { if(!BACKUP_KEYS.includes(r.id)) return; let v; try{ v = JSON.parse(String(r.value)); }catch(e){ return; }
+    if(r.id === 'pt_settings') v = {...v, hook: S.hook, key: S.key};                 // keep this device's connection
+    localStorage.setItem(r.id, JSON.stringify(v)); });
+  localStorage.setItem('pt_bk_restored', JSON.stringify(Date.now())); localStorage.setItem('pt_bk_sent', '{}');
+}
+function localLooksFresh(){ return !load('pt_bk_at', 0) && !load('pt_bk_restored', 0) && !S.supps && !S.goals && !S.habLists; }
+function handleRemoteSettings(rows){
+  if(!rows || !rows.length) return; const at = Math.max(...rows.map(r => Date.parse(r.updated_at) || 0));
+  localStorage.setItem('pt_bk_remote', JSON.stringify({at, rows}));
+  if(localLooksFresh()){ applyRestore(rows); showBanner('Restored your settings from the Sheet (supplements, goals, lists, reminders). Reloading…'); setTimeout(() => location.reload(), 1500); return; }
+  renderBackupStatus();
+}
+function renderBackupStatus(){
+  const el = $('bkStatus'); if(!el) return; const at = load('pt_bk_at', 0), rem = load('pt_bk_remote', null);
+  const f = t => new Date(t).toLocaleString('en-IN', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
+  el.innerHTML = Sync.configured() ? `🗂️ Settings backup: ${at ? 'last saved ' + f(at) : 'not yet saved'}${rem && rem.at ? ` · Sheet copy from ${f(rem.at)}` : ''}.
+      Supplements, goals, custom lists, reminders and overrides are backed up automatically; your Script URL and key stay on this phone.
+      ${rem && rem.rows && rem.rows.length ? '<br><button class="ghost" id="bkRestore" style="margin-top:6px;padding:5px 10px">Restore settings from Sheet</button>' : ''} <button class="ghost" id="bkNow" style="margin-top:6px;padding:5px 10px">Back up now</button>`
+    : '🗂️ Settings backup starts once the Google Sheet is connected.';
+  if($('bkNow')) $('bkNow').onclick = () => { localStorage.setItem('pt_bk_sent', '{}'); runBackup(); Sync.flush && Sync.flush(); showBanner('Settings backed up.'); };
+  if($('bkRestore')) $('bkRestore').onclick = () => { if(!confirm('Replace this phone\'s settings (supplements, goals, lists, reminders) with the copy saved in the Sheet?')) return;
+    applyRestore(rem.rows); showBanner('Settings restored. Reloading…'); setTimeout(() => location.reload(), 1200); };
+}
 const Sync = {
   busy: false,
   configured(){ return !!(S.hook && S.key); },
@@ -1617,6 +1736,7 @@ const Sync = {
       let nus = (d.nutrition || []).map(t => ({...t, id: String(t.id), date: String(t.date)}));
       let hbs = (d.habits || []).map(t => ({...t, id: String(t.id), date: String(t.date), time: String(t.time || '')}));
       let sts = (d.steps || []).map(t => ({...t, id: String(t.id), date: String(t.date)}));
+      let lfs = (d.lifts || []).map(r => { try{ const o = JSON.parse(r.data_json); o.id = String(r.id); return o; }catch(e){ return null; } }).filter(Boolean);
       const q = this.queue();
       for(const op of q){
         if(op.type === 'workout'){ ws = ws.filter(w => w.id !== op.data.id); ws.push(op.data); }
@@ -1635,11 +1755,15 @@ const Sync = {
         if(op.type === 'deleteHabit') hbs = hbs.filter(t => t.id !== op.id);
         if(op.type === 'deleteStrength') ts = ts.filter(t => t.id !== op.id);
         if(op.type === 'steps'){ sts = sts.filter(t => t.id !== op.data.id); sts.push(op.data); }
+        if(op.type === 'lift'){ lfs = lfs.filter(t => t.id !== op.data.id); try{ lfs.push(JSON.parse(op.data.data_json)); }catch(e){} }
+        if(op.type === 'deleteLift') lfs = lfs.filter(t => t.id !== op.id);
       }
       save('pt_custom', ws); save('pt_history', sortSessions(ss));
+      if(Array.isArray(d.lifts)) save('pt_lifts', lfs);
       if(d.body) save('pt_body', bs);
       if(d.strength) save('pt_strength', ts);
       if(d.todos && d.todos.length) save('pt_todos', tds);
+      if(d.settings) handleRemoteSettings(d.settings.map(r => ({...r, id: String(r.id)})));
       if(d.labs && d.labs.length){ save('pt_labs', lbs); save('pt_labs_seeded', 1); }
       if(d.cardio && d.cardio.length){ const loc = load('pt_cardio', []); loc.forEach(l => { if(!cas.some(x => x.date === String(l.date))) cas.push(l); }); save('pt_cardio', cas);
         if(!load('pt_vo2', []).length) save('pt_vo2', cas.filter(x => x.vo2 !== '' && x.vo2 != null).map(x => ({t: parseD(x.date).getTime() + 12 * 3600e3, v: +x.vo2}))); }
@@ -1671,7 +1795,7 @@ function accountGap(sec, running){
   st.beltSec += sec; st.ownDist += st.speed / 3.6 * sec;
   if(running){ st.runSec += sec; st.runDist += st.speed / 3.6 * sec; }
 }
-function catchUp(gap, paused = true){
+function catchUp(gap, paused = true, noBelt = false){
   if(!(gap > 1)) return;
   log((paused ? 'Page was paused for ' : 'Treadmill timer jumped ') + Math.round(gap) + 's, catching up');
   const startIdx = W.idx; let left = gap;
@@ -1680,12 +1804,12 @@ function catchUp(gap, paused = true){
       const step = W.steps[W.idx];
       if(step.kind === 'dist') break;              // distance steps follow the treadmill's own distance counter
       const use = Math.min(left, step.value - W.stepSec);
-      accountGap(use, step.mode === 'run'); W.stepSec += use; left -= use;
+      if(!noBelt) accountGap(use, step.mode === 'run'); W.stepSec += use; W.workSec = (W.workSec || 0) + use; left -= use;
       if(st.speed > 0.3) W.stepDist = (W.stepDist || 0) + st.speed / 3.6 * use;
       if(W.stepSec >= step.value - 0.01){ logStep(); W.idx++; W.stepSec = 0; W.stepDist = 0; W.warned = false; W.override = null; W.guardSec = 0; W.stepStartDist = curDist(); }
     }
   }
-  if(left > 0.5) accountGap(left, isRunningNow());
+  if(left > 0.5 && !noBelt) accountGap(left, isRunningNow());
   if(!W.active) return;
   if(W.idx >= W.steps.length){
     if(paused) showBanner(NATIVE ? 'The workout finished while the app was in the background. Review and save it.' : `iPhone paused the app for ${mmss(gap)} while you were in another app. The workout finished in the meantime, so it has been ended and saved.`);
@@ -1726,10 +1850,10 @@ function saveLive(){
   save('pt_live', {
     savedAt: Date.now(),
     wk: W.active ? {name: W.wk.name, steps: W.steps} : null,
-    idx: W.idx, stepSec: W.stepSec, stepStartDist: W.stepStartDist, override: W.override, stepdowns: W.stepdowns, stepDist: W.stepDist || 0, stepLog: W.stepLog || [],
+    idx: W.idx, stepSec: W.stepSec, workSec: W.workSec || 0, tmBase: W.tmBase, tmAcc: st.tmAcc || 0, tmSegStart: st.tmSegStart, tmLast: st.tmLast, stepStartDist: W.stepStartDist, override: W.override, stepdowns: W.stepdowns, stepDist: W.stepDist || 0, stepLog: W.stepLog || [],
     beltSec: st.beltSec, ownDist: st.ownDist, runSec: st.runSec, runDist: st.runDist, zoneSec: st.zoneSec, hrSum: st.hrSum, hrN: st.hrN, hrMax: st.hrMax,
     sessionStartAt: st.sessionStartAt, distAtStart: st.distAtStart, kcalAtStart: st.kcalAtStart,
-    tmDist: st.distance, tmKcal: st.kcal, tmElapsed: st.elapsed,
+    tmDist: st.distance, tmKcal: st.kcal, tmElapsed: st.elapsed, elOffset: st.elOffset,
   });
 }
 function clearLive(){ try{ localStorage.removeItem('pt_live'); }catch(e){} pendingSnap = null; resumeArmed = false; $('resumeCard').classList.remove('show'); }
@@ -1758,7 +1882,9 @@ function doResume(){
   Object.assign(st, {
     beltSec: snap.beltSec, ownDist: snap.ownDist, runSec: snap.runSec || 0, runDist: snap.runDist || 0, zoneSec: snap.zoneSec, hrSum: snap.hrSum, hrN: snap.hrN, hrMax: snap.hrMax,
     sessionStarted: true, sessionStartAt: new Date(snap.sessionStartAt),
-    distAtStart: snap.distAtStart, kcalAtStart: snap.kcalAtStart, lastTick: Date.now(), elOffset: null, lastEl: null,
+    distAtStart: snap.distAtStart, kcalAtStart: snap.kcalAtStart, lastTick: Date.now(), elOffset: null, lastEl: null, hadClock: false,
+    tmAcc: snap.tmAcc || 0, tmSegStart: snap.tmSegStart ?? null, tmLast: snap.tmLast ?? null,
+    resumeEl: snap.elOffset != null && snap.tmElapsed != null ? {off: snap.elOffset, at: snap.tmElapsed} : null,   // the treadmill's clock links back to the session start
   });
   let stepStartDist = snap.stepStartDist;
   if(st.distance != null && snap.tmDist != null){
@@ -1771,7 +1897,8 @@ function doResume(){
   if(snap.wk){
     Object.assign(W, {active:true, done:false, wk:{name:snap.wk.name, steps:snap.wk.steps}, steps:snap.wk.steps, idx:snap.idx,
       stepSec: snap.stepSec, stepStartDist, override: snap.override, stepdowns: snap.stepdowns, warned:false, guardSec:0,
-      stepDist: snap.stepDist || 0, stepLog: snap.stepLog || []});
+      stepDist: snap.stepDist || 0, stepLog: snap.stepLog || [], resumedAt: Date.now(), wasResumed: true, tmBase: snap.tmBase ?? null,
+      workSec: snap.workSec != null ? snap.workSec : (snap.steps || (snap.wk && snap.wk.steps) || []).slice(0, snap.idx).reduce((a, x) => a + (x.kind === 'dist' ? 0 : +x.value || 0), 0) + (snap.stepSec || 0)});
     $('wkCard').style.display = 'block';
     keepAwake(true);
     renderWorkout();
@@ -1789,18 +1916,48 @@ function doResume(){
 // the console exactly (also after the page was paused). Without it, our own clock runs while the belt moves.
 function beltNow(raw){
   if(!st.demo && st.connected && st.elapsed != null){
+    st.hadClock = true;
+    // after a page reload, reuse the saved link to the treadmill's clock if its counter kept running (belt never stopped)
+    if(st.elOffset == null && st.resumeEl){ if(st.elapsed >= st.resumeEl.at){ st.elOffset = st.resumeEl.off; log(`Resumed on the treadmill's clock: ${mmss(st.elapsed - st.elOffset)}`); } st.resumeEl = null; }
     if(st.elOffset == null || st.lastEl == null || st.elapsed < st.lastEl) st.elOffset = st.elapsed - st.beltSec;   // first reading / counter reset
     st.lastEl = st.elapsed;
+    // never let the clock stall: if the page got ahead of the treadmill's counter (an earlier correction), re-link
+    // to the counter so time and steps keep moving instead of freezing until the treadmill catches up
+    if(st.elapsed - st.elOffset < st.beltSec - 2){ log(`Clock re-linked (page ${mmss(st.beltSec)}, treadmill link ${mmss(st.elapsed - st.elOffset)})`); st.elOffset = st.elapsed - st.beltSec; }
     return Math.max(st.beltSec, st.elapsed - st.elOffset);
   }
   return st.beltSec + (st.speed > 0.3 ? raw : 0);
+}
+// The treadmill's own timer, carried across counter resets (it restarts at 0 when the belt stops) and page reloads.
+function tmClock(){
+  if(st.demo || !st.connected || st.elapsed == null || !st.sessionStarted) return null;
+  if(st.tmSegStart == null){ st.tmSegStart = st.elapsed; st.tmLast = st.elapsed; st.tmAcc = st.tmAcc || 0; }
+  else if(st.elapsed < st.tmLast - 1){ st.tmAcc += st.tmLast - st.tmSegStart; st.tmSegStart = st.elapsed; log(`Treadmill timer restarted (belt stopped?); keeping ${mmss(st.tmAcc)} so far`); }
+  st.tmLast = st.elapsed;
+  return st.tmAcc + st.elapsed - st.tmSegStart;
+}
+// Workout time = treadmill timer since the workout started. Every tick re-reads it, so TIME and steps can't drift:
+// whatever the page missed (background, reload) is caught up from the treadmill's own count.
+function workoutTarget(){
+  if(!W.active || W.done) return null;
+  const t = tmClock(); if(t == null) return null;
+  if(W.tmBase == null){ W.tmBase = t - (W.workSec || 0); log(`Workout linked to the treadmill timer (${mmss(W.workSec || 0)} in)`); }
+  return t - W.tmBase;
 }
 function tick(){
   const now = Date.now(); const raw = (now - st.lastTick) / 1000; st.lastTick = now;
   if(st.demo) demoStep(Math.min(1.5, raw));
   if(st.speed > 0.3 && !st.sessionStarted && !pendingSnap) resetSession();
   const d = st.sessionStarted ? beltNow(st.demo ? Math.min(1.5, raw) : raw) - st.beltSec : 0;
-  if(d > 4 && (W.active || st.speed > 0.3)) catchUp(d, raw > 4);
+  const tgt = workoutTarget();
+  if(tgt != null){                                   // workout runs on the treadmill's timer
+    if(d > 0){ if(d > 4) accountGap(d, isRunningNow()); else { st.beltSec += d; st.ownDist += st.speed / 3.6 * d; if(isRunningNow()){ st.runSec += d; st.runDist += st.speed / 3.6 * d; } if(st.hr){ const z = zoneOf(st.hr); if(z >= 0) st.zoneSec[z] += d; } } }
+    const dw = tgt - (W.workSec || 0);
+    if(dw > 4) catchUp(dw, raw > 4, true);
+    else if(dw > 0){ W.stepDist = (W.stepDist || 0) + st.speed / 3.6 * dw; workoutTick(dw); if(!NATIVE) MS.tick(dw, sessionDistKm() * 1000, W.steps[W.idx]); }
+  } else if(W.active && !W.done && W.tmBase != null){  // treadmill timer briefly unavailable: wait for it rather than guess
+    if(d > 0) accountGap(d, isRunningNow());
+  } else if(d > 4 && (W.active || st.speed > 0.3)) catchUp(d, raw > 4);
   else {
     if(d > 0){
       st.beltSec += d; st.ownDist += st.speed / 3.6 * d;
@@ -1825,7 +1982,7 @@ function mmss(s){ s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), 
 function render(){
   document.querySelector('.stopbar').style.display = (st.speed > 0.3 || W.active) ? 'block' : 'none';
   $('mSpeed').textContent = st.speed.toFixed(1);
-  $('mTime').textContent = mmss(st.beltSec);
+  $('mTime').textContent = mmss(sessSec());
   $('mDist').textContent = sessionDistKm().toFixed(2);
   $('mPace').textContent = st.speed > 0.5 ? mmss(3600 / st.speed) : '--:--';
   $('mIncl').textContent = Math.round(st.incline);
@@ -1945,7 +2102,7 @@ function openEditor(w, asCopy){
   $('edName').value = ED.name; $('edDesc').value = ED.desc;
   $('edDelete').style.display = ED.id ? 'block' : 'none';
   $('wkListView').style.display = 'none'; $('wkEditor').style.display = 'block';
-  showTab('workouts'); renderEditor();
+  libTab = 'treadmill'; showTab('workouts'); renderEditor();
 }
 function closeEditor(){ ED = null; $('wkEditor').style.display = 'none'; $('wkListView').style.display = 'block'; window.scrollTo({top:0}); }
 function edGet(path){ const [i,j] = path.split('.').map(Number); return j === undefined ? ED.blocks[i] : ED.blocks[i].steps[j]; }
@@ -2044,6 +2201,7 @@ const DEFAULT_PLAN = ['r58l6','rest','z2','r58l6','z2','r58l6','rest'];   // Sun
 function plan(){ const p = S.plan; return Array.isArray(p) && p.length === 7 ? p : DEFAULT_PLAN.slice(); }
 function renderPlanEditor(){
   const el = $('planEditor'); if(!el) return;
+  if(typeof renderWeekPlanner === 'function'){ renderWeekPlanner(el); return; }
   const opts = [{id:'rest', name:'Rest day'}, ...allWorkouts()];
   const order = [1,2,3,4,5,6,0];
   el.innerHTML = order.map(d => `<label>${DOW[d]}</label><select data-day="${d}">${opts.map(o => `<option value="${esc(o.id)}"${plan()[d] === o.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}</select>`).join('');
@@ -2453,12 +2611,12 @@ function bindSX(){
 // ---------- Nutrition (read from Apple Health — e.g. your Google Health food logs) ----------
 const NUT = {protein: {n: 'Protein', u: 'g', col: 'var(--s1)'}, carbs: {n: 'Carbs', u: 'g', col: 'var(--s4)'}, fat: {n: 'Fat', u: 'g', col: 'var(--s2)'},
   fiber: {n: 'Fibre', u: 'g', col: 'var(--s3)'}, kcal: {n: 'Calories', u: 'kcal', col: 'var(--s6)'}};
-function nutGoals(){ const g = (S.goals && S.goals.food) || {}; return {protein: g.protein ?? 120, fiber: g.fiber ?? 25, fat: g.fat ?? 55, fatMeal: g.fatMeal ?? 18, water: g.water ?? 3000}; }
+function nutGoals(){ const g = (S.goals && S.goals.food) || {}; return {protein: g.protein ?? 120, fiber: g.fiber ?? 25, fat: g.fat ?? 55, fatMeal: g.fatMeal ?? 18, water: g.water ?? 3000, carbs: g.carbs ?? 200}; }
 function nutRows(){ return load('pt_nutri', []).map(r => ({date: String(r.date), protein: +r.protein_g || 0, carbs: +r.carbs_g || 0, fat: +r.fat_g || 0, fiber: +r.fiber_g || 0, kcal: +r.kcal || 0, sugar: +r.sugar_g || 0, fatMealMax: +r.fat_meal_max_g || 0, water: +r.water_ml || 0})).sort((a, b) => a.date.localeCompare(b.date)); }
 let nutView = 'protein', nutRng = '2w';
 async function importNutrition(force){
   if(!NATIVE) return;
-  if(!force && Date.now() - +load('pt_nutri_at', 0) < 10 * 60 * 1000) return;
+  if(!force && Date.now() - +load('pt_nutri_at', 0) < 3 * 60 * 1000) return;
   try{
     const full = load('pt_nutri_full', 0), r = await TM.call('nutrition', {from: Date.now() - (full ? 21 : 180) * DAY});
     save('pt_nutri_at', Date.now()); save('pt_nutri_full', 1);
@@ -2522,7 +2680,7 @@ function setWaterItems(d, list){ const all = load('pt_water_items', {}); all[d] 
   Object.keys(all).sort().slice(0, -40).forEach(k => delete all[k]); save('pt_water_items', all); }
 async function loadWaterLog(d){
   if(!NATIVE) return; const t0 = parseD(d).getTime();
-  try{ const r = await TM.call('waterLog', {from: t0, to: t0 + DAY}); setWaterItems(d, (r.items || []).map(x => ({t: Math.round(x.t), ml: Math.round(x.ml), source: x.source || '', id: x.id || ''}))); renderWater(); renderSummary(); }
+  try{ const r = await TM.call('waterLog', {from: t0, to: t0 + DAY}); setWaterItems(d, (r.items || []).map(x => ({t: Math.round(x.t), ml: Math.round(x.ml), source: x.source || '', id: x.id || ''}))); renderWater(); renderSummary(); if(d === localDate(new Date()) && !W.active) planWaterReminders(); }
   catch(e){ log('Water log:', errText(e)); }
 }
 function addWater(ml, delId){
@@ -2536,7 +2694,26 @@ function addWater(ml, delId){
       if(r && r.reason && /setup/.test(r.reason)) showBanner('Saved here. Apple Health needs "Privacy - Health Update Usage Description" in Xcode → Info.');
       else if(r && r.reason === 'denied') showBanner('Saved here. Allow Water writing: Health app → Profile → Apps → Outdo.');
       setTimeout(() => { importNutrition(true); loadWaterLog(today); }, 1500);   // re-read Health so nothing is counted twice
+      planWaterReminders();
     }).catch(() => {}); }
+}
+// ---------- Water reminders (native notifications with +250 / +300 / Snooze buttons) ----------
+function waterRem(){ const w = S.waterRem || {}; return {on: w.on ?? true, gap: w.gap ?? 45, start: w.start || '09:00', end: w.end || '19:00', pace: w.pace ?? true, skipWorkout: w.skipWorkout ?? true}; }
+const hm2min = s => { const [a, b] = String(s || '0:0').split(':').map(Number); return a * 60 + (b || 0); };
+function planWaterReminders(pauseUntil){
+  if(!NATIVE) return; const cfg = waterRem(), today = localDate(new Date()), items = waterItems(today);
+  const total = items.length ? items.reduce((a, x) => a + x.ml, 0) : ((nutRows().find(r => r.date === today) || {}).water || 0);
+  const last = items.length ? Math.max(...items.map(x => x.t)) : 0;
+  TM.call('waterReminders', {on: cfg.on, gap: cfg.gap, start: hm2min(cfg.start), end: hm2min(cfg.end), goal: nutGoals().water, pace: cfg.pace, pauseUntil: pauseUntil || 0, total, last}).then(r => {
+    log('Water reminders scheduled:', r && r.scheduled);
+    // glasses logged from a notification while the phone was locked: add them here and save them to Apple Health now
+    (r && r.pending || []).forEach(p => { const d = localDate(new Date(p.t)), it = waterItems(d); if(it.some(x => x.id === p.id)) return;
+      it.push({t: Math.round(p.t), ml: p.ml, source: 'Reminder', id: p.id}); setWaterItems(d, it);
+      const all = load('pt_nutri', []); let e = all.find(x => String(x.date) === d); if(!e){ e = {id: 'nu_' + d, date: d, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: 0, kcal: 0, sugar_g: 0, fat_meal_max_g: 0, water_ml: 0}; all.push(e); }
+      e.water_ml = (+e.water_ml || 0) + p.ml; e.updated_at = new Date().toISOString(); save('pt_nutri', all); Sync.enqueue({type: 'nutri', data: e});
+      TM.call('logWater', {id: p.id, ml: p.ml}).catch(() => {}); });
+    if(r && r.pending && r.pending.length){ renderWater(); renderSummary(); }
+  }).catch(e => log('Water reminders:', errText(e)));
 }
 function renderWater(){
   const c = $('waterCard'); if(!c) return;
@@ -2566,7 +2743,7 @@ function renderWater(){
     <div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">${L(avg)}<small style="font-size:13px"> L</small></div><div class="l">7-day average</div><div class="d">days with water logged</div></div>
       <div class="kpi"><div class="v">${hit}/${wk.length}</div><div class="l">Goal days this week</div><div class="d">goal ${L(g.water)} L a day</div></div></div>
     <svg class="chart" viewBox="0 0 ${CW} ${CH}" style="margin-top:8px">${svg}</svg>
-    <div class="note">Reads all water in Apple Health, including what Google Health or a water app logs. The buttons add water to Apple Health too, so log each glass in one place only to avoid counting it twice. ✕ removes entries added here; entries from other apps can only be deleted in that app.${cre ? ' You take creatine: aim for about 4 L on workout days.' : ''} Goal is in Settings → Goals → Food.</div>`;
+    <div class="note">Reads all water in Apple Health, including what Google Health or a water app logs. The buttons add water to Apple Health too, so log each glass in one place only to avoid counting it twice. ✕ removes entries added here; entries from other apps can only be deleted in that app.${cre ? ' You take creatine: aim for about 4 L on workout days.' : ''} Goal is in Settings → Goals → Food.${NATIVE ? (waterRem().on ? ` Reminders: after ${waterRem().gap} min without water, ${waterRem().start}–${waterRem().end}${waterRem().pace ? ', only when behind pace' : ''}.` : ' Reminders are off.') : ''}</div>`;
   c.querySelectorAll('[data-w]').forEach(b => b.onclick = () => addWater(+b.dataset.w));
   c.querySelectorAll('[data-wdel]').forEach(b => b.onclick = () => { if(confirm(`Remove ${b.dataset.ml} ml?`)) addWater(-(+b.dataset.ml), b.dataset.wdel); });
   $('wPrev').onclick = () => { waterDay++; renderWater(); loadWaterLog(localDate(new Date(Date.now() - waterDay * DAY))); };
@@ -2747,12 +2924,24 @@ function renderGoals(){
   $('planPane').style.display = goalTab === 'plan' ? '' : 'none'; pane.style.display = goalTab === 'plan' ? 'none' : '';
   if(goalTab === 'plan') return;
   if(goalTab === 'food'){
-    const fg = nutGoals(), defs = [['protein', '🥩 Protein, at least per day', 5, 40, 250, v => v + ' g'], ['fiber', '🥗 Fibre, at least per day', 5, 10, 60, v => v + ' g'],
+    const fg = nutGoals(), defs = [['protein', '🥩 Protein, at least per day', 5, 40, 250, v => v + ' g'], ['fiber', '🥗 Fibre, at least per day', 5, 10, 60, v => v + ' g'], ['carbs', '🍚 Carbs, budget per day', 10, 80, 400, v => v + ' g'],
       ['fat', '🧈 Fat, at most per day', 5, 20, 150, v => v + ' g'], ['fatMeal', '🫄 Fat in one meal, at most', 5, 5, 60, v => v + ' g'], ['water', '💧 Water, at least per day', 250, 1000, 6000, v => (v / 1000).toFixed(2).replace(/0$/, '') + ' L']];
     pane.innerHTML = defs.map(([k, l, , , , f]) => `<div class="grow2"><div style="font-size:14px">${l}</div><div class="stepper"><button data-fk="${k}" data-s="-1">−</button><b>${f(fg[k])}</b><button data-fk="${k}" data-s="1">＋</button></div></div>`).join('') +
+      (() => { const w = waterRem(); return `<div class="h3" style="margin:14px 0 4px">💧 Water reminders</div>
+        <div class="toggle"><span>Remind me to drink water</span><input type="checkbox" id="wrOn" ${w.on ? 'checked' : ''}></div>
+        <div class="fgrid"><div><label>From</label><input type="time" id="wrStart" value="${w.start}"></div><div><label>Until</label><input type="time" id="wrEnd" value="${w.end}"></div></div>
+        <label>If no water for</label><div class="seg" id="wrGap">${[30, 45, 60, 90].map(v => `<button data-g="${v}" class="${w.gap === v ? 'on' : ''}">${v} min</button>`).join('')}</div>
+        <div class="toggle" style="margin-top:6px"><span>Only when I'm behind pace</span><input type="checkbox" id="wrPace" ${w.pace ? 'checked' : ''}></div>
+        <div class="toggle"><span>Pause during treadmill workouts</span><input type="checkbox" id="wrSkip" ${w.skipWorkout ? 'checked' : ''}></div>
+        <div class="note">"Behind pace" spreads your daily goal evenly from the start to the end of the window, so the full amount is done by ${w.end} and you're not catching up late (fewer night-time washroom trips). Reminders stop once you reach the goal. Each reminder has +250 ml, +300 ml and Snooze buttons: long-press or pull it down to see them.</div>`; })() +
       `<div class="note">Protein: about 1.2–1.6 g per kg of body weight supports muscle gain while losing fat (90–120 g at 75 kg). Fibre: 25–35 g helps cholesterol. Water: 3–3.5 L a day, about 4 L on creatine or double-session days. Without a gallbladder, keeping each meal's fat moderate (about 15–20 g) is usually easier on digestion than the daily total alone.</div>`;
+    const wrSave = patch => { S.waterRem = {...waterRem(), ...patch}; save('pt_settings', S); planWaterReminders(); };
+    $('wrOn').onchange = () => wrSave({on: $('wrOn').checked}); $('wrPace').onchange = () => wrSave({pace: $('wrPace').checked}); $('wrSkip').onchange = () => wrSave({skipWorkout: $('wrSkip').checked});
+    $('wrStart').onchange = () => { if($('wrStart').value < $('wrEnd').value) wrSave({start: $('wrStart').value}); else showBanner('"From" must be before "Until".'); };
+    $('wrEnd').onchange = () => { if($('wrStart').value < $('wrEnd').value) wrSave({end: $('wrEnd').value}); else showBanner('"Until" must be after "From".'); };
+    pane.querySelectorAll('#wrGap [data-g]').forEach(b => b.onclick = () => { wrSave({gap: +b.dataset.g}); renderGoals(); });
     pane.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { const d = defs.find(x => x[0] === b.dataset.fk), cur = nutGoals();
-      cur[d[0]] = Math.max(d[3], Math.min(d[4], cur[d[0]] + d[2] * +b.dataset.s)); S.goals = {...(S.goals || {}), food: cur}; save('pt_settings', S); renderGoals(); renderNutrition(); renderWater(); renderSummary(); });
+      cur[d[0]] = Math.max(d[3], Math.min(d[4], cur[d[0]] + d[2] * +b.dataset.s)); S.goals = {...(S.goals || {}), food: cur}; save('pt_settings', S); renderGoals(); renderNutrition(); renderWater(); renderSummary(); if(d[0] === 'water') planWaterReminders(); });
     return;
   }
   if(goalTab === 'hab'){
@@ -3149,7 +3338,7 @@ async function importCardio(force){
   if(!NATIVE) return;
   if(!force && Date.now() - +load('pt_cardio_at', 0) < 60 * 60 * 1000) return;
   try{
-    const full = load('pt_cardio_full', 0), r = await TM.call('cardio', {from: Date.now() - (full ? 45 : 730) * DAY});
+    const full = load('pt_cardio_full', 0), r = await TM.call('cardio', {from: Date.now() - (full ? 45 : 365) * DAY});
     save('pt_cardio_at', Date.now()); save('pt_cardio_full', 1);
     const R1 = v => v == null ? '' : Math.round(+v * 10) / 10;
     const vmap = new Map(load('pt_vo2', []).map(x => [x.t, x])); (r.vo2 || []).forEach(x => vmap.set(Math.round(x.t), {t: Math.round(x.t), v: R1(x.v)}));
@@ -3245,7 +3434,7 @@ function renderSuppCard(){
   if(!all.length){ c.style.display = 'none'; return; }
   c.style.display = '';
   // adherence over the last 30 days (due days only)
-  let due = 0, took = 0; for(let i = 1; i <= 30; i++){ const d = localDate(new Date(Date.now() - i * DAY)); all.forEach(s => { if(suppDue(s, d) || (L[d] && L[d][s.id])){ due++; if(L[d] && L[d][s.id]) took++; } }); }
+  let due = 0, took = 0; for(let i = 1; i <= 30; i++){ const d = localDate(new Date(Date.now() - i * DAY)); all.forEach(s => { const k = suppDayState(s, d).k; if(k === 'took' || k === 'miss'){ due++; if(k === 'took') took++; } }); }   // same rules as the history grid
   const reviews = all.filter(s => s.review && s.review <= localDate(new Date(Date.now() + 7 * DAY)));
   const nowHM = new Date().toTimeString().slice(0, 5);
   c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">SUPPLEMENTS · TODAY</div><div class="small">${list.filter(s => tl[s.id]).length}/${list.length} taken${due ? ` · 30-day ${Math.round(took / due * 100)}%` : ''}</div></div>
@@ -3253,15 +3442,59 @@ function renderSuppCard(){
       return `<div class="hrow" data-sid="${esc(s.id)}" style="cursor:pointer"><div style="font-size:22px">${done ? '✅' : late ? '⏰' : '⬜'}</div><div class="hx"><b style="${done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(s.name)}</b>
         <div class="small">${esc(s.time)} · ${esc(s.dose)}${s.how ? ' · ' + esc(s.how) : ''}${done ? ` · taken ${esc(done)}` : ''}</div></div></div>`; }).join('') : '<div class="small" style="margin-top:6px">Nothing due today. 🎉</div>'}
     ${reviews.length ? `<div class="small" style="margin-top:8px;color:var(--warn)">📅 Review due: ${reviews.map(s => `${esc(s.name)} (${fmtShort(s.review)})`).join(', ')}. Check with your doctor or a lab test before continuing.</div>` : ''}
-    <div class="note">Tap to tick off (tap again to undo). Manage the list in Settings → Supplements.</div>`;
-  c.querySelectorAll('[data-sid]').forEach(r => r.onclick = () => { const id = r.dataset.sid, L2 = suppLog(), day = L2[today] || {};
-    const undo = !!day[id]; if(undo) delete day[id]; else day[id] = new Date().toTimeString().slice(0, 5);
-    { const ss = supps(), sx = ss.find(x => x.id === id); if(sx && sx.stock !== '' && sx.stock != null){ sx.stock = Math.max(0, +sx.stock + (undo ? 1 : -1) * (+sx.perDose || 1)); S.supps = ss; save('pt_settings', S); } }
-    L2[today] = day; save('pt_supp_log', L2);
-    const s = supps().find(x => x.id === id);
-    Sync.enqueue({type: 'supp', data: {id: today + '_' + id, date: today, supp: s ? s.name : id, supp_id: id, taken: day[id] ? 'yes' : 'no', time: day[id] || '', updated_at: new Date().toISOString()}});
-    if(s && s.sched === 'every') scheduleSuppReminders();
-    renderSuppCard(); renderTodos(); });
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Tap to tick off (tap again to undo). Manage the list in Settings → Supplements.</div><button class="ghost" id="suppHistBtn" style="padding:5px 10px;white-space:nowrap">History ›</button></div>
+    <div id="suppHist" style="display:none"></div>`;
+  c.querySelectorAll('[data-sid]').forEach(r => r.onclick = () => toggleSupp(r.dataset.sid, today));
+  $('suppHistBtn').onclick = () => { suppHistOpen = !suppHistOpen; renderSuppHistory(); };
+  renderSuppHistory();
+}
+// tick / untick a supplement for any day (today from the checklist, past days from the history grid)
+function toggleSupp(id, d){
+  const today = localDate(new Date()), L2 = suppLog(), day = L2[d] || {}, undo = !!day[id];
+  if(undo) delete day[id]; else day[id] = d === today ? new Date().toTimeString().slice(0, 5) : 'later';
+  { const ss = supps(), sx = ss.find(x => x.id === id); if(sx && sx.stock !== '' && sx.stock != null){ sx.stock = Math.max(0, +sx.stock + (undo ? 1 : -1) * (+sx.perDose || 1)); S.supps = ss; save('pt_settings', S); } }
+  if(Object.keys(day).length) L2[d] = day; else delete L2[d]; save('pt_supp_log', L2);
+  const s = supps().find(x => x.id === id), due = s ? suppDue(s, d) : false;
+  Sync.enqueue({type: 'supp', data: {id: d + '_' + id, date: d, supp: s ? s.name : id, supp_id: id, taken: day[id] ? 'yes' : (d < today && due ? 'missed' : 'no'), time: day[id] === 'later' ? 'logged later' : (day[id] || ''), updated_at: new Date().toISOString()}});
+  if(s && s.sched === 'every') scheduleSuppReminders();
+  renderSuppCard(); renderTodos();
+}
+// ---- history: per supplement, taken / missed / not due, over 30 or 90 days
+let suppHistOpen = false, suppHistDays = 30;
+function suppFirstDay(id){ const L = suppLog(); return Object.keys(L).filter(d => L[d][id]).sort()[0] || ''; }
+function suppDayState(s, d){ const L = suppLog(), t = (L[d] || {})[s.id], first = suppFirstDay(s.id);
+  if(t) return {k: 'took', t}; if(!first || d < first) return {k: 'none'}; if(d >= localDate(new Date())) return {k: suppDue(s, d) ? 'due' : 'off'};
+  return {k: suppDue(s, d) ? 'miss' : 'off'}; }
+function renderSuppHistory(){
+  const box = $('suppHist'); if(!box) return;
+  if(!suppHistOpen){ box.style.display = 'none'; $('suppHistBtn').textContent = 'History ›'; return; }
+  box.style.display = ''; $('suppHistBtn').textContent = 'Hide history';
+  const n = suppHistDays, days = []; for(let i = n - 1; i >= 0; i--) days.push(localDate(new Date(Date.now() - i * DAY)));
+  const list = supps().filter(s => s.on), cell = n > 45 ? 9 : 15, gap = n > 45 ? 2 : 3;
+  const col = {took: 'var(--good)', miss: 'var(--bad)', off: 'var(--card2)', none: 'transparent', due: 'var(--warn)'};
+  box.innerHTML = `<div class="seg" id="shRng" style="margin:8px 0">${[30, 90].map(v => `<button data-d="${v}" class="${v === n ? 'on' : ''}">${v} days</button>`).join('')}</div>` +
+    list.map(s => { const st = days.map(d => ({d, ...suppDayState(s, d)})), dueDays = st.filter(x => x.k === 'took' || x.k === 'miss'), took = dueDays.filter(x => x.k === 'took').length;
+      let streak = 0; for(let i = st.length - 1; i >= 0; i--){ const k = st[i].k; if(k === 'took') streak++; else if(k === 'miss') break; else if(k === 'due' && i === st.length - 1) continue; }
+      const missed = st.filter(x => x.k === 'miss').slice(-4).map(x => new Date(parseD(x.d)).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric'}));
+      return `<div style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:14px">${esc(s.name)}</b>
+          <span class="small">${dueDays.length ? `${took}/${dueDays.length} days${streak > 1 ? ` · streak ${streak}` : ''}` : 'no ticks yet'}</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:${gap}px;margin-top:4px">${st.map(x => `<span data-hs="${esc(s.id)}" data-hd="${x.d}" title="${x.d}" style="width:${cell}px;height:${cell}px;border-radius:3px;cursor:pointer;background:${col[x.k]};${x.k === 'none' ? 'border:1px dashed var(--line);' : ''}${x.k === 'due' ? 'opacity:.6;' : ''}"></span>`).join('')}</div>
+        ${missed.length ? `<div class="small" style="margin-top:3px;color:var(--bad)">missed: ${missed.join(', ')}</div>` : ''}</div>`; }).join('') +
+    `<div class="legend" style="margin-top:10px"><span><i style="background:var(--good)"></i>taken</span><span><i style="background:var(--bad)"></i>missed</span><span><i style="background:var(--card2)"></i>not due</span><span><i style="background:var(--warn);opacity:.6"></i>due today</span></div>
+     <div class="note">Oldest on the left, today on the right. Tap a square to tick or untick that day (for when you took it but forgot to log). Days before your first tick of a supplement aren't counted. Missed days are also written to the Sheet's Supplements tab.</div>`;
+  box.querySelectorAll('#shRng [data-d]').forEach(b => b.onclick = () => { suppHistDays = +b.dataset.d; renderSuppHistory(); });
+  box.querySelectorAll('[data-hs]').forEach(c => c.onclick = () => { const s = supps().find(x => x.id === c.dataset.hs), d = c.dataset.hd;
+    if(d > localDate(new Date())) return; const had = !!((suppLog()[d] || {})[c.dataset.hs]);
+    if(confirm(`${had ? 'Untick' : 'Mark as taken'}: ${s ? s.name : ''} on ${fmtShort(d)}?`)){ toggleSupp(c.dataset.hs, d); suppHistOpen = true; renderSuppHistory(); } });
+}
+// write missed days (due, not ticked) for the last 14 days to the Sheet, once each
+function syncMissedSupps(){
+  const sent = load('pt_supp_missed', {}), today = localDate(new Date()); let n = 0;
+  for(let i = 1; i <= 14; i++){ const d = localDate(new Date(Date.now() - i * DAY));
+    supps().filter(s => s.on && s.phase !== 'paused').forEach(s => { const k = d + '_' + s.id; if(sent[k]) return; const st = suppDayState(s, d);
+      if(st.k === 'miss'){ Sync.enqueue({type: 'supp', data: {id: k, date: d, supp: s.name, supp_id: s.id, taken: 'missed', time: '', updated_at: new Date().toISOString()}}); sent[k] = 1; n++; } }); }
+  Object.keys(sent).forEach(k => { if(k.slice(0, 10) < localDate(new Date(Date.now() - 30 * DAY))) delete sent[k]; });
+  localStorage.setItem('pt_supp_missed', JSON.stringify(sent)); if(n) log('Supplements: marked', n, 'missed day(s)');
 }
 function scheduleSuppReminders(){
   if(!NATIVE) return;
@@ -3479,8 +3712,100 @@ function renderTodos(){
     const e = {id: newId('td'), title, due: $('tdDue').value || '', note: $('tdNote').value.trim(), done: false, done_at: '', updated_at: new Date().toISOString()};
     const all = load('pt_todos', []); all.push(e); save('pt_todos', all); Sync.enqueue({type: 'todo', data: e}); renderTodos(); };
 }
+// ---------- Customise Home: show/hide and order sections and tiles ----------
+const HOME_SECS = [['rings', 'Activity rings'], ['fuel', 'Fuel rings (food & water)'], ['lift', 'Strength'], ['streaks', 'Streaks (sober / sugar / junk)'], ['todos', 'Health to-dos'], ['supps', 'Supplements checklist'], ['tiles', 'Tiles'],
+  ['watch', 'Watch workouts to import'], ['ready', 'Readiness'], ['coach', 'Next session coach'], ['k5', '5K goal'], ['today', "Today's plan"], ['week', 'This week'], ['km', 'Kilometres chart'],
+  ['trends', 'Trends'], ['hr', 'Heart rate at run speed'], ['recent', 'Recent sessions']];
+const HOME_TILES = [['Walking', '🚶'], ['Running', '🏃'], ['Steps', '👣'], ['Water', '💧'], ['Nutrition', '🥗'], ['Strength', '💪'], ['Weight', '⚖️'], ['Sleep', '😴'], ['VO2 max', '❤️'], ['Lab results', '🧪'], ['Habits', '🍺'], ['Latest workout', '🏁']];
+function homeLayout(){ const L = S.homeLayout || {}, fix = (saved, all) => { const keys = all.map(x => x[0]), o = (saved || []).filter(x => keys.includes(x.k));
+    keys.forEach((k, i) => { if(o.some(x => x.k === k)) return; const prev = keys.slice(0, i).reverse().find(p => o.some(x => x.k === p));
+      const at = prev ? o.findIndex(x => x.k === prev) + 1 : 0; o.splice(at, 0, {k, on: true}); }); return o; };
+  return {secs: fix(L.secs, HOME_SECS), tiles: fix(L.tiles, HOME_TILES)}; }
+function applyHomeLayout(){
+  const home = $('tab-home'); if(!home) return; const L = homeLayout(), anchor = $('editHomeBtn');
+  L.secs.forEach(x => { const el = home.querySelector(`[data-sec="${x.k}"]`); if(!el) return; home.insertBefore(el, anchor); el.classList.toggle('hsec-off', !x.on); });
+  applyTileLayout();
+}
+function applyTileLayout(){
+  const box = $('sumTiles'); if(!box) return; const L = homeLayout();
+  L.tiles.forEach(x => { const el = box.querySelector(`[data-tid="${x.k}"]`); if(!el) return; box.appendChild(el); el.classList.toggle('hsec-off', !x.on); });
+}
+function renderHomeEditor(){
+  const box = $('homeEditor'); if(!box) return; const L = homeLayout();
+  const list = (arr, names, kind) => arr.map((x, i) => { const nm = (names.find(n => n[0] === x.k) || [x.k, x.k]); const label = kind === 'tiles' ? `${nm[1]} ${nm[0]}` : nm[1];
+    return `<div class="grow2"><label style="display:flex;align-items:center;gap:8px;font-size:14px;flex:1"><input type="checkbox" data-hk="${kind}" data-i="${i}" ${x.on ? 'checked' : ''} style="width:auto">${esc(label)}</label>
+      <div class="edc" style="flex-direction:row"><button class="ghost" data-mv="${kind}" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>▲</button><button class="ghost" data-mv="${kind}" data-i="${i}" data-d="1" ${i === arr.length - 1 ? 'disabled' : ''}>▼</button></div></div>`; }).join('');
+  box.innerHTML = `<div class="seg sxseg" id="heTabs" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))"><button data-t="secs" class="${homeEdTab === 'secs' ? 'on' : ''}">Sections</button><button data-t="tiles" class="${homeEdTab === 'tiles' ? 'on' : ''}">Tiles</button></div>
+    <div style="margin-top:6px">${homeEdTab === 'secs' ? list(L.secs, HOME_SECS, 'secs') : list(L.tiles, HOME_TILES, 'tiles')}</div>
+    <button class="ghost" id="heReset" style="width:100%;margin-top:8px">Reset to default layout</button>
+    <div class="note">Untick to hide, ▲▼ to move. "Tiles" is the grid of small cards; open the Tiles tab to arrange those individually. Some sections only appear when there's something to show (e.g. Watch workouts to import).</div>`;
+  const put = (kind, arr) => { const cur = homeLayout(); cur[kind] = arr; S.homeLayout = cur; save('pt_settings', S); renderHomeEditor(); applyHomeLayout(); };
+  box.querySelectorAll('#heTabs [data-t]').forEach(b => b.onclick = () => { homeEdTab = b.dataset.t; renderHomeEditor(); });
+  box.querySelectorAll('[data-hk]').forEach(c => c.onchange = () => { const k = c.dataset.hk, arr = homeLayout()[k]; arr[+c.dataset.i].on = c.checked; put(k, arr); });
+  box.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const k = b.dataset.mv, arr = homeLayout()[k], i = +b.dataset.i, j = i + +b.dataset.d; if(j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; put(k, arr); });
+  $('heReset').onclick = () => { if(!confirm('Show all sections and tiles in the default order?')) return; delete S.homeLayout; save('pt_settings', S); renderHomeEditor(); applyHomeLayout(); };
+}
+let homeEdTab = 'secs';
 // ---------- Home summary (Apple Fitness / Health style): rings + tiles ----------
 
+
+// ---------- Fuel rings: protein · water · fibre (fill up) + carbs (budget) ----------
+function fuelDay(d, nr){
+  const n = (nr || nutRows()).find(r => r.date === d) || {protein: 0, carbs: 0, fat: 0, fiber: 0, kcal: 0, fatMealMax: 0, water: 0};
+  const wi = waterItems(d), water = wi.length ? wi.reduce((a, x) => a + x.ml, 0) : n.water;
+  return {...n, water};
+}
+function fuelClosed(f, g){ return f.protein >= g.protein && f.water >= g.water && f.fiber >= g.fiber && f.carbs <= g.carbs && f.fat <= g.fat; }
+function renderFuel(){
+  const c = $('fuelCard'); if(!c) return;
+  const nr = nutRows(), g = nutGoals(), now = new Date(), tStr = localDate(now), f = fuelDay(tStr, nr);
+  if(!NATIVE && !nr.length){ c.innerHTML = `<div class="small">FUEL · TODAY</div><div class="note">Food and water rings appear in the iPhone app (read from Apple Health).</div>`; return; }
+  const W = 10, C = 60, arc = (r, frac, col, overCol) => { const L = 2 * Math.PI * r, fr = Math.max(0, frac || 0), main = Math.min(fr, 1), over = fr > 1 ? Math.min(fr - 1, 1) : 0;
+    return `<circle cx="${C}" cy="${C}" r="${r}" fill="none" style="stroke:${col};opacity:.18" stroke-width="${W}"/>`
+      + (main > 0.005 ? `<circle cx="${C}" cy="${C}" r="${r}" fill="none" style="stroke:${col}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${(main * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${C} ${C})"/>` : '')
+      + (over ? `<circle cx="${C}" cy="${C}" r="${r}" fill="none" style="stroke:${overCol || col};${overCol ? '' : 'filter:brightness(.8)'}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${(over * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${C} ${C})"/>` : ''); };
+  // water pace: goal spread evenly across the reminder window, so it's done by the end time
+  const wr = waterRem(), hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, mins = now.getHours() * 60 + now.getMinutes();
+  const pf = Math.max(0, Math.min(1, (mins - hm(wr.start)) / Math.max(1, hm(wr.end) - hm(wr.start)))), paceMl = g.water * pf;
+  const tick = (r, frac) => { const a = frac * 2 * Math.PI - Math.PI / 2, x1 = C + (r - W / 2 - 1) * Math.cos(a), y1 = C + (r - W / 2 - 1) * Math.sin(a), x2 = C + (r + W / 2 + 1) * Math.cos(a), y2 = C + (r + W / 2 + 1) * Math.sin(a);
+    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:var(--text)" stroke-width="2.5" stroke-linecap="round"/>`; };
+  const carbOver = f.carbs > g.carbs, R = Math.round;
+  const fatOver = f.fat > g.fat, fatNear = !fatOver && f.fat > g.fat * 0.85;
+  const svgA = arc(52, f.protein / g.protein, 'var(--s5)') + arc(39, f.water / g.water, 'var(--s1)') + (pf > 0 && pf < 1 ? tick(39, pf) : '') + arc(26, f.fiber / g.fiber, 'var(--s4)');
+  const svgB = arc(52, f.fat / g.fat, 'var(--s3)', 'var(--bad)') + arc(39, f.carbs / g.carbs, 'var(--s6)', 'var(--bad)');
+  const waterNote = f.water >= g.water ? '✓ done' : pf <= 0 ? `starts ${wr.start}` : f.water + 50 < paceMl ? `<span style="color:var(--warn)">${((paceMl - f.water) / 1000).toFixed(1)} L behind pace</span>` : 'on pace';
+  const it = (col, k, v, u, note) => `<div class="it"><div class="k" style="color:${col}">${k}</div><div class="v">${v}<small>${u}</small></div>${note ? `<div class="small" style="margin-top:-2px">${note}</div>` : ''}</div>`;
+  // limits
+  const hg = habGoals(), sug = typeof habDay === 'function' ? habDay(tStr).sugar : 0;
+  const lim = (label, v, max, unit) => { const col = v > max ? 'var(--bad)' : v > max * 0.85 ? 'var(--warn)' : 'var(--good)';
+    return `<div style="flex:1;min-width:0"><div class="small">${label}</div><div style="font-weight:700;font-size:15px">${R(v)}<small style="font-weight:400;color:var(--muted)"> / ${max}${unit}</small></div>
+      <div class="hbar" style="margin-top:3px"><i style="width:${Math.min(100, v / max * 100)}%;background:${col}"></i></div></div>`; };
+  const mealFlag = f.fatMealMax > g.fatMeal ? `<div class="small" style="color:var(--warn);margin-top:6px">⚠️ One meal had ${R(f.fatMealMax)} g fat (your per-meal limit is ${g.fatMeal} g): go lighter at the next meal.</div>` : '';
+  // week strip + streak
+  const ws = weekStart(now), days = [...Array(7)].map((_, i) => localDate(new Date(ws.getTime() + i * DAY)));
+  const strip = days.map(d => { const fd = fuelDay(d, nr), ok = fuelClosed(fd, g), fut = d > tStr, has = fd.protein + fd.water + fd.fiber + fd.carbs > 0;
+    return `<div style="flex:1;text-align:center"><div class="small">${'MTWTFSS'[(parseD(d).getDay() + 6) % 7]}</div><div style="font-size:15px;margin-top:2px;${d === tStr ? 'font-weight:700' : ''}">${fut ? '·' : ok ? '✅' : has ? '◯' : '–'}</div></div>`; }).join('');
+  let streak = 0; for(let i = fuelClosed(f, g) ? 0 : 1; i < 365; i++){ const d = localDate(new Date(now.getTime() - i * DAY)); if(fuelClosed(fuelDay(d, nr), g)) streak++; else break; }
+  const at = +load('pt_nutri_at', 0);
+  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">FUEL · TODAY</div>${streak ? `<span class="small">🔥 ${streak}-day fuel streak</span>` : ''}</div>
+    <div class="row" style="gap:12px;margin-top:6px;align-items:flex-start">
+      <div style="flex:1;min-width:0"><div class="small" style="text-align:center;font-weight:600">REACH</div><svg viewBox="0 0 120 120" style="width:100%;max-width:120px;display:block;margin:4px auto">${svgA}</svg>
+        <div class="sumleg">
+        ${it('var(--s5)', 'PROTEIN', R(f.protein), `/${g.protein} g`)}
+        ${it('var(--s1)', 'WATER', (f.water / 1000).toFixed(1), `/${(g.water / 1000).toFixed(1)} L`, waterNote)}
+        ${it('var(--s4)', 'FIBRE', R(f.fiber), `/${g.fiber} g`)}</div></div>
+      <div style="flex:1;min-width:0"><div class="small" style="text-align:center;font-weight:600">STAY UNDER</div><svg viewBox="0 0 120 120" style="width:100%;max-width:120px;display:block;margin:4px auto">${svgB}</svg>
+        <div class="sumleg">
+        ${it(fatOver ? 'var(--bad)' : 'var(--s3)', 'FAT', R(f.fat), `/${g.fat} g`, fatOver ? `<span style="color:var(--bad)">${R(f.fat - g.fat)} g over</span>` : `<span style="${fatNear ? 'color:var(--warn)' : ''}">${R(g.fat - f.fat)} g left</span>`)}
+        ${it(carbOver ? 'var(--bad)' : 'var(--s6)', 'CARBS', R(f.carbs), `/${g.carbs} g`, carbOver ? `<span style="color:var(--bad)">${R(f.carbs - g.carbs)} g over</span>` : `${R(g.carbs - f.carbs)} g left`)}
+      </div></div></div>
+    <div class="row" style="gap:12px;margin-top:10px">${lim('Added sugar', sug, hg.sugar, ' g')}<div style="flex:0 0 auto"><div class="small">Calories</div><div style="font-weight:700;font-size:15px">${R(f.kcal).toLocaleString('en-IN')}<small style="font-weight:400;color:var(--muted)"> kcal</small></div></div></div>
+    ${mealFlag}
+    <div class="row" style="margin-top:10px">${strip}</div>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><div class="small" style="flex:1">✅ = protein, water and fibre reached, carbs and fat within limits. Rings on the right turn red past the limit; the tick on the water ring is where you should be by now.${at ? ` Food read from Apple Health at ${new Date(at).toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit'})}.` : ''}</div>
+      <button class="ghost" id="fuelMore" style="padding:6px 10px;white-space:nowrap">Details ›</button></div>`;
+  $('fuelMore').onclick = () => showTab('body');
+}
 function renderSummary(){
   if(!$('sumCard')) return;
   const fmt = n => Math.round(n).toLocaleString('en-IN'), km = n => (+n || 0).toFixed(n >= 10 ? 1 : 2);
@@ -3508,9 +3833,10 @@ function renderSummary(){
       </div></div>
     ${tod.length ? `<div style="margin-top:8px">${tod.map(r => `<div class="small" style="margin:3px 0">${sessKind(r) === 'run' ? '🏃' : '🚶'} <b>${esc(r.workout || '')}</b> · ${Math.round(+r.duration_min || 0)} min · ${km(r.distance_km)} km${r.avg_hr ? ` · HR ${r.avg_hr}` : ''}</div>`).join('')}</div>` : ''}
     <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Exercise = minutes of logged walks and runs (treadmill + Watch). Weekly goal = sum of your daily goals.</div><button class="ghost" id="sumGoals" style="padding:6px 10px;white-space:nowrap">Edit goals</button></div>`;
+  try{ renderFuel(); }catch(e){ log('Fuel card failed', errText(e)); }
   $('sumGoals').onclick = () => { showTab('settings'); setTimeout(() => $('goalsCardWrap') && $('goalsCardWrap').scrollIntoView({behavior: 'smooth', block: 'start'}), 50); };
   // tiles
-  const tile = (goto, col, icon, name, when, val, sub, wide) => `<div class="tile${wide ? ' wide' : ''}" data-goto="${goto}"><div class="tk"><span style="color:${col}">${icon} ${name}</span><span>${when} ›</span></div><div class="tv">${val}</div><div class="td">${sub}</div></div>`;
+  const tile = (goto, col, icon, name, when, val, sub, wide) => `<div class="tile${wide ? ' wide' : ''}" data-goto="${goto}" data-tid="${name}"><div class="tk"><span style="color:${col}">${icon} ${name}</span><span>${when} ›</span></div><div class="tv">${val}</div><div class="td">${sub}</div></div>`;
   const wT = byK(tod, 'walk'), rT = byK(tod, 'run'), wW = byK(wk, 'walk'), rW = byK(wk, 'run'), wL = byK(lwk, 'walk'), rL = byK(lwk, 'run');
   const vs = (a, b, u) => b ? `${a - b >= 0 ? '+' : '−'}${Math.abs(a - b).toFixed(1)} ${u} vs last week` : '';
   let t = '';
@@ -3545,7 +3871,7 @@ function renderSummary(){
         `${od.length ? 'Due: ' + od.map(x => x.g).join(', ') + '<br>' : ''}LDL ${L('ldl') ?? '–'} · TG ${L('tg') ?? '–'} · Vit D ${L('vitd') ?? '–'} · Ferritin ${L('ferritin') ?? '–'}`, true); } }
   // water (with quick-add buttons on the tile)
   { const nr = nutRows(), wg = nutGoals().water, wi = waterItems(tStr), wt = wi.length ? wi.reduce((a, x) => a + x.ml, 0) : ((nr.find(r => r.date === tStr) || {}).water || 0);
-    if(NATIVE || nr.some(r => r.water > 0)) t += `<div class="tile" data-goto="body"><div class="tk"><span style="color:var(--s1)">💧 Water</span><span>Today ›</span></div>
+    if(NATIVE || nr.some(r => r.water > 0)) t += `<div class="tile" data-goto="body" data-tid="Water"><div class="tk"><span style="color:var(--s1)">💧 Water</span><span>Today ›</span></div>
       <div class="tv">${(wt / 1000).toFixed(1)}<small> / ${(wg / 1000).toFixed(1)} L</small></div><div class="hbar" style="margin-top:4px"><i style="width:${Math.min(100, wt / wg * 100)}%;background:var(--s1)"></i></div>
       ${(() => { const it = waterItems(tStr); if(!it.length) return ''; const last = Math.max(...it.map(x => x.t)), m = Math.round((Date.now() - last) / 60000); return `<div class="td">last ${new Date(last).toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit'})} · ${m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' m' : m + ' min'} ago</div>`; })()}
       <div class="row" style="gap:4px;margin-top:8px">${[250, 300, 500].map(v => `<button class="ghost" data-wq="${v}" style="padding:4px 2px;font-size:12px;flex:1">+${v}</button>`).join('')}</div></div>`; }
@@ -3561,7 +3887,7 @@ function renderSummary(){
   const last = rows.slice().sort((a, b) => String(b.date + (b.time || '')).localeCompare(String(a.date + (a.time || ''))))[0];
   if(last) t += tile('reports', 'var(--s1)', sessKind(last) === 'run' ? '🏃' : '🚶', 'Latest workout', last.date === tStr ? 'Today' : fmtShort(last.date), esc(last.workout || 'Workout'),
     `${Math.round(+last.duration_min || 0)} min · ${km(last.distance_km)} km${last.avg_hr ? ` · HR ${last.avg_hr}/${last.max_hr || '–'}` : ''}${last.z4plus_min !== '' && last.z4plus_min != null ? ` · Z4+ ${mmss((+last.z4plus_min) * 60)}` : ''}`, true);
-  $('sumTiles').innerHTML = t;
+  $('sumTiles').innerHTML = t; applyTileLayout();
   renderSuppCard(); renderTodos();
   const sk = streakHtml(), sc = $('streakCard');
   if(sk){ sc.style.display = ''; sc.innerHTML = sk; sc.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab('habits')); } else sc.style.display = 'none';
@@ -3577,30 +3903,29 @@ function renderHome(){
   $('homeDate').textContent = today.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'}).toUpperCase();
 
   // Today
-  const pid = plan()[dow], w = pid === 'rest' ? null : findWorkout(pid);
+  const pid = plan()[dow], w = null;
   const doneToday = rows.filter(r => r.date === tStr);
   const doneTxt = doneToday.length ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ Done today: ${doneToday.map(r => esc(r.workout) + ' · ' + Math.round(r.duration_min) + ' min').join(', ')}</div>` : '';
-  $('todayCard').innerHTML = w ? `<div class="small">TODAY'S PLAN · ${DOW[dow].toUpperCase()}</div>
-      <div class="today-name">${esc(w.name)}</div>
-      <div class="small">${esc(w.desc || describeSteps(w.steps))} · ~${Math.round(wkSeconds(w.steps)/60)} min</div>${doneTxt}
-      <div class="row" style="margin-top:10px"><button class="primary grow" id="homeStart">▶ Start ${esc(w.name)}</button><button class="ghost" data-goto="workouts">Other</button></div>`
-    : `<div class="small">TODAY · ${DOW[dow].toUpperCase()}</div><div class="today-name">Rest day 😴</div>
-      <div class="small">Recovery is part of training: muscles and tendons adapt on rest days. An easy walk is fine.</div>${doneTxt}
-      <div class="row" style="margin-top:10px"><button class="ghost grow" data-goto="workouts">Start something anyway</button></div>`;
-  if(w) $('homeStart').onclick = () => startWorkout(w);
+  $('todayCard').innerHTML = wpTodayHtml();
+  { const td = wpResolve().find(x => x.today); $('todayCard').querySelectorAll('[data-wpgo]').forEach(b => b.onclick = () => wpStart(td.items[+b.dataset.wpgo]));
+    if($('wpEditBtn')) $('wpEditBtn').onclick = () => { libTab = 'plan'; showTab('workouts'); };
+    $('todayCard').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto)); }
+
   renderCoach(); checkReadiness(); renderSummary();
 
   // This week
   const ws = weekStart(today), wsStr = localDate(ws);
   const weekRows = rows.filter(r => r.date >= wsStr && r.date <= tStr);
   let planned = 0, plannedMin = 0, chips = '';
+  const wpDays = wpResolve(); let doneN = 0;
   for(let i = 0; i < 7; i++){
-    const d = new Date(ws.getTime() + i*DAY), dd = d.getDay(), id = plan()[dd], pw = id === 'rest' ? null : findWorkout(id);
-    if(pw){ planned++; plannedMin += wkSeconds(pw.steps)/60; }
-    const done = rows.some(r => r.date === localDate(d));
-    const short = !pw ? 'Rest' : /zone 2/i.test(pw.name) ? 'Z2' : /incline/i.test(pw.name) ? 'Walk' : /5k/i.test(pw.name) ? '5K' : 'Run';
-    chips += `<div class="day${done ? ' done' : ''}${localDate(d) === tStr ? ' today' : ''}"><b>${DOW[dd].slice(0,1)}</b>${done ? '✓' : short}</div>`;
+    const d = new Date(ws.getTime() + i*DAY), dd = d.getDay(), wd = wpDays[i];
+    wd.items.forEach(it => { planned++; plannedMin += it.t === 'tread' ? wkSeconds(it.wk.steps) / 60 : it.t === 'lift' ? 45 : (it.sw ? lfProgTotal(it.sw) / 60 : 15); if(localDate(d) <= tStr && wpDone(wd.ds, it)) doneN++; });
+    const doneAny = rows.some(r => r.date === localDate(d)) || lfAll().some(l => l.date === localDate(d));
+    const short = !wd.items.length ? 'Rest' : wd.items.map(it => it.t === 'lift' ? '💪' : it.t === 'skip' ? '❤️' : it.kind === 'easy' ? 'Z2' : it.kind === 'test' ? '5K' : 'Run').join('');
+    chips += `<div class="day${doneAny ? ' done' : ''}${localDate(d) === tStr ? ' today' : ''}"><b>${DOW[dd].slice(0,1)}</b>${short}</div>`;
   }
+  const wpW = wpWarnings(wpDays);
   const mins = weekRows.reduce((a,r) => a + (+r.duration_min || 0), 0), km = weekRows.reduce((a,r) => a + (+r.distance_km || 0), 0);
   // streak: consecutive weeks with ≥3 sessions (this week counts once it reaches 3)
   let streak = 0, wk = new Date(ws);
@@ -3608,11 +3933,12 @@ function renderHome(){
   if(countIn(wk) < 3) wk = new Date(wk.getTime() - 7*DAY);
   while(countIn(wk) >= 3 && streak < 104){ streak++; wk = new Date(wk.getTime() - 7*DAY); }
   $('weekProg').innerHTML = `<div class="days">${chips}</div>
-    <div class="row" style="justify-content:space-between"><span class="small">Sessions</span><span class="small"><b>${weekRows.length}</b> of ${planned} planned</span></div>
-    <div class="pbar"><div style="width:${Math.min(100, planned ? weekRows.length/planned*100 : 0)}%"></div></div>
+    <div class="row" style="justify-content:space-between"><span class="small">Planned sessions done</span><span class="small"><b>${doneN}</b> of ${planned}</span></div>
+    <div class="pbar"><div style="width:${Math.min(100, planned ? doneN/planned*100 : 0)}%"></div></div>
     <div class="row" style="justify-content:space-between"><span class="small">Active minutes</span><span class="small"><b>${Math.round(mins)}</b> of ~${Math.round(plannedMin)}</span></div>
     <div class="pbar"><div style="width:${Math.min(100, plannedMin ? mins/plannedMin*100 : 0)}%;background:var(--accent2)"></div></div>
-    <div class="small">${km.toFixed(1)} km this week${streak ? ` · 🔥 ${streak}-week streak of 3+ sessions` : ''}</div>`;
+    <div class="small">${km.toFixed(1)} km this week${streak ? ` · 🔥 ${streak}-week streak of 3+ sessions` : ''}</div>
+    ${wpW.length ? `<div class="wpwarn" style="margin-top:8px">${wpW.slice(0, 3).map(x => `<div>⚠️ ${esc(x)}</div>`).join('')}${wpW.length > 3 ? `<div>…and ${wpW.length - 3} more (Workouts → Plan)</div>` : ''}</div>` : ''}`;
 
   // Kilometres: this week vs last week (+ same point last week), 8-week chart
   const lws = new Date(ws.getTime() - 7*DAY), lwe = new Date(ws.getTime() - DAY);
@@ -3665,6 +3991,8 @@ function renderHome(){
   $('trendLegendH').innerHTML = series.map(x => `<span><i style="background:${x.color}"></i>${x.name}</span>`).join('');
   $('homeTrendChart').innerHTML = tr.length >= 2 ? lineChart(series, a90.getTime(), today.getTime(), 'bpm') : '<div class="small" style="padding:12px 0">Appears after 2+ continuous runs with heart rate.</div>';
 
+  try{ renderK5(rows); }catch(e){ log('5K card failed', errText(e)); }
+  try{ renderLiftHome(); }catch(e){ log('Strength card failed', errText(e)); }
   // Recent
   const rec = sortSessions(rows.slice()).slice(0, 4);
   $('homeRecent').innerHTML = rec.length ? rec.map(r => `<div class="rec" data-row="${esc(r.id)}" style="cursor:pointer"><div><b>${esc(r.workout)}</b><div class="small">${parseD(r.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})}${r.time ? ' · ' + esc(r.time) : ''}</div></div>
@@ -3681,6 +4009,8 @@ function showTab(name){
   if(name === 'home'){ renderHome(); importSteps(); importNutrition(); loadWaterLog(localDate(new Date())); }
   if(name === 'body'){ renderBody(); importHealthBody(); importSteps(); importNutrition(); loadWaterLog(localDate(new Date(Date.now() - waterDay * DAY))); }
   if(name === 'habits') renderHabits();
+  if(name === 'lift'){ renderLift(); lfBindImport(); }
+  if(name === 'workouts') renderLibrary();
   if(name === 'labs') renderLabs();
   window.scrollTo({top:0});
 }
@@ -4059,6 +4389,105 @@ function stackChart(items, colors = ZCOL){
   });
   return `<svg class="chart" viewBox="0 0 ${CW} ${CH}">${yGrid(max)}${bars}${xLabels(items.map(i => i.label), xs)}${hits}</svg>`;
 }
+
+// ---------- 5K goal tracker ----------
+// Prediction = the best of your recent efforts, scaled to 5 km with Riegel's formula (T2 = T1 × (5/D1)^k).
+// Efforts: each continuous run (back-to-back run steps), each whole session, and any session that reached 5 km.
+// Treadmill distance only (the console's); Watch indoor distance reads ~15% long, so those are skipped.
+const K5_MILES = [60 * 60, 55 * 60, 46 * 60, 43 * 60, 40 * 60, 37.5 * 60, 35 * 60];
+const k5Goal = () => (S.goals && +S.goals.k5) || 35 * 60;
+const k5Spd = sec => 5 / (sec / 3600);                                   // km/h needed for a 5K time
+function k5Riegel(t, d){ const k = 1.06 + 0.02 * Math.min(1, Math.max(0, (2.5 - d) / 1.7)); return t * Math.pow(5 / d, k); }
+function k5Efforts(rows){
+  const out = [];
+  rows.forEach(r => {
+    if(r.source === 'watch' && /indoor/i.test(r.notes || '')) return;
+    const day = r.date, when = parseD(day).getTime();
+    if(r.steps && r.steps.length){
+      let seg = null, cum = 0, ct = 0, five = null;
+      const flush = () => { if(seg && seg.d >= 0.8) out.push({when, day, kind: 'run', t: seg.t, d: seg.d, w: r.workout}); seg = null; };
+      r.steps.forEach(x => { const d = +x.d || 0, t = +x.t || 0;
+        if(five == null && d > 0 && cum + d >= 5){ five = ct + t * (5 - cum) / d; }
+        cum += d; ct += t;
+        if(x.m === 'run' && d > 0){ seg = seg || {t: 0, d: 0}; seg.t += t; seg.d += d; } else flush(); });
+      flush();
+      if(five != null) out.push({when, day, kind: 'five', t: five, d: 5, w: r.workout});
+      else if(cum >= 0.8 && ct > 0) out.push({when, day, kind: 'sess', t: ct, d: cum, w: r.workout});
+      return;
+    }
+    const d = +r.distance_km, t = +r.duration_min * 60; if(!(d >= 0.8) || !(t > 0)) return;
+    const cont = r.run_min !== '' && +r.run_min >= +r.duration_min - 0.05;
+    out.push({when, day, kind: d >= 5 ? 'five' : cont ? 'run' : 'sess', t: d >= 5 ? t * 5 / d : t, d: Math.min(d, 5), w: r.workout});
+  });
+  out.forEach(e => { e.pred = e.kind === 'five' ? e.t : k5Riegel(e.t, e.d); });
+  return out.filter(e => e.pred > 10 * 60 && e.pred < 120 * 60);
+}
+function k5BestAt(effs, at, win = 42){ let b = null; effs.forEach(e => { if(e.when <= at && e.when > at - win * DAY && (!b || e.pred < b.pred)) b = e; }); return b; }
+// Daniels' running formula: the 5K time your VO2 max could support with a trained runner's economy and endurance
+function k5FromVo2(v){
+  const f = t => { const vel = 5000 / t, o2 = -4.6 + 0.182258 * vel + 0.000104 * vel * vel,
+    pct = 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t); return o2 / pct; };
+  let lo = 10, hi = 120; for(let i = 0; i < 40; i++){ const m = (lo + hi) / 2; if(f(m) > v) lo = m; else hi = m; } return (lo + hi) / 2 * 60;
+}
+function k5Chart(pts, goal){
+  const ys = pts.map(p => p.y).concat([goal / 60]);
+  let lo = Math.floor(Math.min(...ys) / 5) * 5, hi = Math.ceil(Math.max(...ys) / 5) * 5; hi = lo + Math.max(15, Math.ceil((hi - lo) / 15) * 15);
+  const x0 = pts[0].x, x1 = Math.max(pts[pts.length - 1].x, x0 + 7 * DAY), ph = CH - PT - PB;
+  const X = x => PL + (x - x0) / (x1 - x0) * (CW - PL - PR - 6) + 3, Y = y => PT + ph * (1 - (y - lo) / (hi - lo));
+  const gy = Y(goal / 60);
+  let m = `<line x1="${PL}" x2="${CW - PR}" y1="${gy}" y2="${gy}" style="stroke:var(--good)" stroke-width="1.5" stroke-dasharray="4 4"/>`
+    + `<text x="${CW - PR}" y="${gy - 4}" text-anchor="end" style="fill:var(--good)">Goal ${mmss(goal)}</text>`;
+  if(pts.length > 1) m += `<polyline fill="none" style="stroke:var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => X(p.x) + ',' + Y(p.y)).join(' ')}"/>`;
+  pts.forEach(p => { m += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" style="fill:var(--s1);stroke:var(--card)" stroke-width="2"/><circle class="hit" cx="${X(p.x)}" cy="${Y(p.y)}" r="12" data-tip="${esc(p.tip)}"/>`; });
+  let xl = ''; for(let i = 0; i <= 3; i++){ const t = x0 + (x1 - x0) * i / 3; xl += `<text x="${X(t)}" y="${CH - 6}" text-anchor="${i === 0 ? 'start' : i === 3 ? 'end' : 'middle'}">${new Date(t).toLocaleDateString('en-IN', {day:'numeric', month:'short'})}</text>`; }
+  return `<svg class="chart" viewBox="0 0 ${CW} ${CH}">${yGrid(hi, lo, v => Math.round(v) + "'")}${m}${xl}</svg>`;
+}
+let k5Open = false;
+function renderK5(rows){
+  const c = $('k5Card'); if(!c) return;
+  const goal = k5Goal(), effs = k5Efforts(rows), now = Date.now(), cur = k5BestAt(effs, now);
+  const head = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">5K goal · sub-${mmss(goal)}</div><span class="small">${k5Spd(goal).toFixed(1)} km/h · ${mmss(goal / 5)}/km</span></div>`;
+  if(!cur){ c.innerHTML = head + `<div class="note">Your predicted 5K appears after a session with at least 0.8 km in the last 6 weeks.</div>`; return; }
+  // weekly trend over 6 months (best of the 6 weeks ending each week)
+  const pts = []; for(let w = 25; w >= 0; w--){ const at = now - w * 7 * DAY, b = k5BestAt(effs, at); if(b) pts.push({x: at, y: b.pred / 60, tip: `<b>${new Date(at).toLocaleDateString('en-IN', {day:'numeric', month:'short'})}</b> · predicted ${mmss(b.pred)}<br>from ${esc(b.w)} (${b.day})`}); }
+  const ago = k5BestAt(effs, now - 28 * DAY);
+  const start = Math.max(K5_MILES[0], cur.pred), pct = start > goal ? Math.max(0, Math.min(100, (start - cur.pred) / (start - goal) * 100)) : 100;
+  const next = K5_MILES.filter(x => x >= goal).find(x => x < cur.pred - 1) ?? goal;
+  const chg = ago ? cur.pred - ago.pred : null;
+  const basis = cur.kind === 'five' ? `your 5 km in ${mmss(cur.t)}` : cur.kind === 'run' ? `a continuous ${(cur.d).toFixed(2)} km run in ${mmss(cur.t)} (${(cur.d / (cur.t / 3600)).toFixed(1)} km/h)` : `${cur.d.toFixed(2)} km in ${mmss(cur.t)} incl. walk breaks`;
+  const fives = effs.filter(e => e.kind === 'five').sort((a, b) => b.when - a.when).slice(0, 5);
+  const vo2 = load('pt_vo2', []), vRecent = vo2.filter(x => x.t > now - 30 * DAY), vNow = vRecent.length ? vRecent.reduce((a, x) => a + x.v, 0) / vRecent.length : (vo2.length ? vo2[vo2.length - 1].v : null);
+  const pot = vNow ? k5FromVo2(vNow) : null;
+  const ladder = K5_MILES.filter(x => x >= goal).concat(K5_MILES.includes(goal) ? [] : [goal]).sort((a, b) => b - a).map(x => {
+    const ok = cur.pred <= x + 1, nx = x === next && !ok;
+    return `<div class="grow2" style="padding:5px 0"><span style="font-size:14px">${ok ? '✅' : nx ? '🎯' : '⬜'} <b>${mmss(x)}</b></span><span class="small">${k5Spd(x).toFixed(1)} km/h avg${nx ? ' · next' : ''}</span></div>`; }).join('');
+  c.innerHTML = head + `
+    <div class="row" style="align-items:flex-end;gap:14px;margin-top:6px">
+      <div><div class="small">PREDICTED 5K</div><div style="font-size:34px;font-weight:800;line-height:1.1">${mmss(cur.pred)}</div></div>
+      <div class="small" style="padding-bottom:5px">${chg == null ? '' : Math.abs(chg) < 5 ? '= same as 4 weeks ago' : `<span style="color:var(${chg < 0 ? '--good' : '--bad'})">${chg < 0 ? '▼' : '▲'} ${mmss(Math.abs(chg))}</span> vs 4 weeks ago`}<br>${mmss(Math.max(0, cur.pred - goal))} to go</div>
+    </div>
+    <div style="height:8px;background:var(--line);border-radius:4px;margin:10px 0 4px;overflow:hidden"><div style="height:100%;width:${pct.toFixed(0)}%;background:var(--good);border-radius:4px"></div></div>
+    <div class="grow2"><span class="small">${pct.toFixed(0)}% of the way from ${mmss(start)}</span><span class="small">Next: <b>${mmss(next)}</b> (${k5Spd(next).toFixed(1)} km/h)</span></div>
+    <div class="note">Based on ${basis} on ${parseD(cur.day).toLocaleDateString('en-IN', {day:'numeric', month:'short'})}, your best effort in the last 6 weeks.</div>
+    <button class="ghost" id="k5More" style="width:100%;margin-top:6px">${k5Open ? 'Hide details' : 'Trend, milestones & 5K results'}</button>
+    <div id="k5Det" style="display:${k5Open ? 'block' : 'none'}">
+      ${pts.length >= 2 ? `<div class="small" style="margin-top:10px">PREDICTED 5K · LAST 6 MONTHS (lower is better)</div>${k5Chart(pts, goal)}` : ''}
+      <div class="small" style="margin-top:10px">MILESTONES</div>${ladder}
+      <div class="small" style="margin-top:10px">5 KM COMPLETED</div>
+      ${fives.length ? fives.map(e => `<div class="grow2" style="padding:5px 0"><span style="font-size:14px">${parseD(e.day).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'2-digit'})} · ${esc(e.w)}</span><b>${mmss(e.t)}</b></div>`).join('') : '<div class="note">None yet in your history. A 5 km session (walk breaks are fine) shows up here.</div>'}
+      ${pot ? `<div class="note" style="margin-top:10px">❤️ <b>Engine check:</b> your VO2 max (${vNow.toFixed(1)}) could support about <b>${mmss(pot)}</b> with a trained runner's economy and stamina. ${pot < cur.pred - 60 ? 'The gap to your prediction is running economy and endurance, which build with steady Zone 2 volume, so keep stacking easy minutes.' : 'Your running is already close to what your engine allows, so raising VO2 max (intervals, weight) is the lever now.'} Apple's VO2 max is an estimate.</div>` : ''}
+      <div class="row" style="gap:8px;margin-top:10px;align-items:center"><span class="small" style="flex:1">Goal time</span><input id="k5GoalIn" value="${mmss(goal)}" inputmode="numeric" style="width:90px;text-align:center"><button class="ghost" id="k5GoalSave" style="padding:8px 12px">Save</button></div>
+      <div class="note">How it works: each run is scaled to 5 km with Riegel's formula (slightly more conservative for short runs). Uses treadmill distance; Watch indoor distance is skipped because it reads about 15% long.</div>
+    </div>`;
+  $('k5More').onclick = () => { k5Open = !k5Open; renderK5(load('pt_history', []).map(normSession)); };
+  const sv = $('k5GoalSave'); if(sv) sv.onclick = () => { const m = $('k5GoalIn').value.trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/);
+    const sec = m ? +m[1] * 60 + (+m[2] || 0) : 0; if(!(sec >= 15 * 60 && sec <= 120 * 60)){ showBanner('Enter the goal as mm:ss, e.g. 35:00'); return; }
+    S.goals = {...(S.goals || {}), k5: sec}; save('pt_settings', S); renderK5(load('pt_history', []).map(normSession)); };
+  bindTips('#k5Card');
+  // celebrate a new best prediction once
+  const best = +S.k5Best || 0;
+  if(!best || cur.pred < best - 5){ if(best) showBanner(`🏃 New 5K prediction: ${mmss(cur.pred)} (was ${mmss(best)}). ${mmss(Math.max(0, cur.pred - goal))} to your goal.`); S.k5Best = Math.round(cur.pred); save('pt_settings', S); }
+}
 function lineChart(series, x0, x1, unit){
   const all = series.flatMap(s => s.pts);
   let lo = Math.min(...all.map(p => p.y)), hi = Math.max(...all.map(p => p.y));
@@ -4165,7 +4594,7 @@ function initVoiceUi(){
 let wakeLock = null;
 async function requestWakeLock(){ try{ if('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); }catch(e){} }
 function releaseWakeLock(){ try{ wakeLock && wakeLock.release(); wakeLock = null; }catch(e){} }
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ if(W.active) keepAwake(true); tick(); syncFromNative(); if(NATIVE && !W.active) checkWatchWorkouts(); } else if(W.active) syncNative(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ if(W.active) keepAwake(true); tick(); syncFromNative(); if(NATIVE && !W.active){ checkWatchWorkouts(); importNutrition(); loadWaterLog(localDate(new Date())); importSteps(); } } else if(W.active) syncNative(); });
 
 // ---------- Demo mode (simulated treadmill, for trying the app) ----------
 const demo = {target:0, running:false, hr:95, dist:0};
@@ -4206,6 +4635,785 @@ function applyTheme(){
 }
 if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 function setPill(t, cls){ const p = $('connPill'); p.textContent = (st.connected || st.demo || /^Connecting/.test(t)) ? t : '🔗 Connect'; p.className = 'pill ' + (cls || ''); }
+// ================= STRENGTH (gym / dumbbell workouts) =================
+// Session: {id, date, start, end, split, name, notes, warm, ex:[{n, p, note, sets:[{t:'w'|'s'|'d', kg, l, r, reps, sec, n, done}]}], hr:{avg,max,kcal,z4,src}, updated_at}
+const lfMs = v => { v = Math.max(0, Math.round(+v || 0)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
+const LF_GROUPS = ['Chest', 'Triceps', 'Back', 'Biceps', 'Forearms', 'Shoulders', 'Core', 'Legs', 'Cardio'];
+const LF_ICON = {Chest:'🫁', Triceps:'💪', Back:'🔙', Biceps:'🦾', Forearms:'✊', Shoulders:'🏋️', Core:'🎯', Legs:'🦵', Cardio:'❤️'};
+const LF_SPLITS = [{n:'Chest & Triceps', p:['Chest', 'Triceps']}, {n:'Back & Biceps', p:['Back', 'Biceps']}, {n:'Shoulders & Core', p:['Shoulders', 'Core']}, {n:'Legs', p:['Legs', 'Cardio']}];
+const LF_BASE = {
+  Chest: ['DB Floor Press', 'DB Chest Fly (Floor)', 'DB Pullover', 'Push-Ups', 'Close-Grip Push-Ups', 'Wide Push-Ups', 'Incline Push-Ups'],
+  Triceps: ['Overhead Tricep Extension (DB)', 'Tricep Kickbacks (DB)', 'Diamond Push-Ups', 'Skull Crushers (DB, Floor)', 'Close-Grip Push-Ups'],
+  Back: ['One-Arm DB Row', 'Bent-Over DB Row', 'Renegade Row', 'DB Romanian Deadlift', 'Pull-Ups', 'Superman Hold', 'Reverse Snow Angels (Floor)'],
+  Biceps: ['DB Bicep Curl', 'Hammer Curl (DB)', 'Concentration Curl (DB)', 'Reverse Curl (DB)', 'Zottman Curl (DB)', 'Cross Hammer Curl (DB)'],
+  Forearms: ['Wrist Curl (DB)', 'Reverse Wrist Curl (DB)', "Farmer's Walk (DB)", 'Reverse Curl (DB)', 'Hammer Curl (DB)', 'Wrist Roller', 'Plate Pinch'],
+  Shoulders: ['DB Shoulder Press', 'Lateral Raise (DB)', 'Front Raise (DB)', 'Arnold Press (DB)', 'Rear Delt Fly (DB)', 'Upright Row (DB)', 'Bent-Over Lateral Raise'],
+  Core: ['Plank', 'Side Plank', 'Wall Plank', 'Crunches', 'Sit-Ups', 'Leg Raises', 'Russian Twists (DB)', 'Mountain Climbers', 'Dead Bug', 'Bicycle Crunches', 'Hollow Hold', 'V-Ups'],
+  Legs: ['DB Goblet Squat', 'DB Romanian Deadlift', 'DB Lunge', 'Sumo Squat (DB)', 'Bulgarian Split Squat (DB)', 'Calf Raises (DB)', 'DB Step-Up', 'Glute Bridge', 'Single-Leg RDL (DB)', 'Squats (bodyweight)'],
+  Cardio: ['Skipping', 'Jump Rope — Double Unders', 'Jumping Jacks', 'Burpees', 'High Knees', 'Shadow Boxing'],
+};
+// kind: w = weight × reps, bw = bodyweight reps, t = timed hold, skip = time + count
+function lfKind(name){
+  const ck = ((S.lift || {}).kinds || {})[name]; if(ck) return ck;
+  if(/Plank|Hold|Shadow Boxing/i.test(name)) return 't';
+  if(/^Skipping|Jump Rope/i.test(name)) return 'skip';
+  if(/Push-Ups|Pull-Ups|Crunches|Sit-Ups|Leg Raises|Mountain Climbers|Dead Bug|V-Ups|Burpees|Jumping Jacks|High Knees|Snow Angels|Squats \(bodyweight\)|Glute Bridge/i.test(name)) return 'bw';
+  return 'w';
+}
+function lfRange(name){ return /Raise|Fly|Kickback|Curl|Extension|Wrist|Calf|Pullover|Shrug|Twist/i.test(name) ? [10, 15] : [8, 12]; }
+function lfCfg(){ const c = S.lift || {}; return {custom: c.custom || {}, hidden: c.hidden || {}, bil: c.bil || [], rest: +c.rest || 90, inc: +c.inc || 2, ranges: c.ranges || {}, restEx: c.restEx || {}, finisher: Array.isArray(c.finisher) ? c.finisher : [], kinds: c.kinds || {}, skipW: c.skipW || [], skipHidden: c.skipHidden || []}; }
+const LF_RESTS = [20, 30, 45, 60, 90, 120, 180];
+function lfRestOf(name){ const c = lfCfg(); return +c.restEx[name] || (lfKind(name) === 'skip' ? 30 : c.rest); }
+function lfSetCfg(patch){ S.lift = {...(S.lift || {}), ...patch}; save('pt_settings', S); }
+function lfExList(g){ const c = lfCfg(); return [...(LF_BASE[g] || []).filter(e => !(c.hidden[g] || []).includes(e)), ...(c.custom[g] || [])]; }
+function lfRangeOf(name){ const r = lfCfg().ranges[name]; return Array.isArray(r) && r.length === 2 ? r : lfRange(name); }
+const lfKgOf = st => +st.kg || Math.max(+st.l || 0, +st.r || 0) || 0;
+const lfE1 = st => { const kg = lfKgOf(st), r = +st.reps || 0; return kg && r ? kg * (1 + Math.min(r, 15) / 30) : 0; };
+const lfWork = x => (x.sets || []).filter(s => s.t === 's' || !s.t);
+function lfAll(){ return load('pt_lifts', []).filter(s => s && s.id).sort((a, b) => (b.start || 0) - (a.start || 0)); }
+function lfSaveAll(a){ save('pt_lifts', a); }
+function lfRow(s){   // for the Sheet
+  const ex = s.ex || [], sets = ex.reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0);
+  const vol = ex.reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1) * (+t.reps || 0) * (lfKgOf(t) * (+t.l && +t.r ? 2 : 1)), 0), 0);
+  return {id: s.id, date: s.date, start: s.start || '', end: s.end || '', split: s.split ?? '', name: s.name || '', exercises: ex.map(x => x.n).join(', '), sets, volume_kg: Math.round(vol),
+    avg_hr: (s.hr || {}).avg || '', max_hr: (s.hr || {}).max || '', kcal: (s.hr || {}).kcal || '', notes: s.notes || '', data_json: JSON.stringify(s), updated_at: new Date().toISOString()};
+}
+function lfStore(s){ s.updated_at = new Date().toISOString(); const a = lfAll().filter(x => x.id !== s.id); a.push(s); lfSaveAll(a); Sync.enqueue({type:'lift', data: lfRow(s)}); }
+function lfDelete(id){ lfSaveAll(lfAll().filter(x => x.id !== id)); Sync.enqueue({type:'deleteLift', id}); }
+function lfLast(name, beforeStart){ for(const s of lfAll()){ if(beforeStart && (s.start || 0) >= beforeStart) continue; const x = (s.ex || []).find(e => e.n === name && (e.sets || []).length); if(x) return {s, x}; } return null; }
+function lfNextSplit(){ const last = lfAll().find(s => s.split >= 0 && s.split < LF_SPLITS.length); return last ? (last.split + 1) % LF_SPLITS.length : 0; }
+function lfSetTxt(st, name){ const k = lfKind(name), n = (st.n || 1) > 1 ? st.n + '×' : '';
+  if(k === 't') return n + lfMs(+st.sec || 0); if(k === 'skip') return n + lfMs(+st.sec || 0) + (st.reps ? ` · ${st.reps}` : '');
+  if(k === 'bw') return n + (st.reps || '–') + (lfKgOf(st) ? ` @${lfKgOf(st)}kg` : '');
+  return n + (+st.l || +st.r ? `L${st.l || 0}/R${st.r || 0}` : (st.kg || '–')) + '×' + (st.reps || '–'); }
+// Double progression: same weight until every working set reaches the top of the rep range, then add weight
+function lfSuggest(name, beforeStart){
+  const L = lfLast(name, beforeStart); if(!L) return null;
+  const k = lfKind(name), [lo, hi] = lfRangeOf(name), work = []; lfWork(L.x).forEach(s => { for(let i = 0; i < (s.n || 1); i++) work.push({...s, n: 1}); });
+  if(!work.length) return null;
+  const bil = work.some(s => +s.l || +s.r), when = L.s.date;
+  if(k === 't'){ const sets = work.map(s => ({t:'s', sec: Math.round((+s.sec || 30) + 5)}));
+    return {sets, text: `Last: ${work.map(s => lfMs(+s.sec || 0)).join(', ')} → try +5 s per hold`, when, up: false}; }
+  if(k === 'skip'){   // rounds: hold the round length on every round → +5 s per round (max 60 s), then add a round (max 12)
+    const len = Math.max(...work.map(s => +s.sec || 0)) || 30, held = work.every(s => (+s.sec || 0) >= len - 1), total = work.reduce((a, s) => a + (+s.reps || 0), 0);
+    let rounds = work.length, nl = len; if(held){ if(len < 60) nl = Math.min(60, len + 5); else rounds = Math.min(12, rounds + 1); }
+    const sets = [...Array(rounds)].map(() => ({t:'s', sec: nl, reps: ''}));
+    return {sets, when, up: held, text: `Last: ${work.length} × ${lfMs(len)}${total ? ` · ${total} skips` : ''} → ${held ? (nl > len ? `${rounds} × ${lfMs(nl)} (+5 s per round)` : `${rounds} rounds of ${lfMs(nl)} (one more round)`) : `repeat ${rounds} × ${lfMs(len)} and finish every round`}${total ? `, beat ${total} skips` : ''}`}; }
+  if(k === 'bw'){ const sets = work.map(s => ({t:'s', reps: (+s.reps || 0) + 1, kg: s.kg || ''}));
+    return {sets, text: `Last: ${work.map(s => s.reps || '–').join(', ')} reps → aim for ${sets.map(s => s.reps).join(', ')}`, when, up: false}; }
+  const top = Math.max(...work.map(lfKgOf)), atTop = work.filter(s => lfKgOf(s) >= top - 0.01), inc = lfCfg().inc;
+  const up = atTop.length >= 2 && atTop.every(s => (+s.reps || 0) >= hi);
+  const sets = work.map(s => { const kg = up ? top + inc : (lfKgOf(s) || top), reps = up ? lo : Math.min(hi, (+s.reps || lo) + (lfKgOf(s) >= top - 0.01 ? 1 : 0));
+    return bil ? {t:'s', l: kg, r: kg, reps} : {t:'s', kg, reps}; });
+  const lastTxt = work.map(s => lfSetTxt(s, name)).join(', ');
+  return {sets, when, up, text: up ? `Last: ${lastTxt}. All sets hit ${hi}: go up to ${top + inc} kg × ${lo}` : `Last: ${lastTxt} → same weight, aim ${sets.map(s => s.reps).join(', ')} (range ${lo}–${hi})`};
+}
+function lfNewEx(name, part, beforeStart){
+  const sg = lfSuggest(name, beforeStart), k = lfKind(name), bil = lfCfg().bil.includes(name);
+  let sets = sg ? sg.sets.map(s => ({...s, done: false})) : [k === 't' ? {t:'s', sec: 30} : k === 'skip' ? {t:'s', sec: 60, reps: ''} : bil ? {t:'s', l: '', r: '', reps: ''} : {t:'s', kg: '', reps: ''}];
+  if(!sg && k !== 't' && k !== 'skip') sets = [0, 1, 2].map(() => ({...sets[0]}));
+  if(k === 'skip') return {n: name, p: part, note: '', sets: [], prog: lfProgFor(name, sg, !LF || !LF.s || lfIsSolo(LF.s))};
+  return {n: name, p: part, note: '', sets};
+}
+// ---------- skipping plan editor (same every round, or each round set on its own) ----------
+const lfRounds = p => Array.isArray(p.custom) && p.custom.length ? p.custom : [...Array(Math.max(1, +p.rounds || 1))].map(() => ({work: +p.work || 30, rest: +p.rest || 0}));
+const lfProgTotal = p => lfSegs(p).reduce((a, g) => a + g.d, 0);
+const lfProgWork = p => lfRounds(p).reduce((a, r) => a + r.work, 0);
+function lfProgDesc(p){ const rr = lfRounds(p), cu = Array.isArray(p.custom) && p.custom.length;
+  const core = cu ? `${rr.length} rounds: ${rr.map(r => lfMs(r.work)).join(', ')}` : `${rr.length} × ${lfMs(rr[0].work)} / ${rr[0].rest} s rest`;
+  return `${+p.warm ? lfMs(p.warm) + ' warm-up · ' : ''}${core}${+p.cool ? ' · ' + lfMs(p.cool) + ' cool-down' : ''} · ${lfMs(lfProgTotal(p))}`; }
+const lfPT = v => { v = String(v).trim(); const m = v.match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : Math.round(+v || 0); };
+function lfProgEditor(p, ctx){
+  const cu = Array.isArray(p.custom) && p.custom.length, rr = lfRounds(p);
+  const F = (f, v, lab, unit) => `<label class="small" style="flex:1;min-width:0">${lab}<input data-pe="${ctx}|${f}" value="${v}" inputmode="decimal" style="text-align:center;padding:9px 4px;font-size:16px;font-weight:600"><span style="font-size:10.5px">${unit}</span></label>`;
+  return `<div class="sxseg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button class="${cu ? '' : 'on'}" data-pemode="${ctx}|same">Same every round</button><button class="${cu ? 'on' : ''}" data-pemode="${ctx}|each">Set each round</button></div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap">${F('warm', +(p.warm / 60).toFixed(1), 'Warm-up', 'min')}${cu ? '' : F('rounds', rr.length, 'Rounds', '') + F('work', lfMs(rr[0].work), 'Skip', 'm:ss') + F('rest', lfMs(rr[0].rest), 'Rest', 'm:ss')}${F('cool', +(p.cool / 60).toFixed(1), 'Cool', 'min')}</div>
+    ${cu ? `<div class="lfhead" style="margin-top:10px"><span style="width:30px"></span><span style="flex:1">skip</span><span style="flex:1">rest after</span><span style="width:28px"></span></div>
+      ${rr.map((r, k) => `<div class="lfset"><span class="lfn">R${k + 1}</span><input class="lfi" data-per="${ctx}|${k}|work" value="${lfMs(r.work)}" inputmode="decimal"><input class="lfi" data-per="${ctx}|${k}|rest" value="${k === rr.length - 1 ? '' : lfMs(r.rest)}" placeholder="${k === rr.length - 1 ? 'last' : ''}" ${k === rr.length - 1 ? 'disabled' : ''} inputmode="decimal"><button class="lfx" data-perm="${ctx}|${k}" ${rr.length < 2 ? 'disabled' : ''}>✕</button></div>`).join('')}
+      <button class="ghost lfsm" data-peadd="${ctx}" style="width:100%;margin-top:6px">+ Add round</button>` : ''}
+    <div class="small" style="margin-top:6px">${rr.length} rounds · ${lfMs(lfProgWork(p))} of skipping · total ${lfMs(lfProgTotal(p))}. Times as m:ss (1:30) or seconds (90).</div>`;
+}
+function lfPeTarget(ctx){ return ctx === 'w' ? skwEdit : LF.s.ex[+ctx.slice(1)].prog; }
+function lfPeBind(root, redraw){
+  const save = () => { if(LF && LF.mode === 'live') lfPersist(); if($('skwName') && skwEdit) skwEdit.name = $('skwName').value; redraw(); };
+  root.querySelectorAll('[data-pe]').forEach(inp => inp.onchange = () => { const [ctx, f] = inp.dataset.pe.split('|'), p = lfPeTarget(ctx);
+    if(f === 'warm' || f === 'cool') p[f] = Math.round(Math.max(0, +inp.value || 0) * 60);
+    else if(f === 'rounds') p.rounds = Math.max(1, Math.min(30, Math.round(+inp.value || 1)));
+    else p[f] = Math.max(f === 'rest' ? 0 : 5, lfPT(inp.value)); save(); });
+  root.querySelectorAll('[data-pemode]').forEach(b => b.onclick = () => { const [ctx, m] = b.dataset.pemode.split('|'), p = lfPeTarget(ctx);
+    if(m === 'each' && !(p.custom && p.custom.length)) p.custom = lfRounds(p).map(r => ({...r}));
+    if(m === 'same' && p.custom && p.custom.length){ p.rounds = p.custom.length; p.work = p.custom[0].work; p.rest = p.custom[0].rest; delete p.custom; } save(); });
+  root.querySelectorAll('[data-per]').forEach(inp => inp.onchange = () => { const [ctx, k, f] = inp.dataset.per.split('|'), p = lfPeTarget(ctx);
+    p.custom[+k][f] = Math.max(f === 'rest' ? 0 : 5, lfPT(inp.value)); save(); });
+  root.querySelectorAll('[data-perm]').forEach(b => b.onclick = () => { const [ctx, k] = b.dataset.perm.split('|'), p = lfPeTarget(ctx); p.custom.splice(+k, 1); save(); });
+  root.querySelectorAll('[data-peadd]').forEach(b => b.onclick = () => { const p = lfPeTarget(b.dataset.peadd), l = p.custom[p.custom.length - 1]; p.custom.push({...l}); save(); });
+}
+
+// ---------- Skipping: automatic interval timer (warm-up → rounds with rests → cool-down) ----------
+function lfIsSolo(s){ return (s.ex || []).every(x => lfKind(x.n) === 'skip'); }
+function lfProgFor(name, sg, solo){
+  const L = lfLast(name), lp = L && L.x.prog ? L.x.prog : null;
+  if(lp && Array.isArray(lp.custom) && lp.custom.length) return JSON.parse(JSON.stringify(lp));
+  return {warm: lp ? lp.warm : (solo ? 300 : 120), rest: lp ? lp.rest : lfRestOf(name), cool: lp ? lp.cool : 0,
+    rounds: sg ? sg.sets.length : (lp ? lp.rounds : 8), work: sg ? sg.sets[0].sec : (lp ? lp.work : 30)};
+}
+function lfSegs(p){ const a = [], rr = lfRounds(p); if(+p.warm > 0) a.push({k: 'warm', d: +p.warm});
+  rr.forEach((x, i) => { const r = i + 1; a.push({k: 'work', d: +x.work, r}); if(r < rr.length && +x.rest > 0) a.push({k: 'rest', d: +x.rest, r}); });
+  if(+p.cool > 0) a.push({k: 'cool', d: +p.cool}); let o = 0; a.forEach(x => { x.o = o; o += x.d; }); return a; }
+function lfIvPos(now = Date.now()){ const v = LF.iv; return (now - v.t0 - v.pauseTot - (v.paused ? now - v.paused : 0)) / 1000 + v.jumpTot; }
+function lfIvWall(o){ const v = LF.iv; let w = v.t0 + (o - v.jumps.filter(j => j.at <= o).reduce((a, j) => a + j.d, 0)) * 1000; v.pauses.forEach(p => { if(p.at <= o) w += p.d; }); return w; }
+function lfIvSeg(pos){ const sg = LF.iv.segs; for(let i = 0; i < sg.length; i++) if(pos < sg[i].o + sg[i].d) return i; return sg.length; }
+const lfIvLabel = (g, n) => g.k === 'warm' ? 'Warm-up' : g.k === 'cool' ? 'Cool-down' : g.k === 'rest' ? 'Rest' : `Round ${g.r} of ${n}`;
+function lfIvStart(i){
+  const x = LF.s.ex[i]; x.prog = {...x.prog}; const segs = lfSegs(x.prog);
+  LF.iv = {xi: i, t0: Date.now(), paused: 0, pauseTot: 0, pauses: [], jumpTot: 0, jumps: [], segs, last: -1, counts: {}};
+  x.sets = []; keepAwake(true); lfPersist(); renderLift();
+}
+function lfIvCue(g, n){
+  const nx = LF.iv.segs[LF.iv.segs.indexOf(g) + 1];
+  if(g.k === 'work'){ beep(2); speak(`Round ${g.r}. Go`); }
+  else if(g.k === 'rest'){ beep(1); speak(`Rest ${g.d} seconds`); }
+  else if(g.k === 'warm') speak(g.d >= 60 ? `Warm up, ${Math.round(g.d / 60)} minute${Math.round(g.d / 60) === 1 ? '' : 's'}` : `Warm up, ${g.d} seconds`);
+  else if(g.k === 'cool'){ beep(1); speak('Cool down'); }
+}
+function lfIvDone(stopped){
+  const v = LF.iv, x = LF.s.ex[v.xi], pos = Math.min(lfIvPos(), v.segs.reduce((a, g) => a + g.d, 0));
+  const sets = [];
+  v.segs.forEach(g => { if(pos <= g.o) return; const jumped = v.jumps.filter(j => j.at >= g.o && j.at < g.o + g.d).reduce((a, j) => a + j.d, 0);
+    const sec = Math.max(0, Math.round(Math.min(g.d, pos - g.o) - jumped));
+    if(g.k === 'warm' && sec > 5) sets.push({t: 'w', sec, at: lfIvWall(g.o), done: true});
+    if(g.k === 'work' && sec > 2){ const rs = v.segs.find(z => z.k === 'rest' && z.r === g.r); sets.push({t: 's', sec, reps: (v.counts || {})[g.r] || '', at: lfIvWall(g.o), done: true, rest: rs ? rs.d : 0}); } });
+  x.sets = sets; x.ivDone = true; LF.iv = null; keepAwake(false);
+  if(NATIVE) TM.call('cues', {items: []}).catch(() => {});
+  const w = sets.filter(t => t.t === 's').length; speak(stopped ? `Stopped after ${w} rounds` : `Skipping done. ${w} rounds. Well done`); beep(3);
+  lfPersist(); renderLift();
+  const cn = sets.filter(t => t.t === 's' && t.reps).length; showBanner(`❤️ Skipping: ${w} round${w === 1 ? '' : 's'} logged${cn ? `, skip counts for ${cn}` : ''}. ${cn < w ? 'Add any missing skip counts, then ' : 'Now '}finish the workout.`);
+}
+function lfIvCounts(cur){
+  const box = $('lfIvC'); if(!box || !LF || !LF.iv || box.contains(document.activeElement)) return;
+  const v = LF.iv, works = v.segs.filter(g => g.k === 'work' && g.o <= cur), g = v.segs[lfIvSeg(cur)];
+  if(!works.length){ box.innerHTML = ''; return; }
+  const focus = g && g.k !== 'work' ? works[works.length - 1].r : null;   // in a rest: ask for the round just finished
+  box.innerHTML = `<div class="small" style="margin-top:10px;font-weight:600">Skips per round ${focus ? `· enter round ${focus} now` : ''}</div>
+    <div class="lfcnt">${works.map(w => `<label class="${w.r === focus ? 'on' : ''}"><span>R${w.r}</span><input data-ivc="${w.r}" value="${v.counts[w.r] || ''}" inputmode="numeric" placeholder="–"></label>`).join('')}</div>`;
+  box.querySelectorAll('[data-ivc]').forEach(inp => { inp.oninput = () => { LF.iv.counts[inp.dataset.ivc] = +inp.value || ''; lfPersist(); }; inp.onblur = () => setTimeout(() => { if(LF && LF.iv) lfIvCounts(lfIvPos()); }, 50); });
+}
+function lfIvTick(){
+  if(!LF || !LF.iv) return;
+  const v = LF.iv, pos = lfIvPos(), si = lfIvSeg(pos), n = lfRounds(LF.s.ex[v.xi].prog).length;
+  if(si >= v.segs.length){ lfIvDone(false); return; }
+  const g = v.segs[si], left = Math.ceil(g.o + g.d - pos);
+  if(si !== v.last){ if(document.visibilityState === 'visible' && !v.paused) lfIvCue(g, n); v.last = si; v.cDrawn = -1; lfPersist(); }
+  if(v.cDrawn !== si){ v.cDrawn = si; setTimeout(() => { if(LF && LF.iv) lfIvCounts(lfIvPos()); }, 0); }
+  else if(!v.paused && (g.k === 'work' || g.k === 'rest') && left <= 3 && left >= 1 && v.beeped !== si + ':' + left && document.visibilityState === 'visible'){ v.beeped = si + ':' + left; beep(1); }
+  if(!v.paused && g.d > 15 && left <= 10 && left > 3 && v.warned !== si && document.visibilityState === 'visible'){ v.warned = si; const nx = v.segs[si + 1];
+    if(nx && nx.k === 'work') speak(`10 seconds. Get ready for round ${nx.r}`); else if(g.k === 'work') speak('10 seconds left in this round'); else if(!nx) speak('10 seconds left'); }
+  const el = $('lfIvT'); if(!el) return;
+  el.textContent = lfMs(left); $('lfIvL').textContent = v.paused ? 'Paused' : lfIvLabel(g, n);
+  $('lfIvBox').className = 'lfiv ' + (v.paused ? 'pause' : g.k);
+  $('lfIvBar').style.width = Math.max(0, Math.min(100, (pos - g.o) / g.d * 100)) + '%';
+  const nx = v.segs[si + 1]; $('lfIvN').textContent = nx ? 'Next: ' + lfIvLabel(nx, n) + ' · ' + lfMs(nx.d) : 'Last one';
+  $('lfIvP').textContent = v.paused ? '▶ Resume' : 'Ⅱ Pause';
+  $('lfIvDots').innerHTML = v.segs.filter(s => s.k === 'work').map(s => `<i class="${s.o + s.d <= pos ? 'd' : s === g ? 'c' : ''}"></i>`).join('');
+}
+function lfIvCues(){   // schedule phone notifications for the remaining phase changes (used while the app is hidden)
+  if(!NATIVE || !LF || !LF.iv || LF.iv.paused) return;
+  const v = LF.iv, pos = lfIvPos(), now = Date.now(), n = lfRounds(LF.s.ex[v.xi].prog).length, items = [];
+  v.segs.forEach((g, k) => { const pv = v.segs[k - 1];
+    if(g.k === 'work' && pv && pv.d > 15 && g.o - 10 > pos) items.push({at: now + (g.o - 10 - pos) * 1000, title: `⏱ Round ${g.r} in 10 seconds`, body: 'Get ready'});
+    if(g.o <= pos) return; const nx = v.segs[k + 1];
+    items.push({at: now + (g.o - pos) * 1000, title: g.k === 'work' ? `🔥 Round ${g.r} of ${n}: GO` : g.k === 'rest' ? `Rest ${g.d} s` : g.k === 'cool' ? 'Cool-down' : 'Warm-up',
+      body: g.k === 'work' ? `Skip for ${lfMs(g.d)}` : nx ? `Next: ${lfIvLabel(nx, n)}` : ''}); });
+  const end = v.segs[v.segs.length - 1]; items.push({at: now + (end.o + end.d - pos) * 1000, title: '✅ Skipping done', body: 'Open Outdo to save it'});
+  items.sort((a, b) => a.at - b.at); TM.call('cues', {items}).catch(() => {});
+}
+// per-round heart rate: average and peak while skipping, and how far HR drops in each rest
+function lfSkipHr(s, samples){
+  (s.ex || []).forEach(x => { if(lfKind(x.n) !== 'skip') return; const rs = lfWork(x).filter(t => t.at); if(!rs.length) return;
+    const inW = (a, b) => samples.filter(p => p.t >= a && p.t <= b).map(p => p.v ?? p.bpm ?? p.hr).filter(v => v > 40);
+    rs.forEach((t, k) => { const a = t.at, b = t.at + t.sec * 1000, v = inW(a + 5000, b + 3000);
+      if(v.length){ t.hA = Math.round(v.reduce((p, q) => p + q, 0) / v.length); t.hP = Math.round(Math.max(...v)); }
+      const nx = rs[k + 1], restEnd = nx ? nx.at : (t.rest ? b + t.rest * 1000 : 0);
+      if(restEnd){ const e1 = inW(b - 8000, b + 4000), e2 = inW(restEnd - 8000, restEnd); if(e1.length && e2.length) t.hD = Math.round(Math.max(...e1) - Math.min(...e2)); } });
+    const av = rs.filter(t => t.hA), dr = rs.filter(t => t.hD != null), tot = rs.reduce((p, t) => p + (+t.reps || 0), 0) + (+x.total || 0), secs = rs.reduce((p, t) => p + t.sec, 0);
+    x.hr = {avg: av.length ? Math.round(av.reduce((p, t) => p + t.hA, 0) / av.length) : '', peak: av.length ? Math.max(...av.map(t => t.hP)) : '', drop: dr.length ? Math.round(dr.reduce((p, t) => p + t.hD, 0) / dr.length) : '',
+      spm: tot && secs ? Math.round(tot / (secs / 60)) : ''}; });
+}
+
+
+// ---------- live / edit state ----------
+let LF = load('pt_lift_live', null);   // {s, mode:'live'|'edit', restEnd, restFor, pick}
+let lfTimer = null, lfRestSaid = 0, lfRestWarned = 0;
+function lfPersist(){ if(LF && LF.mode === 'live') save('pt_lift_live', LF); else localStorage.removeItem('pt_lift_live'); }
+function lfStart(split, opt){
+  const now = Date.now(), sp = LF_SPLITS[split], s = {id: newId('lf'), date: localDate(new Date()), start: now, end: null, split, name: sp ? sp.n : 'Workout', notes: '', warm: '', ex: []};
+  const prev = lfAll().find(x => x.split === split);
+  if(split === -2){ s.name = (opt && opt.name) || 'Skipping'; s.split = -1; const e = lfNewEx('Skipping', 'Cardio', now); const L = lfLast('Skipping'); if(!(L && L.x.prog)) e.prog.warm = 300; if(opt && opt.prog) e.prog = {...opt.prog}; s.ex.push(e); }
+  else if(prev) (prev.ex || []).forEach(x => { if(lfKind(x.n) && !s.ex.some(e => e.n === x.n)) s.ex.push(lfNewEx(x.n, x.p, now)); });
+  if(split >= 0 && lfCfg().finisher.includes(split) && !s.ex.some(e => lfKind(e.n) === 'skip')){ const e = lfNewEx('Skipping', 'Cardio', now); const L = lfLast('Skipping'); if(!(L && L.x.prog)) e.prog.warm = 120; s.ex.push(e); }
+  LF = {s, mode: 'live', restEnd: 0, pick: s.ex.some(e => lfKind(e.n) !== 'skip') || split === -2 ? null : (sp ? sp.p[0] : 'Cardio')};
+  lfPersist(); speak(`Starting ${s.name}`); renderLift();
+}
+function lfEdit(id){
+  const src = id ? lfAll().find(x => x.id === id) : null; const now = new Date();
+  const s = src ? JSON.parse(JSON.stringify(src)) : {id: newId('lf'), date: localDate(now), start: now.getTime() - 3600e3, end: now.getTime(), split: lfNextSplit(), name: LF_SPLITS[lfNextSplit()].n, notes: '', warm: '', ex: []};
+  s.ex.forEach(x => x.sets.forEach(t => t.done = true));
+  LF = {s, mode: 'edit', isNew: !src, pick: s.ex.length ? null : LF_SPLITS[s.split] ? LF_SPLITS[s.split].p[0] : 'Chest'};
+  renderLift(); window.scrollTo({top: 0});
+}
+function lfRestStart(sec, label){ if(!LF || LF.mode !== 'live') return; LF.restEnd = Date.now() + sec * 1000; LF.restDur = sec; LF.restFor = label || ''; lfRestSaid = 0; lfRestWarned = 0; speak(`Rest ${sec >= 60 && sec % 60 === 0 ? sec / 60 + (sec === 60 ? ' minute' : ' minutes') : sec + ' seconds'}`); lfPersist(); lfTick(); }
+function lfTick(){
+  clearInterval(lfTimer); lfTimer = null;
+  if(!LF || LF.mode !== 'live') return;
+  const upd = () => {
+    if(!LF || LF.mode !== 'live'){ clearInterval(lfTimer); return; }
+    const el = $('lfClock'); if(el){ const t = Math.max(0, Math.floor((Date.now() - LF.s.start) / 1000)); el.textContent = (t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0') : Math.floor(t / 60)) + ':' + String(t % 60).padStart(2, '0'); }
+    const r = $('lfRest'), left = Math.ceil((LF.restEnd - Date.now()) / 1000);
+    if(r){ if(left > 0){ r.style.display = ''; $('lfRestT').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); $('lfRestBar').style.width = Math.max(0, Math.min(100, left / (LF.restDur || lfCfg().rest) * 100)) + '%'; } else r.style.display = 'none'; }
+    lfIvTick();
+    if(LF.restEnd && left <= 10 && left > 0 && (LF.restDur || 0) > 15 && lfRestWarned !== LF.restEnd && document.visibilityState === 'visible'){ lfRestWarned = LF.restEnd; beep(1); speak('10 seconds. Get ready: ' + (LF.restFor || 'next set')); }
+    if(LF.restEnd && left <= 0 && lfRestSaid !== LF.restEnd && document.visibilityState === 'visible'){ lfRestSaid = LF.restEnd; beep(2); speak('Go. ' + (LF.restFor || 'Next set'), false); LF.restEnd = 0; lfPersist(); }
+  };
+  upd(); lfTimer = setInterval(upd, LF.iv ? 250 : 1000);
+}
+document.addEventListener('visibilitychange', () => {
+  if(!NATIVE || !LF || LF.mode !== 'live') return;
+  const left = (LF.restEnd - Date.now()) / 1000;
+  if(document.visibilityState === 'hidden'){ if(LF.iv) lfIvCues(); else if(left > 1){ const end = LF.restEnd, items = [];
+      if(left > 12 && (LF.restDur || 0) > 15) items.push({at: end - 10000, title: '⏱ 10 seconds left', body: 'Get ready: ' + (LF.restFor || 'next set')});
+      items.push({at: end, title: '💪 Rest over: go', body: LF.restFor || 'Time for your next set'}); TM.call('cues', {items}).catch(() => {}); } }
+  else if(document.visibilityState === 'visible'){ TM.call('restTimer', {seconds: 0}).catch(() => {}); TM.call('cues', {items: []}).catch(() => {}); if(LF.iv) LF.iv.last = lfIvSeg(lfIvPos()); lfTick(); }
+});
+async function lfAttachHr(s){
+  if(!NATIVE || !s.start || !s.end) return;
+  try{
+    let a = s.start, b = s.end, kcal = '';
+    try{ const r = await TM.call('workouts', {from: s.start - 30 * 60000, to: s.end + 30 * 60000, strength: true});
+      const w = (r.workouts || []).filter(w => w.kind === 'strength' || w.kind === 'jumprope').map(w => ({w, ov: Math.min(b, w.end) - Math.max(a, w.start)})).filter(x => x.ov > 0).sort((x, y) => y.ov - x.ov)[0];
+      if(w){ a = w.w.start; b = w.w.end; kcal = w.w.kcal ? Math.round(w.w.kcal) : ''; s.hk = w.w.id; } }catch(e){}
+    const res = await TM.call('heartRate', {from: Math.min(a, s.start) - 60000, to: Math.max(b, s.end) + 60000}), hs = hrStats(res.samples || [], a, b);
+    try{ lfSkipHr(s, res.samples || []); }catch(e){ log('Skipping HR:', errText(e)); }
+    if(hs || kcal){ s.hr = {avg: hs ? hs.avg_hr : '', max: hs ? hs.max_hr : '', z4: hs ? hs.z4plus_min : '', kcal, src: s.hk ? 'watch' : 'health'}; return true; }
+  }catch(e){ log('Strength HR:', errText(e)); }
+}
+async function lfFinish(){
+  if(!LF) return; if(LF.iv) lfIvDone(true); const s = LF.s;
+  s.ex.forEach(x => { x.sets = x.sets.filter(t => t.done || LF.mode === 'edit'); x.sets.forEach(t => delete t.done); });
+  s.ex = s.ex.filter(x => x.sets.length);
+  if(!s.ex.length){ if(confirm('No completed sets. Discard this workout?')){ LF = null; lfPersist(); renderLift(); } return; }
+  if(LF.mode === 'live'){ s.end = Date.now(); s.date = localDate(new Date(s.start)); }
+  else { const d = $('lfDate').value, t1 = $('lfT1').value, t2 = $('lfT2').value; if(d){ s.date = d; if(t1) s.start = new Date(`${d}T${t1}:00`).getTime(); if(t2) s.end = new Date(`${d}T${t2}:00`).getTime(); if(s.end < s.start) s.end += DAY; } }
+  // personal bests (estimated 1-rep max) vs everything before this workout
+  const prs = [];
+  s.ex.forEach(x => { if(lfKind(x.n) !== 'w') return; const now = Math.max(0, ...lfWork(x).map(lfE1)); let best = 0;
+    lfAll().forEach(o => { if(o.id === s.id || (o.start || 0) >= s.start) return; (o.ex || []).filter(e => e.n === x.n).forEach(e => lfWork(e).forEach(t => best = Math.max(best, lfE1(t)))); });
+    if(now && best && now > best + 0.1){ const top = lfWork(x).slice().sort((p, q) => lfE1(q) - lfE1(p))[0]; prs.push(`${x.n} ${lfSetTxt({...top, n: 1}, x.n)}`); } });
+  const wasLive = LF.mode === 'live'; LF = null; lfPersist();
+  if(NATIVE) TM.call('restTimer', {seconds: 0}).catch(() => {});
+  lfStore(s); renderLift(); if(typeof renderHome === 'function') try{ renderHome(); }catch(e){}
+  if(wasLive) speak(`Workout saved. ${prs.length ? 'New personal best on ' + prs.map(p => p.split(' ').slice(0, 3).join(' ')).join(' and ') : ''}`);
+  const skx = s.ex.find(x => lfKind(x.n) === 'skip'), skT = skx ? lfSkipTot(skx) : null;
+  let skLine = '';
+  if(skT && skT.rounds){ const key = o => { const p = o.prog || {}; return JSON.stringify(lfRounds(p).map(r => r.work)) + (lfIsSolo(s) ? 's' : 'f'); };
+    const prevS = lfSkipSessions().filter(o => o.s.id !== s.id && (o.s.start || 0) < s.start && key(o.x) === key(skx) && lfIsSolo(o.s) === lfIsSolo(s)).pop(), pT = prevS ? lfSkipTot(prevS.x) : null;
+    skLine = `❤️ Skipping: ${skT.skips ? skT.skips.toLocaleString('en-IN') + ' skips in ' : ''}${lfMs(skT.secs)} of skipping over ${skT.rounds} rounds${skT.spm ? ` (${skT.spm}/min)` : ''}${s.end ? ` · ${Math.round((s.end - s.start) / 60000)} min session` : ''}`
+      + (pT && pT.skips && skT.skips ? `. Last time (${fmtShort(prevS.date)}): ${pT.skips.toLocaleString('en-IN')} → today ${skT.skips.toLocaleString('en-IN')} (${skT.skips >= pT.skips ? '+' : '−'}${Math.abs(skT.skips - pT.skips).toLocaleString('en-IN')})` : '') + '. ';
+    if(skT.skips) speak(`${skT.skips} skips in ${Math.round(skT.secs / 60)} minutes${pT && pT.skips ? `, ${skT.skips >= pT.skips ? 'up' : 'down'} ${Math.abs(skT.skips - pT.skips)} on last time` : ''}`); }
+  if(lfIsSolo(s) && skLine) showBanner(skLine.trim()); else
+  showBanner(skLine + `💪 ${s.name} saved: ${s.ex.length} exercises, ${s.ex.reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0)} working sets${prs.length ? '. 🏆 New best: ' + prs.join('; ') : ''}.`);
+  if(await lfAttachHr(s)){ lfStore(s); renderLift(); }
+}
+
+// ---------- rendering ----------
+function lfWeekStats(from, to){
+  const parts = {}, days = {};
+  lfAll().filter(s => s.date >= from && s.date <= to).forEach(s => (s.ex || []).forEach(x => { (days[s.date] = days[s.date] || new Set()).add(x.p); if(x.p === 'Cardio') return; parts[x.p] = (parts[x.p] || 0) + lfWork(x).reduce((a, t) => a + (t.n || 1), 0); }));
+  return {parts, days};
+}
+function lfSince(){ const out = {}; lfAll().forEach(s => (s.ex || []).forEach(x => { if(!out[x.p] || s.date > out[x.p]) out[x.p] = s.date; })); return out; }
+function lfSetRow(x, i, j){
+  const st = x.sets[j], k = lfKind(x.n), bil = lfCfg().bil.includes(x.n) || (+st.l || +st.r), live = LF.mode === 'live';
+  let num = 0; for(let q = 0; q <= j; q++) if(x.sets[q].t === 's' || !x.sets[q].t) num++;
+  const lab = st.t === 'w' ? 'W' : st.t === 'd' ? '↓' : (k === 'skip' ? 'R' : 'S') + num, inp = (f, v, ph, w) => `<input class="lfi" data-x="${i}" data-j="${j}" data-f="${f}" value="${v ?? ''}" placeholder="${ph}" inputmode="decimal" ${w ? `style="width:${w}"` : ''}>`;
+  let fields;
+  if(k === 't') fields = inp('sec', st.sec ? lfMs(st.sec) : '', 'm:ss');
+  else if(k === 'skip') fields = inp('sec', st.sec ? lfMs(st.sec) : '', 'm:ss') + inp('reps', st.reps, 'skips');
+  else if(k === 'bw') fields = inp('reps', st.reps, 'reps') + inp('kg', st.kg, '+kg');
+  else if(bil) fields = inp('l', st.l, 'L kg') + inp('r', st.r, 'R kg') + inp('reps', st.reps, 'reps');
+  else fields = inp('kg', st.kg, 'kg') + inp('reps', st.reps, 'reps');
+  return `<div class="lfset ${st.done && live ? 'done' : ''} ${st.t === 'd' ? 'drop' : ''}"><span class="lfn">${lab}</span>${fields}
+    ${(st.n || 1) > 1 ? `<span class="small">×${st.n}</span>` : ''}
+    ${live && k !== 'skip' ? `<button class="lfok" data-ok="${i}:${j}">${st.done ? '✓' : ''}</button>` : ''}${k === 'skip' && st.hA ? `<span class="small" style="white-space:nowrap">♥${st.hA}${st.hD != null ? ' ↓' + st.hD : ''}</span>` : ''}<button class="lfx" data-del="${i}:${j}">✕</button></div>`;
+}
+function lfSkipBody(x, i){
+  const p = x.prog || (x.prog = lfProgFor(x.n, null, lfIsSolo(LF.s))), run = LF.iv && LF.iv.xi === i, segs = lfSegs(p), tot = segs.reduce((a, g) => a + g.d, 0);
+  if(run) return `<div id="lfIvBox" class="lfiv"><div id="lfIvL" class="small" style="font-weight:700;letter-spacing:.4px">…</div><div id="lfIvT" class="lfivt">0:00</div>
+      <div class="hbar" style="height:8px"><i id="lfIvBar" style="background:currentColor"></i></div><div class="lfdots" id="lfIvDots"></div><div id="lfIvN" class="small" style="margin-top:6px"></div></div>
+    <div id="lfIvC"></div>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="ghost" id="lfIvP" style="flex:1">Ⅱ Pause</button><button class="ghost" id="lfIvS" style="flex:1">Skip ›</button><button class="ghost" id="lfIvX" style="flex:1;color:var(--bad)">■ Stop</button></div>
+    <div class="note">Runs by itself: voice + beeps on this screen, notifications (and Watch taps) when the phone is locked. Keep the Watch's Jump Rope workout running.</div>`;
+  if(x.ivDone || LF.mode === 'edit' || x.sets.length){
+    const rs = x.sets;
+    return (rs.length ? `<div class="lfhead"><span style="width:30px"></span><span style="flex:1">time</span><span style="flex:1">skips</span><span style="width:28px"></span></div>` + rs.map((_, j) => lfSetRow(x, i, j)).join('') : '')
+      + `<div class="row" style="gap:6px;margin-top:8px;align-items:center"><span class="small" style="flex:1">Counted only the total? Total skips</span><input class="lfi" data-tot="${i}" value="${x.total || ''}" placeholder="—" inputmode="numeric" style="width:90px;flex:none;padding:8px;text-align:center"></div>`
+      + (LF.mode === 'live' ? `<button class="ghost lfsm" data-ivagain="${i}" style="width:100%;margin-top:8px">↺ Run the timer again</button>` : '');
+  }
+  return lfProgEditor(p, 'x' + i) + `
+    <button class="primary" data-ivgo="${i}" style="width:100%;margin-top:8px">▶ Start skipping timer</button>`;
+}
+function lfExCard(x, i){
+  const k = lfKind(x.n), sg = lfSuggest(x.n, LF.s.start), done = x.sets.filter(t => t.done).length, bilOn = lfCfg().bil.includes(x.n);
+  return `<div class="card lfcard">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:nowrap">
+      <div style="min-width:0"><div style="font-weight:700">${esc(x.n)}</div><div class="small">${LF_ICON[x.p] || ''} ${esc(x.p)}${k === 'w' ? ` · ${lfRangeOf(x.n).join('–')} reps` : ''}${LF.mode === 'live' && x.sets.length && k !== 'skip' ? ` · ${done}/${x.sets.length} done` : ''}</div></div>
+      <div class="row" style="gap:4px;flex-wrap:nowrap">
+        ${k === 'w' ? `<button class="ghost lfsm ${bilOn ? 'on' : ''}" data-bil="${i}">L|R</button>` : ''}
+        ${k === 'skip' ? '' : `<button class="ghost lfsm" data-rest="${i}" title="Rest after each set">⏱${lfRestOf(x.n)}s</button>`}<button class="ghost lfsm" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="ghost lfsm" data-rm="${i}">✕</button></div>
+    </div>
+    ${k === 'skip' && ((LF.iv && LF.iv.xi === i) || x.ivDone) ? '' : sg ? `<div class="lfsug ${sg.up ? 'up' : ''}">${sg.up ? '⬆️ ' : '↗ '}${esc(sg.text)} <span class="small">(${fmtShort(sg.when)})</span></div>` : `<div class="small" style="margin:6px 0">${k === 'skip' ? 'First time: 8 rounds × 30 s with 30 s rest. Land softly on the balls of your feet, use a mat; stop for any shin, calf or Achilles pain.' : k === 't' ? 'First time: hold with good form and stop 5–10 s before it breaks down.' : k === 'bw' ? 'First time: stop each set 1–2 reps before failure.' : `First time: pick a weight you can do for ${lfRangeOf(x.n)[1]} reps with 1–2 in reserve.`}</div>`}
+    ${k === 'skip' ? lfSkipBody(x, i) : `${x.sets.length ? `<div class="lfhead"><span style="width:30px"></span>${(k === 't' ? ['time'] : k === 'skip' ? ['time', 'skips'] : k === 'bw' ? ['reps', '+kg'] : (lfCfg().bil.includes(x.n) || x.sets.some(t => +t.l || +t.r)) ? ['L kg', 'R kg', 'reps'] : ['kg', 'reps']).map(h => `<span style="flex:1">${h}</span>`).join('')}${LF.mode === 'live' ? '<span style="width:44px"></span>' : ''}<span style="width:28px"></span></div>` : ''}
+    ${x.sets.map((_, j) => lfSetRow(x, i, j)).join('')}
+    <div class="row" style="gap:6px;margin-top:6px"><button class="ghost lfsm" data-add="${i}:s" style="flex:1">+ Set</button><button class="ghost lfsm" data-add="${i}:w">+ Warm-up</button>${k === 'w' ? `<button class="ghost lfsm" data-add="${i}:d" style="color:var(--bad)">↓ Drop</button>` : ''}</div>`}
+    <input class="lfnote" data-note="${i}" value="${esc(x.note || '')}" placeholder="Note (form, how it felt…)">
+  </div>`;
+}
+function lfPicker(){
+  const s = LF.s, sp = LF_SPLITS[s.split], order = sp ? [...sp.p, ...LF_GROUPS.filter(g => !sp.p.includes(g))] : LF_GROUPS, g = LF.pick || order[0];
+  const have = new Set(s.ex.map(x => x.n));
+  return `<div class="card"><div class="h3">Add exercise</div>
+    <div class="seg" style="margin:8px 0">${order.map(x => `<button class="${x === g ? 'on' : ''}" data-pg="${x}">${LF_ICON[x]} ${x}</button>`).join('')}</div>
+    ${lfExList(g).map(n => { const L = lfLast(n); return `<div class="drv"><div><b style="text-decoration:none">${esc(n)}</b><div class="small">${L ? 'Last ' + fmtShort(L.s.date) + ': ' + lfWork(L.x).map(t => lfSetTxt(t, n)).join(', ') : 'Not logged yet'}</div></div>
+      <button class="${have.has(n) ? 'ghost' : 'primary'}" data-pick="${esc(n)}" ${have.has(n) ? 'disabled' : ''}>${have.has(n) ? 'Added' : '+ Add'}</button></div>`; }).join('')}
+    <div class="row" style="gap:6px;margin-top:10px"><input id="lfNewName" placeholder="New ${g} exercise…" style="flex:1"><button class="ghost" id="lfNewAdd">Add</button></div>
+    <button class="ghost" id="lfPickClose" style="width:100%;margin-top:8px">Done</button></div>`;
+}
+function renderLift(){
+  const top = $('lfTop'); if(!top) return;
+  const today = localDate(new Date()), wsD = weekStart(new Date()), ws = localDate(wsD), we = localDate(new Date(wsD.getTime() + 6 * DAY));
+  if(LF){
+    const s = LF.s, live = LF.mode === 'live';
+    top.innerHTML = live ? `<div class="row" style="justify-content:space-between;align-items:center"><div><div class="small">IN PROGRESS</div><div class="h3" style="margin:0">${esc(s.name)}</div></div><div id="lfClock" style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums">0:00</div></div>
+      <div id="lfRest" class="lfrest" style="display:none"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="small">REST</div><div id="lfRestT" style="font-size:30px;font-weight:800">0:00</div></div>
+        <div class="row" style="gap:6px"><button class="ghost" id="lfRest30">+30 s</button><button class="ghost" id="lfRestSkip">Skip</button></div></div><div class="hbar"><i id="lfRestBar" style="background:var(--s1)"></i></div></div>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="primary" id="lfDone" style="flex:2">Finish & save</button><button class="ghost" id="lfDiscard" style="flex:1">Discard</button></div>
+      <div class="note">⌚ Start <b>Traditional Strength Training</b> on your Watch too: heart rate and calories are added when you finish. Rest timer: ${lfCfg().rest} s (alerts you when the phone is locked).</div>`
+      : `<div class="h3">${LF.isNew ? 'Log a past workout' : 'Edit workout'}</div>
+      <div class="fgrid" style="margin-top:8px"><label>Date<input type="date" id="lfDate" value="${s.date}"></label><label>Split<select id="lfSplit">${LF_SPLITS.map((x, i) => `<option value="${i}" ${s.split === i ? 'selected' : ''}>${x.n}</option>`).join('')}<option value="-1" ${s.split < 0 ? 'selected' : ''}>Other</option></select></label>
+        <label>Start<input type="time" id="lfT1" value="${s.start ? new Date(s.start).toTimeString().slice(0, 5) : ''}"></label><label>End<input type="time" id="lfT2" value="${s.end ? new Date(s.end).toTimeString().slice(0, 5) : ''}"></label></div>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="primary" id="lfDone" style="flex:2">Save</button><button class="ghost" id="lfDiscard" style="flex:1">Cancel</button>${LF.isNew ? '' : `<button class="ghost" id="lfDel" style="color:var(--bad)">Delete</button>`}</div>`;
+    $('lfWork').innerHTML = s.ex.map(lfExCard).join('') + (LF.pick ? lfPicker() : `<button class="ghost" id="lfAddEx" style="width:100%;margin:4px 0 10px">+ Add exercise</button>`)
+      + `<div class="card"><div class="small">SESSION NOTES</div><textarea id="lfNotes" rows="2" style="width:100%;margin-top:6px;min-height:60px;font-family:inherit" placeholder="Energy, sleep, anything that hurt…">${esc(s.notes || '')}</textarea></div>`;
+    $('lfWork').style.display = '';
+  } else {
+    const nx = lfNextSplit(), all = lfAll(), lastOf = i => all.find(x => x.split === i), sinceTxt = d => { const n = Math.round((parseD(today) - parseD(d)) / DAY); return n === 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago'; };
+    top.innerHTML = `<div class="small">NEXT IN ROTATION</div><div class="h3" style="margin:2px 0 8px">${LF_SPLITS[nx].p.map(p => LF_ICON[p]).join('')} ${LF_SPLITS[nx].n}</div>
+      <div class="seg" style="margin-bottom:10px">${LF_SPLITS.map((x, i) => `<button class="${i === nx ? 'on' : ''}" data-split="${i}">${x.n}${lastOf(i) ? `<br><span style="font-size:11px;opacity:.7">${sinceTxt(lastOf(i).date)}</span>` : ''}</button>`).join('')}</div>
+      <button class="primary" id="lfGo" style="width:100%">Start ${LF_SPLITS[nx].n}</button>
+      <button class="ghost" id="lfSkip" style="width:100%;margin-top:8px">❤️ Skipping only${(() => { const L = lfLast('Skipping'); return L ? ` <span class="small">· last ${fmtShort(L.s.date)}</span>` : ''; })()} ${lfSkipPick ? '▲' : '▼'}</button>
+      ${lfSkipPick ? (() => { const sg = lfSuggest('Skipping'), pr = lfProgFor('Skipping', sg, true), tot = p => (+p.warm || 0) + p.rounds * p.work + (p.rounds - 1) * p.rest + (+p.cool || 0);
+        const item = (id, name, p, sub) => `<div class="drv"><div style="min-width:0"><b style="text-decoration:none">${esc(name)}</b><div class="small">${lfProgDesc(p)}${sub ? '<br>' + sub : ''}</div></div><button class="primary lfsm" data-skpick="${id}">▶ Start</button></div>`;
+        return `<div style="margin-top:6px">${sg ? item('auto', 'Next progression (from your last session)', pr, esc(sg.text)) : ''}${lfSkipWorkouts().map(p => item(p.id, p.name, p, p.note ? esc(p.note) : '')).join('')}
+          <button class="ghost lfsm" id="lfSkipNew" style="width:100%;margin-top:8px">＋ Create a skipping workout</button></div>`; })() : ''}
+      <button class="ghost" id="lfPast" style="width:100%;margin-top:8px">+ Log a past workout</button>`;
+    top.dataset.sel = nx;
+    $('lfWork').innerHTML = ''; $('lfWork').style.display = 'none';
+  }
+  // this week: sets per muscle (10–20 working sets/week is the usual growth range)
+  const wk = lfWeekStats(ws, we), since = lfSince(), mus = LF_GROUPS.filter(g => g !== 'Cardio');
+  const days = [...Array(7)].map((_, i) => localDate(new Date(wsD.getTime() + i * DAY)));
+  $('lfWeek').innerHTML = `<div class="h3">This week</div>
+    <div class="row" style="margin:8px 0 10px;flex-wrap:nowrap">${days.map((d, i) => { const p = wk.days[d] ? [...wk.days[d]] : []; return `<div style="flex:1;text-align:center"><div class="small">${'MTWTFSS'[i]}</div><div style="font-size:15px;min-height:22px;${d === today ? 'font-weight:700' : ''}">${p.length ? p.map(x => LF_ICON[x]).join('') : d > today ? '·' : '–'}</div></div>`; }).join('')}</div>
+    ${mus.map(g => { const n = wk.parts[g] || 0, col = n >= 10 ? 'var(--good)' : n > 0 ? 'var(--s4)' : 'var(--line)', sd = since[g];
+      return `<div style="margin:7px 0"><div class="row" style="justify-content:space-between"><span style="font-size:14px">${LF_ICON[g]} ${g}</span><span class="small"><b style="color:var(--text)">${n}</b> sets · ${sd ? (sd === today ? 'today' : Math.round((parseD(today) - parseD(sd)) / DAY) + 'd ago') : 'never'}</span></div>
+        <div class="hbar" style="margin-top:3px"><i style="width:${Math.min(100, n / 20 * 100)}%;background:${col}"></i></div></div>`; }).join('')}
+    <div class="note">Working sets this week per muscle (warm-ups and drops not counted). About 10–20 a week is the usual range for growth; green = 10+.</div>`;
+  // progress per exercise: best estimated 1-rep max
+  const per = {}; lfAll().slice().reverse().forEach(s => (s.ex || []).forEach(x => { if(lfKind(x.n) !== 'w') return; const v = Math.max(0, ...lfWork(x).map(lfE1)); if(!v) return;
+    (per[x.n] = per[x.n] || {p: x.p, pts: []}).pts.push({t: s.start || parseD(s.date).getTime(), d: s.date, v, top: lfWork(x).slice().sort((a, b) => lfE1(b) - lfE1(a))[0]}); }));
+  const names = Object.keys(per).sort((a, b) => per[b].pts[per[b].pts.length - 1].t - per[a].pts[per[a].pts.length - 1].t);
+  $('lfProg').innerHTML = `<div class="h3">Progress</div>` + (names.length ? `<div class="small" style="margin-bottom:6px">Estimated 1-rep max from your best set (kg × (1 + reps/30)). Tap for the chart.</div>` + names.slice(0, lfProgAll ? 99 : 8).map(n => { const ps = per[n].pts, last = ps[ps.length - 1], best = Math.max(...ps.map(p => p.v)), first = ps.find(p => p.t >= last.t - 56 * DAY) || ps[0];
+      return `<div class="drv" data-prog="${esc(n)}" style="cursor:pointer"><div><b style="text-decoration:none">${esc(n)}</b><div class="small">${LF_ICON[per[n].p] || ''} last ${fmtShort(last.d)}: ${lfSetTxt({...last.top, n: 1}, n)}</div></div>
+        <div style="text-align:right"><b>${last.v.toFixed(1)}</b><span class="small"> kg</span><div class="small">${last.v >= best - 0.01 && ps.length > 1 ? '🏆 best' : 'best ' + best.toFixed(1)}${ps.length > 1 && first !== last ? ` · ${last.v - first.v >= 0 ? '+' : '−'}${Math.abs(last.v - first.v).toFixed(1)} in 8 wk` : ''}</div></div></div>
+        ${lfProgOpen === n && ps.length > 1 ? `<div>${lineChart([{name: n, color: 'var(--s2)', pts: ps.map(p => ({x: p.t, y: +p.v.toFixed(1), tip: `<b>${fmtShort(p.d)}</b><br>${lfSetTxt({...p.top, n: 1}, n)} → ${p.v.toFixed(1)} kg`}))}], ps[0].t, ps[ps.length - 1].t, 'kg')}</div>` : ''}`; }).join('')
+      + (names.length > 8 ? `<button class="ghost" id="lfProgMore" style="width:100%;margin-top:6px">${lfProgAll ? 'Show fewer' : `Show all ${names.length}`}</button>` : '') : '<div class="note">Your exercises appear here after the first workout.</div>');
+  // history
+  const hist = lfAll();
+  $('lfHist').innerHTML = `<div class="h3">History</div>` + (hist.length ? hist.slice(0, lfHistN).map(s => { const sets = (s.ex || []).reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0), dur = s.end && s.start ? Math.round((s.end - s.start) / 60000) : null;
+      return `<div class="drv" data-edit="${s.id}" style="cursor:pointer"><div><b style="text-decoration:none">${esc(s.name || 'Workout')}</b><div class="small">${fmtShort(s.date)}${dur ? ' · ' + dur + ' min' : ''}${(() => { const k = (s.ex || []).find(x => lfKind(x.n) === 'skip'); if(!k) return ''; const T = lfSkipTot(k); return T.skips ? ` · ❤️ ${T.skips.toLocaleString('en-IN')} skips in ${lfMs(T.secs)}` : ` · ❤️ ${T.rounds} rounds`; })()} · ${(s.ex || []).length} exercises · ${sets} sets${s.hr && s.hr.avg ? ` · HR ${s.hr.avg}/${s.hr.max || '–'}` : ''}${s.hr && s.hr.kcal ? ` · ${s.hr.kcal} kcal` : ''}</div>
+        <div class="small">${[...new Set((s.ex || []).map(x => x.p))].map(p => LF_ICON[p] || '').join(' ')} ${(s.ex || []).slice(0, 4).map(x => esc(x.n)).join(', ')}${(s.ex || []).length > 4 ? '…' : ''}</div></div><span class="small">Edit / delete ›</span></div>`; }).join('')
+      + (hist.length > lfHistN ? `<button class="ghost" id="lfHistMore" style="width:100%;margin-top:6px">Show more</button>` : '') : '<div class="note">No strength workouts yet.</div>');
+  try{ lfSkipCard(); }catch(e){ log('Skipping card', errText(e)); }
+  lfBind(); lfTick();
+}
+
+// Skipping progress: compare sessions with the same plan (rounds × skip / rest) and the same context (on its own vs after strength)
+let lfSkipSel = null;
+function lfSkipTot(x){ const rs = lfWork(x), skips = rs.reduce((a, t) => a + (+t.reps || 0), 0) + (+x.total || 0), secs = rs.reduce((a, t) => a + (+t.sec || 0), 0);
+  return {skips, secs, rounds: rs.length, spm: skips && secs ? Math.round(skips / (secs / 60)) : 0}; }
+function lfSkipSessions(){
+  const out = [];
+  lfAll().slice().reverse().forEach(s => (s.ex || []).forEach(x => { if(lfKind(x.n) !== 'skip') return; const rs = lfWork(x); if(!rs.length) return;
+    const p = x.prog || {rounds: rs.length, work: Math.max(...rs.map(t => +t.sec || 0)), rest: ''}, solo = lfIsSolo(s);
+    const key = (p.custom && p.custom.length ? `Custom ${p.custom.length} rounds (${p.custom.map(r => lfMs(r.work)).join(', ')})` : `${rs.length} × ${lfMs(p.work)}${p.rest !== '' ? ' / ' + p.rest + ' s rest' : ''}`) + ` · ${solo ? 'on its own' : 'after strength'}`;
+    const tot = rs.reduce((a, t) => a + (+t.reps || 0), 0) + (+x.total || 0);
+    out.push({s, x, rs, key, date: s.date, t: s.start || parseD(s.date).getTime(), hr: x.hr || {}, tot}); }));
+  return out;
+}
+function lfSkipCard(){
+  const c = $('lfSkipC'); if(!c) return; const all = lfSkipSessions(); if(!all.length){ c.style.display = 'none'; return; }
+  c.style.display = '';
+  const keys = [...new Set(all.map(o => o.key))], last = all[all.length - 1], key = keys.includes(lfSkipSel) ? lfSkipSel : last.key, same = all.filter(o => o.key === key), cur = same[same.length - 1];
+  const withHr = same.filter(o => o.hr.avg), prev = withHr.filter(o => o !== cur).slice(-1)[0], first = withHr[0];
+  const d = (a, b, inv, u = '') => a === '' || a == null || b == null || b === '' ? '' : (() => { const x = a - b; if(Math.abs(x) < 1) return ' <span class="small">(same)</span>'; const good = inv ? x < 0 : x > 0; return ` <span style="color:var(${good ? '--good' : '--bad'});font-size:12px">${x > 0 ? '+' : '−'}${Math.abs(Math.round(x))}${u}</span>`; })();
+  const H = cur.hr, P = prev ? prev.hr : null;
+  const kp = (l, v, u, dd) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v === '' || v == null ? '–' : v}<small style="font-size:12px;font-weight:600"> ${u}</small>${dd || ''}</div></div>`;
+  const bars = cur.rs.filter(t => t.hA).length ? (() => { const rs = cur.rs, mx = Math.max(...rs.map(t => t.hP || t.hA || 0), 170), mn = Math.min(...rs.map(t => t.hA || 200), 120) - 10, W = 320, Hh = 120, bw = W / rs.length;
+      return `<svg class="chart" viewBox="0 0 ${W} ${Hh + 30}">${rs.map((t, k) => { const h = t.hA ? (t.hA - mn) / (mx - mn) * Hh : 0, x0 = k * bw + 3;
+        return `<rect x="${x0}" y="${Hh - h + 4}" width="${bw - 6}" height="${h}" rx="3" style="fill:var(--s5)"/><text x="${x0 + (bw - 6) / 2}" y="${Hh - h}" text-anchor="middle">${t.hA || ''}</text>
+          <text x="${x0 + (bw - 6) / 2}" y="${Hh + 18}" text-anchor="middle">R${k + 1}</text>${t.hD != null ? `<text x="${x0 + (bw - 6) / 2}" y="${Hh + 29}" text-anchor="middle" style="fill:var(--s1)">↓${t.hD}</text>` : ''}`; }).join('')}</svg>
+        <div class="small">Bars: average HR in each round. Blue ↓: how many bpm HR fell during the rest after it.</div>`; })() : '';
+  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">❤️ Skipping</div><span class="small">${all.length} session${all.length === 1 ? '' : 's'}</span></div>
+    ${keys.length > 1 ? `<select id="lfSkipKey" style="margin:8px 0">${keys.map(k => `<option ${k === key ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>` : `<div class="small" style="margin:4px 0 8px">${esc(key)}</div>`}
+    <div class="small" style="margin-bottom:6px">Latest: ${fmtShort(cur.date)}${prev ? ` · compared with ${fmtShort(prev.date)}` : ''}</div>
+    ${(() => { const T = lfSkipTot(cur.x), PT = prev ? lfSkipTot(prev.x) : (same.length > 1 ? lfSkipTot(same[same.length - 2].x) : null), F = first && first !== cur ? lfSkipTot(first.x) : (same.length > 1 && same[0] !== cur ? lfSkipTot(same[0].x) : null), F0 = same[0];
+      return `<div class="lftot"><div><div class="small">TOTAL SKIPS</div><div class="v">${T.skips ? T.skips.toLocaleString('en-IN') : '–'}${PT && PT.skips && T.skips ? d(T.skips, PT.skips, false) : ''}</div></div>
+        <div><div class="small">SKIPPING TIME</div><div class="v">${lfMs(T.secs)}</div></div><div><div class="small">PER MINUTE</div><div class="v">${T.spm || '–'}${PT && PT.spm && T.spm ? d(T.spm, PT.spm, false) : ''}</div></div></div>
+        ${F && F.skips && T.skips && F0 !== cur ? `<div class="small" style="margin-bottom:6px">First time on this plan (${fmtShort(F0.date)}): ${F.skips.toLocaleString('en-IN')} skips (${F.spm}/min) → now <b>${T.skips.toLocaleString('en-IN')}</b> (${T.spm}/min), ${T.skips >= F.skips ? '+' : '−'}${Math.abs(T.skips - F.skips).toLocaleString('en-IN')}.</div>` : ''}`; })()}
+    <div class="kpis">${kp('Avg HR in rounds', H.avg, 'bpm', P && d(H.avg, P.avg, true))}${kp('Peak HR', H.peak, 'bpm', P && d(H.peak, P.peak, true))}
+      ${kp('HR drop in rests', H.drop === '' || H.drop == null ? '' : '−' + H.drop, 'bpm', P && d(H.drop, P.drop, false))}${(() => { const br = cur.rs.map((t, k) => ({k, n: +t.reps || 0})).sort((a, b) => b.n - a.n)[0]; return kp('Best round', br && br.n ? br.n : '', br && br.n ? `skips (R${br.k + 1})` : ''); })()}</div>
+    ${first && first !== cur && cur.hr.avg ? `<div class="note" style="margin-top:8px">Since ${fmtShort(first.date)} on this plan: round HR ${first.hr.avg} → <b>${cur.hr.avg}</b> bpm${first.hr.drop !== '' && cur.hr.drop !== '' ? ` · rest drop ${first.hr.drop} → <b>${cur.hr.drop}</b> bpm` : ''}. ${cur.hr.avg < first.hr.avg - 2 ? 'Same work at a lower heart rate: your fitness is improving.' : cur.hr.avg > first.hr.avg + 2 ? 'Higher than at the start: check sleep, heat, or whether it came after a hard session.' : 'Holding steady.'}</div>` : ''}
+    ${!H.avg ? `<div class="note" style="margin-top:8px">No heart rate for this session yet. Start a <b>Jump Rope</b> workout on the Watch next time; Outdo reads it when you finish.${NATIVE ? ` <button class="ghost lfsm" id="lfSkipHrBtn">↻ Read heart rate now</button>` : ''}</div>` : ''}
+    ${bars}
+    ${(() => { const rs = cur.rs, pr = prev ? prev.rs : (same.length > 1 ? same[same.length - 2].rs : null); if(!rs.some(t => t.reps || t.hA)) return '';
+        const dd = (a, b, inv) => a === '' || a == null || b === '' || b == null || !b ? '' : (() => { const x = a - b; if(!x) return ''; const good = inv ? x < 0 : x > 0; return `<span style="color:var(${good ? '--good' : '--bad'});font-size:10.5px"> ${x > 0 ? '+' : '−'}${Math.abs(x)}</span>`; })();
+        return `<table style="margin-top:10px"><tr><th>Round</th><th>Time</th><th>Skips</th><th>/min</th><th>Avg HR</th><th>Peak</th><th>Rest ↓</th></tr>${rs.map((t, k) => { const q = pr && pr[k], spm = t.reps && t.sec ? Math.round(t.reps / (t.sec / 60)) : '', qs = q && q.reps && q.sec ? Math.round(q.reps / (q.sec / 60)) : '';
+          return `<tr><td>R${k + 1}</td><td>${lfMs(t.sec)}</td><td><b>${t.reps || '–'}</b>${dd(+t.reps || '', q ? +q.reps || '' : '')}</td><td>${spm || '–'}${dd(spm, qs)}</td><td>${t.hA || '–'}${dd(t.hA, q && q.hA, true)}</td><td>${t.hP || '–'}</td><td>${t.hD != null ? '−' + t.hD : '–'}${dd(t.hD, q && q.hD)}</td></tr>`; }).join('')}</table>
+          <div class="small">${pr ? `Small numbers: change vs the same round on ${fmtShort((prev || same[same.length - 2]).date)} (green = better: more skips, lower HR, bigger drop in rest).` : 'Next time on this plan, each round is compared with today.'}${rs.some(t => t.reps && t.hA) ? ' Watch for rounds where skips fall but HR keeps rising: that’s where fatigue starts.' : ''}</div>`; })()}
+    ${withHr.length >= 2 ? lineChart([{name: 'Avg HR in rounds', color: 'var(--s5)', pts: withHr.map(o => ({x: o.t, y: o.hr.avg, tip: `<b>${fmtShort(o.date)}</b><br>Round HR ${o.hr.avg} · peak ${o.hr.peak}${o.hr.drop !== '' ? ` · rest drop ${o.hr.drop}` : ''}`}))}], withHr[0].t, withHr[withHr.length - 1].t, 'bpm') + '<div class="small">Average round HR over time on this plan (lower is fitter).</div>' : ''}
+    ${same.length > 1 ? `<div class="small" style="margin-top:10px;font-weight:600">ALL SESSIONS ON THIS PLAN</div><table><tr><th>Date</th><th>Skips</th><th>Time</th><th>/min</th><th>Avg HR</th><th>Rest ↓</th></tr>${same.slice().reverse().map(o => { const T = lfSkipTot(o.x);
+        return `<tr ${o === cur ? 'style="font-weight:700"' : ''}><td>${fmtShort(o.date)}</td><td>${T.skips ? T.skips.toLocaleString('en-IN') : '–'}</td><td>${lfMs(T.secs)}</td><td>${T.spm || '–'}</td><td>${o.hr.avg || '–'}</td><td>${o.hr.drop !== '' && o.hr.drop != null ? '−' + o.hr.drop : '–'}</td></tr>`; }).join('')}</table>
+      ${same.filter(o => lfSkipTot(o.x).skips).length >= 2 ? lineChart([{name: 'Total skips', color: 'var(--s2)', pts: same.filter(o => lfSkipTot(o.x).skips).map(o => { const T = lfSkipTot(o.x); return {x: o.t, y: T.skips, tip: `<b>${fmtShort(o.date)}</b><br>${T.skips} skips in ${lfMs(T.secs)} (${T.spm}/min)`}; })}], same[0].t, same[same.length - 1].t, '') + '<div class="small">Total skips per session on this plan (higher is better).</div>' : ''}` : ''}
+    <div class="note">Fair comparisons: same plan, same context. Wrist HR while skipping is noisier than on the treadmill, so read the trend over weeks rather than one session.</div>`;
+  if($('lfSkipKey')) $('lfSkipKey').onchange = e => { lfSkipSel = e.target.value; lfSkipCard(); bindTips('#tab-lift'); };
+  if($('lfSkipHrBtn')) $('lfSkipHrBtn').onclick = async () => { const s = lfAll().find(o => o.id === cur.s.id); if(s && await lfAttachHr(s)){ lfStore(s); renderLift(); } else showBanner('No heart-rate samples found in Apple Health for that session.'); };
+}
+// ---------- Workouts tab: Strength exercise library + custom Skipping workouts ----------
+const LF_KIND_NAME = {w: 'Weights', bw: 'Bodyweight', t: 'Timed hold', skip: 'Skipping (time + count)'};
+const LF_SKIP_PRESETS = [{id: 'p_beg', name: 'Beginner skipping', warm: 300, rounds: 8, work: 30, rest: 30, cool: 0, note: 'Start here: 8 × 30 s'},
+  {id: 'p_end', name: 'Endurance 10 × 1 min', warm: 300, rounds: 10, work: 60, rest: 30, cool: 120, note: 'Once 8 × 60 s feels steady'},
+  {id: 'p_fin', name: 'Quick finisher', warm: 60, rounds: 5, work: 45, rest: 30, cool: 0, note: 'After a strength session'}];
+let libTab = 'treadmill', libGroup = 'Chest', libOpen = null, skwEdit = null;
+function lfSkipWorkouts(){ return [...(lfCfg().skipW || []), ...LF_SKIP_PRESETS.filter(p => !(lfCfg().skipHidden || []).includes(p.id)).map(p => ({...p, preset: true}))]; }
+function renderLibrary(){
+  const seg = $('libSeg'); if(!seg) return;
+  seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.lib === libTab));
+  $('wkListView').style.display = libTab === 'treadmill' && !ED ? '' : 'none';
+  $('wkEditor').style.display = libTab === 'treadmill' && ED ? 'block' : 'none';
+  $('libStrength').style.display = libTab === 'strength' ? '' : 'none';
+  $('libSkip').style.display = libTab === 'skipping' ? '' : 'none';
+  $('libPlan').style.display = libTab === 'plan' ? '' : 'none'; if(libTab === 'plan') renderWeekPlanner($('libPlan'));
+  if(libTab === 'strength') renderExLib(); if(libTab === 'skipping') renderSkipLib();
+}
+function lfRecentHtml(filter, title){
+  const list = lfAll().filter(filter);
+  if(!list.length) return `<div class="card"><div class="h3">${title}</div><div class="note">None logged yet.</div></div>`;
+  return `<div class="card"><div class="h3">${title}</div>${list.slice(0, 5).map(s => { const dur = s.end && s.start ? Math.round((s.end - s.start) / 60000) : null, k = (s.ex || []).find(x => lfKind(x.n) === 'skip'), T = k ? lfSkipTot(k) : null;
+      const sets = (s.ex || []).reduce((a, x) => a + (lfKind(x.n) === 'skip' ? 0 : lfWork(x).reduce((b, t) => b + (t.n || 1), 0)), 0);
+      return `<div class="drv"><div style="min-width:0"><b style="text-decoration:none">${esc(s.name || 'Workout')}</b><div class="small">${fmtShort(s.date)}${dur ? ' · ' + dur + ' min' : ''}${sets ? ` · ${sets} sets` : ''}${T ? (T.skips ? ` · ❤️ ${T.skips.toLocaleString('en-IN')} skips in ${lfMs(T.secs)}` : ` · ❤️ ${T.rounds} rounds`) : ''}${s.hr && s.hr.avg ? ` · HR ${s.hr.avg}` : ''}</div></div>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ghost lfsm" data-recedit="${s.id}">Edit</button><button class="ghost lfsm" data-recdel="${s.id}" style="color:var(--bad)">Delete</button></div></div>`; }).join('')}
+    ${list.length > 5 ? `<button class="ghost lfsm" data-recall="1" style="width:100%;margin-top:8px">See all ${list.length} in Strength › History</button>` : ''}</div>`;
+}
+function lfRecentBind(root, redraw){
+  root.querySelectorAll('[data-recedit]').forEach(b => b.onclick = () => { if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first.'); showTab('lift'); lfEdit(b.dataset.recedit); });
+  root.querySelectorAll('[data-recdel]').forEach(b => b.onclick = () => { const s = lfAll().find(x => x.id === b.dataset.recdel); if(s && confirm(`Delete ${s.name} on ${fmtShort(s.date)}? This can't be undone.`)){ lfDelete(s.id); redraw(); showBanner('Workout deleted.'); } });
+  root.querySelectorAll('[data-recall]').forEach(b => b.onclick = () => { showTab('lift'); setTimeout(() => { const h = $('lfHist'); if(h) h.scrollIntoView({behavior: 'smooth'}); }, 50); });
+}
+function renderExLib(){
+  const c = lfCfg(), g = libGroup, hid = c.hidden[g] || [], custom = c.custom[g] || [], base = LF_BASE[g] || [];
+  const row = (n, isCustom, hidden) => { const k = lfKind(n), L = lfLast(n), open = libOpen === g + '|' + n, rr = lfRangeOf(n);
+    return `<div class="drv ${hidden ? 'off' : ''}" style="display:block"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap;cursor:pointer" data-exo="${esc(n)}">
+      <div style="min-width:0"><b>${esc(n)}</b> <span class="pill" style="font-size:10.5px;padding:2px 7px">${isCustom ? 'Custom' : 'Built-in'}</span>
+        <div class="small">${LF_KIND_NAME[k]}${k === 'w' ? ` · ${rr[0]}–${rr[1]} reps` : ''}${k !== 'skip' ? ` · rest ${lfRestOf(n)} s` : ''}${L ? ` · last ${fmtShort(L.s.date)}: ${lfWork(L.x).slice(0, 3).map(t => lfSetTxt(t, n)).join(', ')}` : ''}</div></div>
+      <span class="small">${open ? '▲' : '▼'}</span></div>
+      ${open ? `<div style="margin:10px 0 4px">
+        ${isCustom ? `<label class="small">Type<select data-exk="${esc(n)}">${Object.entries(LF_KIND_NAME).map(([v, t]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+        <div class="fgrid" style="margin-top:6px">${k === 'w' ? `<label class="small">Rep range (low)<input data-exr="${esc(n)}:0" value="${rr[0]}" inputmode="numeric"></label><label class="small">Rep range (high)<input data-exr="${esc(n)}:1" value="${rr[1]}" inputmode="numeric"></label>` : ''}
+          ${k !== 'skip' ? `<label class="small">Rest between sets<select data-exrest="${esc(n)}">${LF_RESTS.map(v => `<option value="${v}" ${v === lfRestOf(n) ? 'selected' : ''}>${v} s</option>`).join('')}</select></label>` : ''}</div>
+        <div class="row" style="gap:6px;margin-top:8px">${isCustom ? `<button class="ghost lfsm" data-exdel="${esc(n)}" style="color:var(--bad)">Delete</button>` : `<button class="ghost lfsm" data-exhide="${esc(n)}">${hidden ? '👁 Show in lists' : '🚫 Hide from lists'}</button>`}</div>
+        ${k === 'w' ? '<div class="small" style="margin-top:6px">Outdo adds reps until every set reaches the top of the range, then suggests more weight.</div>' : ''}</div>` : ''}</div>`; };
+  $('libStrength').innerHTML = lfRecentHtml(s => (s.ex || []).some(x => lfKind(x.n) !== 'skip'), '💪 Your strength workouts') + `<div class="card"><div class="h3" style="margin-bottom:8px">Exercise library</div><div class="seg">${LF_GROUPS.map(x => `<button class="${x === g ? 'on' : ''}" data-libg="${x}">${LF_ICON[x]} ${x}</button>`).join('')}</div>
+      <div class="small" style="margin-top:8px">Splits: ${LF_SPLITS.map(s => s.n).join(' → ')}. ${LF_SPLITS.filter(s => s.p.includes(g)).map(s => `${g} is trained on <b>${s.n}</b> days.`).join(' ')}</div></div>
+    <div class="card"><div class="h3">${LF_ICON[g]} ${g} exercises</div>
+      ${[...base.filter(n => !hid.includes(n)).map(n => row(n, false, false)), ...custom.map(n => row(n, true, false))].join('')}
+      <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div class="small" style="font-weight:600">Add a ${g} exercise</div>
+        <div class="row" style="gap:6px;margin-top:6px;flex-wrap:nowrap"><input id="libNew" placeholder="e.g. Incline DB Press" style="flex:2;min-width:0"><select id="libNewK" style="flex:1;min-width:0">${Object.entries(LF_KIND_NAME).map(([v, t]) => `<option value="${v}">${t.split(' ')[0]}</option>`).join('')}</select></div>
+        <button class="primary" id="libAdd" style="width:100%;margin-top:8px">+ Add exercise</button></div>
+      ${hid.length ? `<div class="small" style="margin-top:14px;font-weight:600">Hidden</div>${hid.map(n => row(n, false, true)).join('')}` : ''}</div>`;
+  const T = $('libStrength'), on = (sel, fn) => T.querySelectorAll(sel).forEach(b => b.onclick = fn.bind(null, b));
+  lfRecentBind(T, renderExLib);
+  on('[data-libg]', b => { libGroup = b.dataset.libg; libOpen = null; renderExLib(); });
+  on('[data-exo]', b => { const key = g + '|' + b.dataset.exo; libOpen = libOpen === key ? null : key; renderExLib(); });
+  T.querySelectorAll('[data-exk]').forEach(s => s.onchange = () => { lfSetCfg({kinds: {...(lfCfg().kinds || {}), [s.dataset.exk]: s.value}}); renderExLib(); });
+  T.querySelectorAll('[data-exr]').forEach(inp => inp.onchange = () => { const [n, k] = inp.dataset.exr.split(':'), r = [...lfRangeOf(n)]; r[+k] = Math.max(1, Math.min(50, Math.round(+inp.value || r[+k])));
+    if(r[0] > r[1]) r.reverse(); lfSetCfg({ranges: {...lfCfg().ranges, [n]: r}}); renderExLib(); });
+  T.querySelectorAll('[data-exrest]').forEach(s => s.onchange = () => { lfSetCfg({restEx: {...lfCfg().restEx, [s.dataset.exrest]: +s.value}}); renderExLib(); });
+  on('[data-exhide]', b => { const n = b.dataset.exhide, h = lfCfg().hidden, a = h[g] || []; lfSetCfg({hidden: {...h, [g]: a.includes(n) ? a.filter(x => x !== n) : [...a, n]}}); libOpen = null; renderExLib(); });
+  on('[data-exdel]', b => { const n = b.dataset.exdel; if(!confirm(`Delete "${n}"? Past workouts keep their sets.`)) return; const cu = lfCfg().custom; lfSetCfg({custom: {...cu, [g]: (cu[g] || []).filter(x => x !== n)}}); libOpen = null; renderExLib(); });
+  $('libAdd').onclick = () => { const n = $('libNew').value.trim(); if(!n) return; if(LF_GROUPS.some(x => lfExList(x).some(e => e.toLowerCase() === n.toLowerCase()) || (LF_BASE[x] || []).some(e => e.toLowerCase() === n.toLowerCase()))) return showBanner(`"${n}" already exists.`);
+    const cu = lfCfg().custom; lfSetCfg({custom: {...cu, [g]: [...(cu[g] || []), n]}, kinds: {...(lfCfg().kinds || {}), [n]: $('libNewK').value}}); showBanner(`Added ${n} to ${g}.`); renderExLib(); };
+}
+function renderSkipLib(){
+  const list = lfSkipWorkouts(), total = p => (+p.warm || 0) + p.rounds * p.work + (p.rounds - 1) * p.rest + (+p.cool || 0);
+  const ed = skwEdit, F = (f, v, lab, unit) => `<label class="small" style="flex:1;min-width:0">${lab}<input data-skf="${f}" value="${v}" inputmode="numeric" style="text-align:center;padding:9px 4px;font-size:16px;font-weight:600"><span style="font-size:10.5px">${unit}</span></label>`;
+  $('libSkip').innerHTML = (ed ? `<div class="card"><div class="h3">${ed.id ? 'Edit' : 'New'} skipping workout</div>
+      <label class="small">Name<input id="skwName" value="${esc(ed.name || '')}" placeholder="e.g. 10 × 1 min"></label>
+      ${lfProgEditor(ed, 'w')}
+      <div class="row" style="gap:6px;margin-top:10px"><button class="primary" id="skwSave" style="flex:2">Save</button><button class="ghost" id="skwCancel" style="flex:1">Cancel</button>${ed.id && !ed.preset ? `<button class="ghost" id="skwDel" style="color:var(--bad)">Delete</button>` : ''}</div></div>`
+    : `<button class="primary" id="skwNew" style="width:100%;margin:10px 0">＋ New skipping workout</button>`)
+    + `<div class="card"><div class="h3">Skipping workouts</div>${list.map(p => `<div class="drv"><div style="min-width:0"><b>${esc(p.name)}</b>${p.preset ? ' <span class="pill" style="font-size:10.5px;padding:2px 7px">Built-in</span>' : ''}
+        <div class="small">${lfProgDesc(p)}${p.note ? ' · ' + esc(p.note) : ''}</div></div>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ghost lfsm" data-skwe="${p.id}">${p.preset ? 'Copy' : 'Edit'}</button><button class="primary lfsm" data-skwgo="${p.id}">▶ Start</button></div></div>`).join('')}
+      <div class="note">Start opens the timer in Strength. Your progression suggestions still appear there and you can tweak the plan before pressing start. Add Skipping to any strength workout from its exercise list (Cardio).</div></div>${lfRecentHtml(s => (s.ex || []).some(x => lfKind(x.n) === 'skip'), '❤️ Your skipping sessions')}`;
+  const T = $('libSkip'), on = (sel, fn) => T.querySelectorAll(sel).forEach(b => b.onclick = fn.bind(null, b));
+  if($('skwNew')) $('skwNew').onclick = () => { skwEdit = {name: '', warm: 300, rounds: 8, work: 30, rest: 30, cool: 0}; renderSkipLib(); };
+  on('[data-skwe]', b => { const p = list.find(x => x.id === b.dataset.skwe); skwEdit = p.preset ? {...p, id: null, preset: false, name: p.name + ' (mine)'} : {...p}; renderSkipLib(); window.scrollTo({top: 0}); });
+  on('[data-skwgo]', b => { const p = list.find(x => x.id === b.dataset.skwgo); if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first (Strength section).');
+    lfStart(-2, {prog: JSON.parse(JSON.stringify({warm: +p.warm || 0, rounds: p.rounds, work: p.work, rest: p.rest, cool: +p.cool || 0, ...(p.custom ? {custom: p.custom} : {})})), name: p.name}); showTab('lift'); });
+  lfPeBind(T, renderSkipLib); lfRecentBind(T, renderSkipLib);
+  if($('skwCancel')) $('skwCancel').onclick = () => { skwEdit = null; renderSkipLib(); };
+  if($('skwSave')) $('skwSave').onclick = () => { const name = $('skwName').value.trim() || (skwEdit.custom && skwEdit.custom.length ? `${skwEdit.custom.length} custom rounds` : `${skwEdit.rounds} × ${lfMs(skwEdit.work)}`), a = lfCfg().skipW || [];
+    const w = {id: skwEdit.id || newId('skw'), name, warm: skwEdit.warm, rounds: skwEdit.rounds, work: skwEdit.work, rest: skwEdit.rest, cool: skwEdit.cool, ...(skwEdit.custom && skwEdit.custom.length ? {custom: skwEdit.custom.map(r => ({...r}))} : {})};
+    lfSetCfg({skipW: [...a.filter(x => x.id !== w.id), w]}); skwEdit = null; renderSkipLib(); };
+  if($('skwDel')) $('skwDel').onclick = () => { if(!confirm('Delete this skipping workout?')) return; lfSetCfg({skipW: (lfCfg().skipW || []).filter(x => x.id !== skwEdit.id)}); skwEdit = null; renderSkipLib(); };
+}
+// ================= WEEKLY PLAN (treadmill + strength + skipping) =================
+// S.week = {0..6 (Sun..Sat): [{t:'tread', id} | {t:'lift', split:'next'|0..3} | {t:'skip', id:'auto'|<skipping workout id>}]}
+function wpWeek(){
+  const w = S.week; if(w && typeof w === 'object' && [0, 1, 2, 3, 4, 5, 6].every(d => Array.isArray(w[d]))) return w;
+  const out = {}; plan().forEach((id, d) => { out[d] = id === 'rest' ? [] : [{t: 'tread', id}]; }); return out;
+}
+function wpSave(w){ S.week = w; const p = plan(); for(let d = 0; d < 7; d++){ const tr = w[d].find(x => x.t === 'tread'); p[d] = tr ? tr.id : 'rest'; } S.plan = p; save('pt_settings', S); }
+function wpTreadKind(w){ if(!w) return 'easy'; const n = (w.name || '') + ' ' + (w.desc || ''); if(/5k|benchmark|test/i.test(n)) return 'test';
+  if(/zone ?2|\bz2\b|easy|recovery/i.test(n) || w.id === 'z2') return 'easy'; return flattenSteps(w.steps || []).some(s => s.mode === 'run') ? 'run' : 'easy'; }
+// resolve 'next' strength items into split names for the 7 days starting Monday of this week
+function wpResolve(){
+  const w = wpWeek(), ws = weekStart(new Date()), today = localDate(new Date()), days = [];
+  const lifts = lfAll(); let nxt = lfNextSplit();
+  for(let i = 0; i < 7; i++){
+    const dt = new Date(ws.getTime() + i * DAY), ds = localDate(dt), dow = dt.getDay(), items = [];
+    (w[dow] || []).forEach(it => {
+      if(it.t === 'tread'){ const wk = findWorkout(it.id); if(wk) items.push({...it, name: wk.name, kind: wpTreadKind(wk), wk}); }
+      else if(it.t === 'lift'){ let sp = it.split;
+        if(ds < today){ const done = lifts.find(l => l.date === ds && l.split >= 0); sp = done ? done.split : (sp === 'next' ? -1 : sp); }
+        else if(sp === 'next'){ const doneToday = ds === today && lifts.find(l => l.date === ds && l.split >= 0); sp = doneToday ? doneToday.split : nxt; nxt = (sp + 1) % LF_SPLITS.length; }
+        else nxt = (sp + 1) % LF_SPLITS.length;
+        items.push({...it, sp, name: sp >= 0 ? LF_SPLITS[sp].n : 'Strength', kind: sp === 3 ? 'legs' : 'lift'}); }
+      else if(it.t === 'skip'){ const sw = it.id === 'auto' ? null : lfSkipWorkouts().find(x => x.id === it.id); items.push({...it, sw, name: sw ? sw.name : 'Skipping (next progression)', kind: 'skip'}); }
+    });
+    days.push({ds, dow, items, past: ds < today, today: ds === today});
+  }
+  return days;
+}
+function wpDone(ds, it){
+  if(it.t === 'tread') return load('pt_history', []).some(r => r.date === ds && r.source !== 'watch');
+  if(it.t === 'lift') return lfAll().some(l => l.date === ds && (l.ex || []).some(x => lfKind(x.n) !== 'skip'));
+  return lfAll().some(l => l.date === ds && (l.ex || []).some(x => lfKind(x.n) === 'skip'));
+}
+// clash rules: things that stack load on the same tissues or crowd the Zone 4 budget
+function wpWarnings(days){
+  const W = [], nm = d => DOW[d.dow].slice(0, 3), has = (d, k) => d.items.some(x => (Array.isArray(k) ? k : [k]).includes(x.kind));
+  days.forEach((d, i) => { const n = days[(i + 1) % 7], nextDay = i < 6 ? n : null;
+    if(has(d, 'skip') && has(d, ['run', 'test'])) W.push(`${nm(d)}: skipping and a run on the same day: both load calves and Achilles and push into Zone 4.`);
+    if(nextDay && has(d, 'skip') && has(nextDay, ['run', 'test'])) W.push(`${nm(d)} → ${nm(nextDay)}: skipping the day before a run. Move skipping to a day before a rest or easy day.`);
+    if(nextDay && has(d, 'legs') && has(nextDay, ['run', 'test'])) W.push(`${nm(d)} → ${nm(nextDay)}: Legs strength the day before a run: tired legs raise HR and injury risk. Swap the order or move Legs.`);
+    if(nextDay && has(nextDay, 'test') && d.items.some(x => x.kind !== 'easy')) W.push(`${nm(nextDay)} has a 5K test: keep ${nm(d)} easy (Zone 2 walk or rest).`);
+    const sp = d.items.filter(x => x.t === 'lift').map(x => x.sp); if(nextDay) nextDay.items.filter(x => x.t === 'lift').forEach(x => { if(sp.includes(x.sp) && x.sp >= 0) W.push(`${nm(d)} and ${nm(nextDay)}: ${x.name} two days running: muscles need ~48 h.`); });
+    if(d.items.filter(x => x.t === 'lift').length > 1) W.push(`${nm(d)}: two strength sessions planned on one day.`); });
+  const z4 = days.reduce((a, d) => a + d.items.filter(x => ['run', 'test', 'skip'].includes(x.kind)).length, 0);
+  if(z4 > 4) W.push(`${z4} hard sessions (runs + skipping) this week: your Zone 4 budget suits about 4. Make one of them Zone 2.`);
+  if(!days.some(d => !d.items.length)) W.push('No full rest day this week: plan at least one (an easy walk is fine).');
+  for(let i = 0; i + 2 < 7; i++) if([0, 1, 2].every(k => days[i + k].items.some(x => ['run', 'test', 'skip', 'legs'].includes(x.kind)))){ W.push(`${nm(days[i])}–${nm(days[i + 2])}: three hard days in a row. Put an easy day in between.`); break; }
+  return [...new Set(W)];
+}
+// readiness-aware advice for one planned item (READY.lvl: 0 good, 1 take it easier, 2 recovery)
+function wpAdvice(it){
+  const L = READY && READY.lvl != null ? READY.lvl : null; if(!L) return '';
+  if(L === 2) return it.kind === 'easy' ? 'Recovery day: keep it truly easy, or rest.' : it.t === 'lift' ? 'Recovery day: skip it, or do a light version (same weights, 1 set per exercise, stop well short of failure).' : 'Recovery day: swap for a Zone 2 walk or rest.';
+  return it.t === 'lift' ? 'Take it easier: same weights, one set less per exercise, no new PR attempts.' : it.kind === 'skip' ? 'Take it easier: cut rounds by a third and rest longer.' : it.kind === 'easy' ? '' : 'Take it easier: hold the speed (no progression) and step down early if HR climbs.';
+}
+function wpStart(it){
+  if(it.t === 'tread'){ const w = findWorkout(it.id); if(w) startWorkout(w); return; }
+  if(LF && LF.mode === 'live'){ showTab('lift'); return showBanner('A strength/skipping workout is already in progress.'); }
+  if(it.t === 'lift'){ lfStart(it.sp >= 0 ? it.sp : lfNextSplit()); showTab('lift'); return; }
+  const sw = it.id === 'auto' ? null : lfSkipWorkouts().find(x => x.id === it.id);
+  lfStart(-2, sw ? {prog: JSON.parse(JSON.stringify({warm: +sw.warm || 0, rounds: sw.rounds, work: sw.work, rest: sw.rest, cool: +sw.cool || 0, ...(sw.custom ? {custom: sw.custom} : {})})), name: sw.name} : undefined); showTab('lift');
+}
+const WP_ICON = {tread: '🏃', lift: '💪', skip: '❤️'};
+function wpTodayHtml(){
+  const days = wpResolve(), d = days.find(x => x.today), dow = d.dow;
+  const doneTxt = (() => { const r = load('pt_history', []).map(normSession).filter(x => x.date === d.ds), l = lfAll().filter(x => x.date === d.ds);
+    const bits = [...r.map(x => esc(x.workout) + ' · ' + Math.round(x.duration_min) + ' min'), ...l.map(x => esc(x.name))]; return bits.length ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ Done today: ${bits.join(', ')}</div>` : ''; })();
+  if(!d.items.length) return `<div class="small">TODAY · ${DOW[dow].toUpperCase()}</div><div class="today-name">Rest day 😴</div>
+      <div class="small">Recovery is part of training: muscles and tendons adapt on rest days. An easy walk is fine.</div>${doneTxt}
+      <div class="row" style="margin-top:10px"><button class="ghost grow" data-goto="workouts">Start something anyway</button></div>`;
+  return `<div class="small">TODAY'S PLAN · ${DOW[dow].toUpperCase()}</div>
+    ${d.items.map((it, k) => { const done = wpDone(d.ds, it), adv = wpAdvice(it), sub = it.t === 'tread' ? `${esc(it.wk.desc || describeSteps(it.wk.steps))} · ~${Math.round(wkSeconds(it.wk.steps) / 60)} min`
+        : it.t === 'lift' ? `${LF_SPLITS[it.sp] ? LF_SPLITS[it.sp].p.map(p => LF_ICON[p] + ' ' + p).join(' · ') : ''}${it.split === 'next' ? ' · next in rotation' : ''}` : it.sw ? lfProgDesc(it.sw) : (() => { const sg = lfSuggest('Skipping'); return sg ? esc(sg.text) : 'Beginner plan'; })();
+      return `<div style="padding:8px 0;${k ? 'border-top:1px solid var(--line);' : ''}"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px">
+        <div style="min-width:0"><div class="today-name" style="font-size:19px">${WP_ICON[it.t]} ${esc(it.name)}${done ? ' <span style="color:var(--good);font-size:15px">✓</span>' : ''}</div><div class="small">${sub}</div></div>
+        <button class="${done ? 'ghost' : 'primary'}" data-wpgo="${k}" style="flex-shrink:0">${done ? 'Again' : '▶ Start'}</button></div>
+        ${adv ? `<div class="small" style="color:var(--warn);margin-top:4px">${READY.lvl === 2 ? '🔴' : '🟡'} ${adv}</div>` : ''}</div>`; }).join('')}
+    ${doneTxt}<div class="row" style="margin-top:6px"><button class="ghost lfsm" data-goto="workouts">Other workout</button><button class="ghost lfsm" id="wpEditBtn">Edit week</button></div>`;
+}
+let wpAdd = null;
+function renderWeekPlanner(el){
+  if(!el) return; const w = wpWeek(), days = wpResolve(), warn = wpWarnings(days), order = [1, 2, 3, 4, 5, 6, 0];
+  const opt = it => it.t === 'tread' ? (findWorkout(it.id) || {}).name || '?' : it.t === 'lift' ? (it.split === 'next' ? 'Strength · next in rotation' : 'Strength · ' + LF_SPLITS[it.split].n) : it.id === 'auto' ? 'Skipping · next progression' : 'Skipping · ' + ((lfSkipWorkouts().find(x => x.id === it.id) || {}).name || '?');
+  el.innerHTML = `<div class="small" style="margin:8px 0">Plan every day across treadmill, strength and skipping. Home shows today's items with a Start button for each. "Next in rotation" picks the right split automatically.</div>
+    ${warn.length ? `<div class="wpwarn">${warn.map(x => `<div>⚠️ ${esc(x)}</div>`).join('')}</div>` : `<div class="wpok">✅ No clashes this week.</div>`}
+    ${order.map(dow => { const d = days.find(x => x.dow === dow), items = w[dow] || [];
+      return `<div class="wpday ${d.today ? 'today' : ''}"><div class="row" style="justify-content:space-between;align-items:center"><b>${DOW[dow]}${d.today ? ' · today' : ''}</b><button class="ghost lfsm" data-wpadd="${dow}">＋ Add</button></div>
+        ${items.length ? items.map((it, k) => { const r = d.items[k]; return `<div class="wpitem"><span>${WP_ICON[it.t]} ${esc(opt(it))}${it.t === 'lift' && it.split === 'next' && r && r.sp >= 0 ? ` <span class="small">→ ${esc(r.name)}</span>` : ''}</span><span class="row" style="gap:4px;flex-wrap:nowrap">${k ? `<button class="lfx" data-wpup="${dow}:${k}">▲</button>` : ''}<button class="lfx" data-wprm="${dow}:${k}">✕</button></span></div>`; }).join('') : '<div class="small" style="padding:4px 0">Rest day</div>'}
+        ${wpAdd === dow ? `<div class="wppick">
+          <div class="small" style="font-weight:600;margin-top:6px">Treadmill</div>${allWorkouts().map(x => `<button class="ghost lfsm" data-wpput="${dow}|tread|${esc(x.id)}">${esc(x.name)}</button>`).join('')}
+          <div class="small" style="font-weight:600;margin-top:6px">Strength</div><button class="ghost lfsm" data-wpput="${dow}|lift|next">Next in rotation</button>${LF_SPLITS.map((x, i) => `<button class="ghost lfsm" data-wpput="${dow}|lift|${i}">${x.n}</button>`).join('')}
+          <div class="small" style="font-weight:600;margin-top:6px">Skipping</div><button class="ghost lfsm" data-wpput="${dow}|skip|auto">Next progression</button>${lfSkipWorkouts().map(x => `<button class="ghost lfsm" data-wpput="${dow}|skip|${esc(x.id)}">${esc(x.name)}</button>`).join('')}
+          <button class="ghost lfsm" data-wpclose="1" style="width:100%;margin-top:8px">Done</button></div>` : ''}</div>`; }).join('')}
+    <button class="ghost lfsm" id="wpSuggest" style="width:100%;margin-top:10px">Use a suggested week</button>
+    <div class="small" style="margin-top:6px">Suggested: your runs (Wed/Fri/Sun) and Zone 2 walks (Tue/Thu) stay; strength Mon/Tue/Thu (next in rotation); skipping finisher on Monday (the only day not before a run); Saturday rest.</div>`;
+  const on = (sel, fn) => el.querySelectorAll(sel).forEach(b => b.onclick = fn.bind(null, b)), redraw = () => { renderWeekPlanner(el); try{ renderHome(); }catch(e){} };
+  on('[data-wpadd]', b => { wpAdd = wpAdd === +b.dataset.wpadd ? null : +b.dataset.wpadd; renderWeekPlanner(el); });
+  on('[data-wpclose]', () => { wpAdd = null; renderWeekPlanner(el); });
+  on('[data-wpput]', b => { const [d, t, id] = b.dataset.wpput.split('|'), w2 = wpWeek(); w2[+d] = [...w2[+d], t === 'tread' ? {t, id} : t === 'lift' ? {t, split: id === 'next' ? 'next' : +id} : {t, id}]; wpSave(w2); redraw(); });
+  on('[data-wprm]', b => { const [d, k] = b.dataset.wprm.split(':').map(Number), w2 = wpWeek(); w2[d].splice(k, 1); wpSave(w2); redraw(); });
+  on('[data-wpup]', b => { const [d, k] = b.dataset.wpup.split(':').map(Number), w2 = wpWeek(); [w2[d][k - 1], w2[d][k]] = [w2[d][k], w2[d][k - 1]]; wpSave(w2); redraw(); });
+  $('wpSuggest').onclick = () => { if(!confirm('Replace this week plan with the suggested one?')) return; const p = plan(), tr = d => p[d] && p[d] !== 'rest' ? [{t: 'tread', id: p[d]}] : [];
+    const w2 = {0: tr(0), 1: [{t: 'lift', split: 'next'}, {t: 'skip', id: 'auto'}], 2: [...tr(2), {t: 'lift', split: 'next'}], 3: tr(3), 4: [...tr(4), {t: 'lift', split: 'next'}], 5: tr(5), 6: []};
+    wpSave(w2); redraw(); };
+}
+
+let lfProgOpen = null, lfProgAll = false, lfHistN = 10, lfSkipPick = false;
+function lfBind(){
+  const T = $('tab-lift'); if(!T) return;
+  const on = (sel, fn) => T.querySelectorAll(sel).forEach(b => b.onclick = fn.bind(null, b));
+  on('[data-split]', b => { const i = +b.dataset.split; $('lfTop').dataset.sel = i; T.querySelectorAll('[data-split]').forEach(x => x.classList.toggle('on', x === b)); $('lfGo').textContent = 'Start ' + LF_SPLITS[i].n; });
+  if($('lfGo')) $('lfGo').onclick = () => lfStart(+$('lfTop').dataset.sel);
+  if($('lfPast')) $('lfPast').onclick = () => lfEdit(null);
+  if($('lfSkip')) $('lfSkip').onclick = () => { lfSkipPick = !lfSkipPick; renderLift(); };
+  on('[data-skpick]', b => { lfSkipPick = false; const id = b.dataset.skpick; if(id === 'auto') return lfStart(-2);
+    const p = lfSkipWorkouts().find(x => x.id === id); if(p) lfStart(-2, {prog: JSON.parse(JSON.stringify({warm: +p.warm || 0, rounds: p.rounds, work: p.work, rest: p.rest, cool: +p.cool || 0, ...(p.custom ? {custom: p.custom} : {})})), name: p.name}); });
+  if($('lfSkipNew')) $('lfSkipNew').onclick = () => { lfSkipPick = false; libTab = 'skipping'; skwEdit = {name: '', warm: 300, rounds: 8, work: 30, rest: 30, cool: 0}; showTab('workouts'); };
+  if($('lfDone')) $('lfDone').onclick = () => lfFinish();
+  if($('lfDiscard')) $('lfDiscard').onclick = () => { if(LF.mode === 'edit' || confirm('Discard this workout? Logged sets will be lost.')){ LF = null; lfPersist(); if(NATIVE) TM.call('restTimer', {seconds: 0}).catch(() => {}); renderLift(); } };
+  if($('lfDel')) $('lfDel').onclick = () => { if(confirm('Delete this workout?')){ lfDelete(LF.s.id); LF = null; renderLift(); } };
+  if($('lfRest30')) $('lfRest30').onclick = () => { const left = Math.max(0, (LF.restEnd - Date.now()) / 1000); LF.restEnd = Date.now() + (left + 30) * 1000; LF.restDur = Math.max(LF.restDur || 0, left + 30); lfPersist(); lfTick(); };
+  if($('lfRestSkip')) $('lfRestSkip').onclick = () => { LF.restEnd = 0; lfPersist(); lfTick(); };
+  if($('lfSplit')) $('lfSplit').onchange = e => { LF.s.split = +e.target.value; LF.s.name = LF_SPLITS[LF.s.split] ? LF_SPLITS[LF.s.split].n : 'Workout'; };
+  if($('lfNotes')) $('lfNotes').oninput = e => { LF.s.notes = e.target.value; lfPersist(); };
+  if($('lfAddEx')) $('lfAddEx').onclick = () => { const sp = LF_SPLITS[LF.s.split]; LF.pick = sp ? sp.p[0] : 'Chest'; renderLift(); };
+  if($('lfPickClose')) $('lfPickClose').onclick = () => { LF.pick = null; lfPersist(); renderLift(); };
+  if($('lfNewAdd')) $('lfNewAdd').onclick = () => { const n = $('lfNewName').value.trim(), g = LF.pick; if(!n) return; const c = lfCfg().custom; if(lfExList(g).some(e => e.toLowerCase() === n.toLowerCase())) return showBanner('That exercise already exists.');
+    lfSetCfg({custom: {...c, [g]: [...(c[g] || []), n]}}); LF.s.ex.push(lfNewEx(n, g, LF.s.start)); lfPersist(); renderLift(); };
+  on('[data-pg]', b => { LF.pick = b.dataset.pg; renderLift(); });
+  on('[data-pick]', b => { const ne = lfNewEx(b.dataset.pick, LF.pick, LF.s.start), ex = LF.s.ex, last = ex[ex.length - 1];
+    if(last && lfKind(last.n) === 'skip' && lfKind(ne.n) !== 'skip' && !last.sets.some(t => t.done)) ex.splice(ex.length - 1, 0, ne); else ex.push(ne); lfPersist(); renderLift(); });
+  on('[data-rm]', b => { const i = +b.dataset.rm; if(LF.s.ex[i].sets.some(t => t.done) && !confirm('Remove ' + LF.s.ex[i].n + ' and its sets?')) return; LF.s.ex.splice(i, 1); lfPersist(); renderLift(); });
+  on('[data-rest]', b => { const n = LF.s.ex[+b.dataset.rest].n, cur = lfRestOf(n), nx = LF_RESTS.find(v => v > cur) || LF_RESTS[0], c = lfCfg().restEx;
+    lfSetCfg({restEx: {...c, [n]: nx}}); renderLift(); showBanner(`Rest after ${n}: ${nx} s (tap again to change).`); });
+  on('[data-ivgo]', b => { if(LF.iv) return showBanner('A timer is already running.'); lfIvStart(+b.dataset.ivgo); });
+  on('[data-ivagain]', b => { if(confirm('Run the timer again? This replaces the rounds logged for this exercise.')){ LF.s.ex[+b.dataset.ivagain].ivDone = false; LF.s.ex[+b.dataset.ivagain].sets = []; lfPersist(); renderLift(); } });
+  lfPeBind(T, renderLift);
+  T.querySelectorAll('[data-tot]').forEach(inp => inp.oninput = () => { LF.s.ex[+inp.dataset.tot].total = +inp.value || ''; lfPersist(); });
+  if($('lfIvP')) $('lfIvP').onclick = () => { const v = LF.iv, now = Date.now(); if(v.paused){ v.pauses.push({at: lfIvPos(v.paused), d: now - v.paused}); v.pauseTot += now - v.paused; v.paused = 0; speak('Resume'); } else { v.paused = now; speak('Paused'); } lfPersist(); lfIvTick(); };
+  if($('lfIvS')) $('lfIvS').onclick = () => { const v = LF.iv, pos = lfIvPos(), si = lfIvSeg(pos), g = v.segs[si]; if(!g) return; const rem = g.o + g.d - pos; v.jumps.push({at: pos, d: rem}); v.jumpTot += rem; lfPersist(); lfIvTick(); };
+  if($('lfIvX')) $('lfIvX').onclick = () => { if(confirm('Stop the timer? Completed rounds are kept.')) lfIvDone(true); };
+  on('[data-up]', b => { const i = +b.dataset.up; if(i > 0){ [LF.s.ex[i - 1], LF.s.ex[i]] = [LF.s.ex[i], LF.s.ex[i - 1]]; lfPersist(); renderLift(); } });
+  on('[data-bil]', b => { const x = LF.s.ex[+b.dataset.bil], c = lfCfg().bil, onNow = !c.includes(x.n);
+    lfSetCfg({bil: onNow ? [...c, x.n] : c.filter(n => n !== x.n)});
+    x.sets.forEach(t => { if(onNow){ if(t.kg && !t.l && !t.r){ t.l = t.kg; t.r = t.kg; } delete t.kg; } else { if(!t.kg) t.kg = Math.max(+t.l || 0, +t.r || 0) || ''; delete t.l; delete t.r; } }); lfPersist(); renderLift(); });
+  on('[data-add]', b => { const [i, t] = b.dataset.add.split(':'), x = LF.s.ex[+i], prev = [...x.sets].reverse().find(s => s.t === (t === 'd' ? 's' : t)) || x.sets[x.sets.length - 1] || {};
+    const ns = {...prev, t, n: 1, done: false}; if(t === 'w'){ if(ns.kg) ns.kg = Math.round(+ns.kg / 2) || ''; if(ns.l) ns.l = Math.round(+ns.l / 2); if(ns.r) ns.r = Math.round(+ns.r / 2); }
+    if(t === 'd'){ ['kg', 'l', 'r'].forEach(f => { if(ns[f]) ns[f] = Math.max(1, Math.round(+ns[f] * 0.75)); }); }
+    if(t === 'w') x.sets.unshift(ns); else x.sets.push(ns); lfPersist(); renderLift(); });
+  on('[data-del]', b => { const [i, j] = b.dataset.del.split(':').map(Number); LF.s.ex[i].sets.splice(j, 1); lfPersist(); renderLift(); });
+  on('[data-ok]', b => { const [i, j] = b.dataset.ok.split(':').map(Number), x = LF.s.ex[i], st = x.sets[j]; st.done = !st.done;
+    if(st.done && st.t !== 'd'){ const nxt = x.sets.find(t => !t.done), nxEx = nxt ? null : LF.s.ex.slice(i + 1).find(e => e.sets.some(t => !t.done));
+      const sn = nxt ? x.sets.slice(0, x.sets.indexOf(nxt) + 1).filter(t => t.t === 's' || !t.t).length : 0;
+      const lbl = nxt ? `${x.n}, ${nxt.t === 'w' ? 'warm-up' : nxt.t === 'd' ? 'drop set' : 'set ' + sn}` : nxEx ? `next exercise, ${nxEx.n}` : 'Last set done';
+      if(nxt || nxEx) lfRestStart(st.t === 'w' ? Math.min(60, lfRestOf(x.n)) : lfRestOf(x.n), lbl); }
+    lfPersist(); renderLift(); });
+  T.querySelectorAll('.lfi').forEach(inp => inp.oninput = () => { const x = LF.s.ex[+inp.dataset.x], st = x.sets[+inp.dataset.j], f = inp.dataset.f, v = inp.value.trim();
+    if(f === 'sec'){ const m = v.match(/^(\d+)(?::(\d{1,2}))?$/); st.sec = m ? (m[2] != null ? +m[1] * 60 + +m[2] : +m[1]) : ''; } else st[f] = v === '' ? '' : +v || v; lfPersist(); });
+  T.querySelectorAll('[data-note]').forEach(inp => inp.oninput = () => { LF.s.ex[+inp.dataset.note].note = inp.value; lfPersist(); });
+  on('[data-edit]', b => { if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first.'); lfEdit(b.dataset.edit); });
+  on('[data-prog]', b => { lfProgOpen = lfProgOpen === b.dataset.prog ? null : b.dataset.prog; renderLift(); bindTips('#tab-lift'); });
+  if($('lfProgMore')) $('lfProgMore').onclick = () => { lfProgAll = !lfProgAll; renderLift(); };
+  if($('lfHistMore')) $('lfHistMore').onclick = () => { lfHistN += 20; renderLift(); };
+  bindTips('#tab-lift');
+}
+// Home card
+function renderLiftHome(){
+  const c = $('liftCard'); if(!c) return;
+  const all = lfAll(), today = localDate(new Date()), wsD = weekStart(new Date()), ws = localDate(wsD), wk = lfWeekStats(ws, localDate(new Date(wsD.getTime() + 6 * DAY)));
+  const nx = lfNextSplit(), sets = Object.values(wk.parts).reduce((a, b) => a + b, 0), last = all[0];
+  const days = [...Array(7)].map((_, i) => localDate(new Date(wsD.getTime() + i * DAY)));
+  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">💪 STRENGTH</div><span class="small">${sets} working sets this week</span></div>
+    <div class="row" style="margin:8px 0;flex-wrap:nowrap">${days.map((d, i) => { const p = wk.days[d] ? [...wk.days[d]] : []; return `<div style="flex:1;text-align:center"><div class="small">${'MTWTFSS'[i]}</div><div style="font-size:14px;min-height:20px;${d === today ? 'font-weight:700' : ''}">${p.length ? p.map(x => LF_ICON[x]).join('') : d > today ? '·' : '–'}</div></div>`; }).join('')}</div>
+    ${LF && LF.mode === 'live' ? `<button class="primary" id="liftGo" style="width:100%">Continue ${esc(LF.s.name)} ›</button>`
+      : `<div class="row" style="justify-content:space-between;align-items:center"><div><div class="small">Next</div><b>${LF_SPLITS[nx].p.map(p => LF_ICON[p]).join('')} ${LF_SPLITS[nx].n}</b>${last ? `<div class="small">Last: ${esc(last.name)}, ${fmtShort(last.date)}</div>` : ''}</div><button class="primary" id="liftGo">Open ›</button></div>`}`;
+  $('liftGo').onclick = () => showTab('lift');
+}
+
+// ---------- Import from LiftLog (its Apps Script backup) ----------
+function lfFromLiftLog(snap){
+  const logs = snap.ll_logs || {}, out = [], c = lfCfg(), custom = {...c.custom}, hidden = {...c.hidden};
+  Object.entries(snap.ll_custom || {}).forEach(([g, a]) => { if(LF_BASE[g]) custom[g] = [...new Set([...(custom[g] || []), ...a.filter(n => !(LF_BASE[g] || []).includes(n))])]; });
+  Object.entries(snap.ll_hidden || {}).forEach(([g, a]) => { if(LF_BASE[g]) hidden[g] = [...new Set([...(hidden[g] || []), ...a])]; });
+  const conv = st => { const t = st.type === 'drop' ? 'd' : 's', o = {t, reps: st.reps === '' ? '' : +st.reps || '', n: +st.count || 1};
+    if(+st.weightL || +st.weightR){ o.l = +st.weightL || 0; o.r = +st.weightR || 0; } else o.kg = st.weight === '' ? '' : +st.weight || ''; return o; };
+  Object.entries(logs).forEach(([date, log]) => {
+    const d = log.data || {}, st = log.stats || {}, ex = [];
+    Object.keys(d).forEach(p => { if(p.startsWith('_') || !d[p] || !d[p].exercises) return; const order = (d[p].order || []).filter(n => d[p].exercises[n]);
+      [...new Set([...order, ...Object.keys(d[p].exercises)])].forEach(n => { const e = d[p].exercises[n], sets = (e.sets || []).filter(s => s.reps !== '' || s.weight !== '' || s.weightL || s.weightR).map(conv);
+        if(sets.length) ex.push({n, p: LF_GROUPS.includes(p) ? p : 'Core', note: e.note || '', sets}); }); });
+    ((d._cardio || {}).skipping || []).forEach(s => { const sets = (s.sets || []).filter(r => r.type === 'set').map(r => { const m = String(r.duration || '').match(/^(\d+):(\d{1,2})$/); return {t:'s', sec: m ? +m[1] * 60 + +m[2] : '', reps: +r.skips || '', n: 1}; }).filter(r => r.sec || r.reps);
+      if(sets.length) ex.push({n: 'Skipping', p: 'Cardio', note: s.name || '', sets}); });
+    if(!ex.length) return;
+    const t = (hm, fb) => hm ? new Date(`${date}T${hm}:00`).getTime() : fb, start = t(st.startTime, new Date(`${date}T07:00:00`).getTime()), end = t(st.endTime, null);
+    const split = log.split >= 0 && log.split < 4 ? log.split : -1;
+    out.push({id: 'll_' + date, date, start, end: end && end > start ? end : null, split, name: split >= 0 ? LF_SPLITS[split].n : (log.splitName || 'Workout'), notes: log.notes || '',
+      warm: log.warmup && (log.warmup.duration || log.warmup.activity) ? `${log.warmup.duration || ''} ${log.warmup.activity || ''}`.trim() : '', ex,
+      hr: st.avgHR || st.maxHR || st.calories ? {avg: +st.avgHR || '', max: +st.maxHR || '', kcal: +st.calories || '', src: 'liftlog'} : null, src: 'liftlog'});
+  });
+  return {sessions: out, custom, hidden, bil: [...new Set([...c.bil, ...(snap.ll_bilateral || [])])]};
+}
+async function lfImport(raw){
+  const st = $('lfImpSt'); st.textContent = 'Reading…';
+  try{
+    let snap;
+    if(/^https:\/\/script\.google/.test(raw)){
+      const r = await fetch(raw, {method: 'POST', body: JSON.stringify({action: 'pullBackup'})}), j = await r.json();
+      if(!j.ok || !j.data || !j.data.json) throw new Error(j.error || 'No backup found. In LiftLog: Settings → Backup Everything, then try again.');
+      snap = JSON.parse(j.data.json);
+    } else snap = JSON.parse(raw);
+    if(!snap.ll_logs) throw new Error('This doesn\'t look like a LiftLog backup');
+    const res = lfFromLiftLog(snap), ex = lfAll(), have = new Set(ex.map(s => s.id));
+    const fresh = res.sessions.filter(s => !have.has(s.id));
+    lfSetCfg({custom: res.custom, hidden: res.hidden, bil: res.bil});
+    lfSaveAll([...ex, ...fresh]); fresh.forEach(s => Sync.enqueue({type: 'lift', data: lfRow(s)}));
+    st.textContent = `✓ Imported ${fresh.length} workout${fresh.length === 1 ? '' : 's'}${res.sessions.length - fresh.length ? ` (${res.sessions.length - fresh.length} already here)` : ''}, plus your custom exercises and L|R settings.`;
+    renderLift();
+  }catch(e){ st.textContent = '✕ ' + errText(e); }
+}
+function lfBindImport(){
+  const b = $('lfImpGo'); if(!b) return;
+  b.onclick = () => { const v = $('lfImpIn').value.trim(); if(v) lfImport(v); };
+  const r = $('lfRestIn'), i = $('lfIncIn'); if(r){ r.value = lfCfg().rest; r.onchange = () => { lfSetCfg({rest: Math.max(15, Math.min(600, +r.value || 90))}); }; }
+  if(i){ i.value = lfCfg().inc; i.onchange = () => { lfSetCfg({inc: Math.max(0.5, Math.min(10, +i.value || 2))}); }; }
+  const f = $('lfFin'); if(f){ const draw = () => { const fin = lfCfg().finisher; f.innerHTML = LF_SPLITS.map((x, k) => `<button class="${fin.includes(k) ? 'on' : ''}" data-fin="${k}">${fin.includes(k) ? '✓ ' : ''}${x.n}</button>`).join('');
+    f.querySelectorAll('[data-fin]').forEach(b => b.onclick = () => { const k = +b.dataset.fin, fin = lfCfg().finisher; lfSetCfg({finisher: fin.includes(k) ? fin.filter(v => v !== k) : [...fin, k]}); draw(); }); }; draw(); }
+}
+
 function showBanner(t){ const b = $('alertBanner'); b.textContent = t; b.classList.add('show'); }
 function hideBanner(){ $('alertBanner').classList.remove('show'); }
 function flashCard(){ const c = $('wkCard'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
@@ -4264,8 +5472,11 @@ function init(){
   const setPlace = () => { S.lat = parseFloat($('sLat').value) || 30.70; S.lon = parseFloat($('sLon').value) || 76.72; save('pt_settings', S); WX = null; READY = null; };
   $('sLat').onchange = $('sLon').onchange = setPlace;
   document.querySelectorAll('[data-place]').forEach(b => b.onclick = () => { const [a, o] = b.dataset.place.split(','); $('sLat').value = a; $('sLon').value = o; setPlace(); showBanner('Weather location set to ' + b.textContent); });
-  bindGoals(); renderSuppEditor();
+  bindGoals(); renderSuppEditor(); renderBackupStatus(); renderHomeEditor(); applyHomeLayout();
+  $('editHomeBtn').onclick = () => { showTab('settings'); setTimeout(() => $('homeSetCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 50); };
   $('habBack').onclick = () => showTab('home');
+  $('liftBack').onclick = () => showTab('home');
+  document.querySelectorAll('#libSeg button').forEach(b => b.onclick = () => { libTab = b.dataset.lib; renderLibrary(); });
   $('labBack').onclick = () => showTab('home');
   $('sTheme').value = S.theme || 'auto';
   $('sTheme').onchange = () => { S.theme = $('sTheme').value; save('pt_settings', S); applyTheme(); };
@@ -4291,18 +5502,29 @@ function init(){
       document.querySelectorAll('#repKind button').forEach(x => x.classList.toggle('on', x === b)); renderReports(); renderHistory(); };
   });
   save('pt_history', sortSessions(load('pt_history', []).map(normSession)));
-  renderWorkoutList(); renderHistory(); renderTargets(); renderReports(); renderPlanEditor(); renderHome();
+  // Light start: if iOS reloaded the screen during a workout, do only what's needed to resume; the rest waits until it ends
+  const liveSnap = load('pt_live', null), resuming = !!(liveSnap && Date.now() - liveSnap.savedAt < LIVE_MAX_AGE);
+  if(resuming){ log('Light start: resuming a workout, background work deferred'); renderWorkoutList(); renderPlanEditor(); }
+  else { renderWorkoutList(); renderHistory(); renderTargets(); renderReports(); renderPlanEditor(); renderHome(); }
   checkLive();
   { const pend = load('pt_pending', null); if(pend) openSummary(pend, false); }
-  if(Sync.configured()){ Sync.migrateLocal(); Sync.pull(); }
+  if(Sync.configured()){ Sync.migrateLocal(); if(!resuming) Sync.pull(); }
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !W.active) Sync.pull(); });
   window.addEventListener('online', () => Sync.flush());
   setInterval(tick, 1000);
   log('UA: ' + navigator.userAgent.slice(0,120));
   log('App version ' + APP_VERSION);
-  $('appVersion').textContent = APP_VERSION;
-  if(NATIVE){ checkExpiry(); checkWatchWorkouts(); importSteps(); importNutrition(); importCardio(); if(!load('pt_supp_sched', 0)){ scheduleSuppReminders(); save('pt_supp_sched', 1); } }
-  bindBody(); bindStrength(); renderBody();
+  if(NATIVE && $('bgNote')) $('bgNote').innerHTML = '📱 iPhone app: speed changes and announcements keep running if you switch to other apps or lock the phone.';
+  $('appVersion').textContent = APP_VERSION + (NATIVE ? ' · iPhone app (works in background)' : ' · web version (pauses in background)');
+  // everything that reads Apple Health, syncs or backs up — skipped while resuming a workout, run once it's over
+  window.startBackgroundWork = () => { if(window.__bgDone) return; window.__bgDone = true;
+    setTimeout(() => { if(!localLooksFresh()) runBackup(); }, 20000);
+    setTimeout(syncMissedSupps, 25000);
+    if(NATIVE){ checkExpiry(); checkWatchWorkouts(); importSteps(); importNutrition(); importCardio(); loadWaterLog(localDate(new Date())); if(!load('pt_supp_sched', 0)){ scheduleSuppReminders(); save('pt_supp_sched', 1); } }
+  };
+  if(resuming){ checkExpiry(); const later = () => { if(W.active && !W.done){ setTimeout(later, 60000); return; } renderHistory(); renderTargets(); renderReports(); renderHome(); if(Sync.configured()) Sync.pull(); startBackgroundWork(); }; setTimeout(later, 90000); }
+  else startBackgroundWork();
+  bindBody(); bindStrength(); if(!resuming) renderBody();
   log('Ready. Bluetooth ' + (navigator.bluetooth ? 'available' : 'NOT available') + ' in this browser.');
 }
 window.addEventListener('beforeunload', e => { if(W.active){ e.preventDefault(); e.returnValue = ''; } });
