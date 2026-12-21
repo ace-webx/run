@@ -144,6 +144,12 @@
   #tip{position:fixed;z-index:50;pointer-events:none;background:#111827;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;
     max-width:220px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2);line-height:1.35}
   .h3{margin:0 0 4px;font-size:15px}
+  .card.coll>:first-child{cursor:pointer;position:relative;padding-right:26px;-webkit-tap-highlight-color:transparent}
+  .card.coll>:first-child::after{content:'';position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  .card.coll.shut>:first-child::after{transform:translateY(-35%) rotate(-45deg)}
+  .card.coll.shut>:not(:first-child){display:none!important}
+  .card.coll.shut{padding-top:12px;padding-bottom:12px}
+  .collbar{display:flex;justify-content:flex-end;gap:6px;margin:2px 2px 8px}.collbar button{padding:5px 10px;font-size:12px}
   .note{font-size:11px;color:var(--muted);margin-top:6px}
   .zchip{display:inline-block;padding:1px 6px;border-radius:6px;color:#fff;font-weight:700}
   .hello{padding:6px 2px 0}.hello h2{margin:2px 0 4px;font-size:28px;letter-spacing:-.3px}
@@ -167,6 +173,8 @@
   .hbox .hv small{font-size:12px;color:var(--muted);font-weight:600}
   .hbox .hd{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
   .lfcard{padding:12px}
+  .brprev{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:13px;line-height:1.45}
+  .scrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.scrow:first-child{border-top:0}.scs{font-size:18px;line-height:1.2}
   .wpwarn{background:var(--banner-bg);border:1px solid var(--banner-line);color:var(--warn);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;gap:4px}
   .wpok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-text);border-radius:12px;padding:8px 10px;font-size:12.5px}
   .wpday{border-top:1px solid var(--line);padding:10px 0}.wpday.today b{color:var(--accent)}
@@ -327,6 +335,8 @@
   <div class="card" id="streakCard" data-sec="streaks" style="display:none"></div>
   <div class="card" id="todoCard" data-sec="todos"></div>
   <div class="card" id="suppCard" data-sec="supps" style="display:none"></div>
+  <div class="card" id="dhCard" data-sec="dhabits" style="display:none"></div>
+  <div class="card" id="donoHome" data-sec="dono" style="display:none"></div>
   <div class="sumtiles" id="sumTiles" data-sec="tiles"></div>
   <div class="card" id="hkCard" data-sec="watch" style="display:none"></div>
   <div class="card" id="readyCard" data-sec="ready" style="display:none"></div>
@@ -510,6 +520,7 @@
     <button class="primary" id="strSave" style="width:100%;margin-top:10px">Save</button>
     <div class="note" id="strHint">Type each set's reps separated by commas, or tap the quick buttons to add a set. Several entries on one day add up.</div></div>
   <div class="card"><div class="h3">Strength history</div><div class="small">Reps per day</div><div id="strLegend" class="legend"></div><div id="strChart"></div><div class="small" style="margin-top:10px">Plank time per day</div><div id="plkLegend" class="legend"></div><div id="plkChart"></div><div id="strList" style="margin-top:8px"></div></div>
+  <div class="card" id="donoCard"></div>
   <div class="card" id="bodyKpis"></div>
   <div class="card"><div class="h3">Weight</div><div class="small">Dots = weigh-ins · line = 7-day average (the number to watch; daily weight swings 0.5–1 kg with water and food).</div>
     <div id="bodyLegend" class="legend"></div><div id="bodyChart"></div></div>
@@ -568,25 +579,41 @@
 
 
 <div class="tab" id="tab-settings">
+  <div class="card" id="scCard">
+    <h3 style="margin:0">🩺 Self-check</h3>
+    <div class="small">Tests Apple Health access, notifications, voice, Sheet sync, backup, renewal date and storage in one go, and says how to fix anything that's off.</div>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="primary" id="scRun" style="flex:2">Run self-check</button><button class="ghost" id="scCopy" style="flex:1;display:none">Copy for Claude</button></div>
+    <div id="scOut" style="margin-top:10px"></div>
+  </div>
+  <div class="card" id="briefCard">
+    <h3 style="margin:0">☀️ Morning briefing</h3>
+    <div class="small">A notification each morning with today's plan, water target, supplements due and to-dos.</div>
+    <div id="briefSet"></div>
+  </div>
   <div class="card" id="homeSetCard">
-    <h3 style="margin:0">Home screen</h3>
+    <h3 style="margin:0">🏠 Home screen</h3>
     <div class="small">Choose what Home shows and in which order.</div>
     <div id="homeEditor"></div>
   </div>
   <div class="card" id="suppSetCard">
-    <h3 style="margin:0">Supplements</h3>
+    <h3 style="margin:0">💊 Supplements</h3>
     <div class="small">Your daily checklist on Home, with reminders. Set a phase and a review date so nothing runs longer than planned.</div>
     <div id="suppEditor"></div>
   </div>
+  <div class="card" id="dhSetCard">
+    <h3 style="margin:0">✅ Daily habits</h3>
+    <div class="small">Good habits to tick off on Home, with reminders: brushing twice, stretching, reading… Each time of day gets its own tick and notification.</div>
+    <div id="habEditor"></div>
+  </div>
   <div class="card" id="goalsCardWrap">
-    <h3 style="margin:0">Goals &amp; weekly schedule</h3>
+    <h3 style="margin:0">🎯 Goals &amp; weekly schedule</h3>
     <div class="small">Like Apple Fitness: set each day's step and exercise goal, and which workout Home suggests.</div>
     <div class="seg sxseg" id="gTabs" style="margin-top:10px;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-g="steps" class="on">Steps</button><button data-g="ex">Exercise</button><button data-g="food">Food</button><button data-g="hab">Habits</button><button data-g="plan">Workouts</button></div>
     <div id="goalsPane"></div>
     <div id="planPane" style="display:none"><div class="small" style="margin-top:8px">What Home suggests for each day. Change it when your plan changes.</div><div id="planEditor"></div></div>
   </div>
   <div class="card">
-    <h3 style="margin:0">Safety</h3>
+    <h3 style="margin:0">🛡️ Safety</h3>
     <label>Max speed the app may set (km/h)</label><input id="sMaxSpeed" type="number" step="0.1" min="1" max="16">
     <div class="toggle"><span>HR guard: auto step-down</span><input type="checkbox" id="sGuard"></div>
     <div class="small">When HR stays at or above the threshold for the set time, speed drops by the set amount for the rest of that step. This follows the plan's step-down rule. It needs an HR source: a chest strap, or an Apple Watch app that broadcasts HR (e.g. HeartCast).</div>
@@ -597,7 +624,7 @@
     <div class="toggle"><span>Voice announcements</span><input type="checkbox" id="sVoice"></div>
   </div>
   <div class="card">
-    <h3 style="margin:0">Voice</h3>
+    <h3 style="margin:0">🔊 Voice</h3>
     <label>Coach voice</label>
     <select id="sVoicePick"><option value="">Default</option></select>
     <label>Speed <span class="small" id="sRateV"></span></label>
@@ -608,7 +635,7 @@
     <div class="note">For a much more natural voice, download one on your iPhone: <b>Settings → Accessibility → Spoken Content → Voices → English</b> → pick a voice marked <b>Enhanced</b> or <b>Premium</b> (e.g. an English (India) voice) and tap download. Then reopen Bluefy and choose it here. Siri voices can't be used by web apps.</div>
   </div>
   <div class="card">
-    <h3 style="margin:0">Milestone announcements</h3>
+    <h3 style="margin:0">📣 Milestone announcements</h3>
     <div class="small">Spoken during workouts, also with the screen locked in the iPhone app.</div>
     <label>Distance</label>
     <select id="msDist"><option value="0">Off</option><option value="500">Every 500 m</option><option value="1000">Every 1 km</option></select>
@@ -620,18 +647,18 @@
     <div class="toggle"><span>Summary at the end (incl. this week's km)</span><input type="checkbox" id="msSummary"></div>
   </div>
   <div class="card">
-    <h3 style="margin:0">Weather & readiness</h3>
+    <h3 style="margin:0">🌤️ Weather & readiness</h3>
     <div class="small">Weather for the readiness check and session notes (Open-Meteo, free, no account). Default: Mohali.</div>
     <div class="fgrid"><div><label>Latitude</label><input id="sLat" type="number" step="0.01"></div><div><label>Longitude</label><input id="sLon" type="number" step="0.01"></div></div>
     <div class="row" style="margin-top:8px;gap:8px"><button class="ghost grow" data-place="30.70,76.72">Mohali</button><button class="ghost grow" data-place="31.99,76.79">Joginder Nagar</button></div>
   </div>
   <div class="card">
-    <h3 style="margin:0">Appearance</h3>
+    <h3 style="margin:0">🎨 Appearance</h3>
     <label>Theme</label>
     <select id="sTheme"><option value="auto">Follow iPhone / Mac setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
   </div>
   <div class="card">
-    <h3 style="margin:0">Sync with Google Sheet</h3>
+    <h3 style="margin:0">🔄 Sync with Google Sheet</h3>
     <div class="small">Enter the same URL and key on iPhone and Mac. Custom workouts and history then sync between them.</div>
     <label>Apps Script Web App URL</label><input id="sHook" placeholder="https://script.google.com/macros/s/.../exec">
     <label>Secret key</label><input id="sKey" type="password" placeholder="Same as KEY in the Apps Script" autocomplete="off">
@@ -643,7 +670,7 @@
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:center">
-      <h3 style="margin:0">Bluetooth log</h3><button class="ghost" id="btnCopyLog">Copy</button>
+      <h3 style="margin:0">📋 Bluetooth log</h3><button class="ghost" id="btnCopyLog">Copy</button>
     </div>
     <div class="small">If something doesn't work, copy this log and send it to Claude.</div>
     <div class="small" style="margin-top:6px">App version: <b id="appVersion"></b></div>
@@ -783,7 +810,7 @@ const BUILTIN = [
 ];
 
 // ---------- Settings ----------
-const APP_VERSION = '2026-12-14k (weekly plan)';
+const APP_VERSION = '2026-12-20d (daily habits)';
 const DEFAULTS = {voiceURI:'', voiceRate:1.0, voicePitch:1.0, manualMode:'auto', plan:null, theme:'auto', maxSpeed:8.0, guard:true, guardHr:158, guardSec:30, guardDrop:0.3, autoStop:true, voice:true, hook:'', key:'', msDist:500, msTime:600, msHalf:true, msRounds:true, msRecords:true, msSummary:true, lat:30.70, lon:76.72};
 let S = Object.assign({}, DEFAULTS, load('pt_settings', {}));
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -1203,6 +1230,18 @@ const MS = {                                          // page-side tracker (Blue
     speak(k >= n ? 'Last round done.' : `Round ${k} of ${n} done. ${n - k} to go.`, false, true); }
 };
 // The native side counts the whole workout (time, distance, kcal) even while the page is frozen or reloaded.
+// Distance and calories: the background (native) runner reads the treadmill's counters on every packet, even while
+// this page is paused. If the workout ended in the background, the treadmill resets its counters when the belt stops,
+// and the page never saw the final values. Then the native count is the right one (counter-based, resets ignored).
+function applyNativeDistKcal(){
+  const nt = W.nativeTotals; if(!NATIVE || !nt || Date.now() - nt.at > 15 * 60000) return;
+  const pm = sessionDistKm() * 1000, pk = sessionKcal();
+  if(nt.m > pm + 20 && nt.m - pm <= Math.max(400, pm * 0.3)){
+    log(`Distance from the background runner: ${(nt.m / 1000).toFixed(2)} km (the page last saw ${(pm / 1000).toFixed(2)} km)`);
+    if(st.distance != null) st.distAtStart = st.distance - nt.m; else st.ownDist = nt.m; }
+  if(nt.kcal > 0 && pk != null && nt.kcal > pk + 2 && nt.kcal - pk <= Math.max(60, pk * 0.3) && st.kcal != null){
+    log(`Calories from the background runner: ${Math.round(nt.kcal)} (the page last saw ${pk})`); st.kcalAtStart = st.kcal - nt.kcal; }
+}
 function noteNativeTotals(s){ if(s && s.hasTotals && s.sessionSec > 0) W.nativeTotals = {sec: s.sessionSec, m: s.sessionM, kcal: s.sessionKcal, at: Date.now()}; }
 // The page trusts the treadmill's own clock while it has it. The native totals are only a backup for when the page
 // lost track: it was reloaded mid-workout, or it never got the treadmill's clock.
@@ -1258,7 +1297,7 @@ function skipStep(){ if(W.active && !W.done) advanceStep(); }
 
 function finishWorkout(manual){
   if(!W.active) return;
-  applyNativeTotals();
+  applyNativeTotals(); applyNativeDistKcal();
   if(W.idx < W.steps.length) logStep();             // ended early: keep the partial step
   W.ending = true; W.done = true; W.active = false; syncNative();
   setTimeout(() => planWaterReminders(), 2000);
@@ -1736,6 +1775,7 @@ const Sync = {
       let nus = (d.nutrition || []).map(t => ({...t, id: String(t.id), date: String(t.date)}));
       let hbs = (d.habits || []).map(t => ({...t, id: String(t.id), date: String(t.date), time: String(t.time || '')}));
       let sts = (d.steps || []).map(t => ({...t, id: String(t.id), date: String(t.date)}));
+      let dns = (d.donations || []).map(t => ({...t, id: String(t.id), date: String(t.date).slice(0, 10)}));
       let lfs = (d.lifts || []).map(r => { try{ const o = JSON.parse(r.data_json); o.id = String(r.id); return o; }catch(e){ return null; } }).filter(Boolean);
       const q = this.queue();
       for(const op of q){
@@ -1757,9 +1797,14 @@ const Sync = {
         if(op.type === 'steps'){ sts = sts.filter(t => t.id !== op.data.id); sts.push(op.data); }
         if(op.type === 'lift'){ lfs = lfs.filter(t => t.id !== op.data.id); try{ lfs.push(JSON.parse(op.data.data_json)); }catch(e){} }
         if(op.type === 'deleteLift') lfs = lfs.filter(t => t.id !== op.id);
+        if(op.type === 'donation'){ dns = dns.filter(t => t.id !== op.data.id); dns.push(op.data); }
+        if(op.type === 'deleteDonation') dns = dns.filter(t => t.id !== op.id);
       }
       save('pt_custom', ws); save('pt_history', sortSessions(ss));
       if(Array.isArray(d.lifts)) save('pt_lifts', lfs);
+      if(Array.isArray(d.donations)){ const loc = load('pt_dono', []);
+        if(!d.donations.length && loc.length && !q.some(op => op.type === 'donation' || op.type === 'deleteDonation')) loc.forEach(e => this.enqueue({type: 'donation', data: e}));   // Sheet tab still empty (e.g. saved before Code.gs was updated): upload, don't wipe
+        else { save('pt_dono', dns); if(d.donations.length) save('pt_dono_seeded', 1); } }
       if(d.body) save('pt_body', bs);
       if(d.strength) save('pt_strength', ts);
       if(d.todos && d.todos.length) save('pt_todos', tds);
@@ -2857,7 +2902,7 @@ function bindStrength(){
   };
 }
 function renderBody(){
-  renderSteps(); renderNutrition(); renderWater(); renderStrength();
+  renderSteps(); renderNutrition(); renderWater(); renderStrength(); renderDono();
   if(!$('bodyKpis')) return;
   const rows = bodyRows(), w = rows.filter(r => r.weight_kg !== '').slice().reverse();      // oldest first
   const avg7 = i => { const t = parseD(w[i].date).getTime(), win = w.filter(x => { const u = parseD(x.date).getTime(); return u <= t && u > t - 7 * DAY; }); return win.reduce((a, x) => a + x.weight_kg, 0) / win.length; };
@@ -3414,7 +3459,19 @@ const SUPP_DEF = [
 const PHASES = {loading: 'Loading', treatment: 'Treatment course', maintenance: 'Maintenance', paused: 'Paused'};
 const DOW1 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function supps(){ return Array.isArray(S.supps) ? S.supps : SUPP_DEF; }
-function suppLog(){ return load('pt_supp_log', {}); }                                   // {date: {suppId: 'HH:MM'}}
+// Daily habits (brush twice, stretch…) share the supplement machinery: same list with kind 'habit', same log, ticks, history and reminders
+const isHab = s => s.kind === 'habit';
+const KIND = {supp: {card: 'suppCard', label: 'SUPPLEMENTS', verb: 'taken', icon: '💊', hist: 'suppHist', btn: 'suppHistBtn', ed: 'suppEditor', where: 'Settings → Supplements'},
+  habit: {card: 'dhCard', label: 'DAILY HABITS', verb: 'done', icon: '✅', hist: 'dhHist', btn: 'dhHistBtn', ed: 'habEditor', where: 'Settings → Daily habits'}};
+const ofKind = (s, kind) => kind === 'habit' ? isHab(s) : !isHab(s);
+function dhSeedOnce(){ if(load('pt_dh_seeded', 0)) return; save('pt_dh_seeded', 1); if(supps().some(isHab)) return;
+  S.supps = [...supps(), {id: 'h_brush', kind: 'habit', name: 'Brush teeth', dose: '', how: '2 minutes', time: '06:30', times: ['06:30', '22:45'], sched: 'daily', days: [], phase: 'maintenance', review: '', start: '', on: true}]; save('pt_settings', S); }
+function suppLog(){ return load('pt_supp_log', {}); }                                   // {date: {doseKey: 'HH:MM'}}; doseKey = id for the 1st time of day, id#1, id#2… for more
+// a supplement can be taken several times a day (e.g. black coffee morning + evening): s.times = ['07:00', '17:00'], s.time = the first
+function suppTimes(s){ const t = (Array.isArray(s.times) && s.times.length ? s.times : [s.time || '08:00']).filter(Boolean); return t.length ? t : ['08:00']; }
+const suppKey = (s, k) => k ? s.id + '#' + k : s.id;
+const suppBase = key => String(key).split('#')[0];
+function suppDoses(s){ return suppTimes(s).map((time, k) => ({s, k, time, key: suppKey(s, k)})); }
 function suppDue(s, d){                                                           // is supplement s due on date d (yyyy-mm-dd)?
   if(!s.on || s.phase === 'paused') return false; const dow = parseD(d).getDay();
   if(s.sched === 'weekdays') return (s.days || []).includes(dow);
@@ -3427,112 +3484,125 @@ function suppNextDates(s, n = 12){ const out = []; let d = localDate(new Date())
   if(s.sched === 'every'){ const L = suppLog(), last = Object.keys(L).filter(x => L[x][s.id]).sort().pop(); let base = last ? parseD(last).getTime() + (+s.every || 1) * DAY : Date.now();
     if(base < Date.now() - DAY) base = Date.now(); for(let i = 0; i < n; i++) out.push(localDate(new Date(base + i * (+s.every || 1) * DAY + 3600e3))); }
   return out; }
-function renderSuppCard(){
-  const c = $('suppCard'); if(!c) return;
-  const today = localDate(new Date()), L = suppLog(), tl = L[today] || {}, list = supps().filter(s => suppDue(s, today));
-  const all = supps().filter(s => s.on && s.phase !== 'paused');
+function renderSuppCard(){ dhSeedOnce(); renderChecklist('supp'); renderChecklist('habit'); }
+function renderChecklist(kind){
+  const K = KIND[kind], c = $(K.card); if(!c) return;
+  const today = localDate(new Date()), L = suppLog(), tl = L[today] || {}, list = supps().filter(s => ofKind(s, kind) && suppDue(s, today)), doses = list.flatMap(suppDoses).sort((a, b) => a.time.localeCompare(b.time));
+  const all = supps().filter(s => ofKind(s, kind) && s.on && s.phase !== 'paused');
   if(!all.length){ c.style.display = 'none'; return; }
   c.style.display = '';
   // adherence over the last 30 days (due days only)
-  let due = 0, took = 0; for(let i = 1; i <= 30; i++){ const d = localDate(new Date(Date.now() - i * DAY)); all.forEach(s => { const k = suppDayState(s, d).k; if(k === 'took' || k === 'miss'){ due++; if(k === 'took') took++; } }); }   // same rules as the history grid
+  let due = 0, took = 0; for(let i = 1; i <= 30; i++){ const d = localDate(new Date(Date.now() - i * DAY)); all.forEach(s => { const st = suppDayState(s, d); if(['took', 'miss', 'part'].includes(st.k)){ due += st.of; took += st.n; } }); }   // per dose, same rules as the history grid
   const reviews = all.filter(s => s.review && s.review <= localDate(new Date(Date.now() + 7 * DAY)));
   const nowHM = new Date().toTimeString().slice(0, 5);
-  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">SUPPLEMENTS · TODAY</div><div class="small">${list.filter(s => tl[s.id]).length}/${list.length} taken${due ? ` · 30-day ${Math.round(took / due * 100)}%` : ''}</div></div>
-    ${list.length ? list.sort((a, b) => a.time.localeCompare(b.time)).map(s => { const done = tl[s.id], late = !done && s.time < nowHM;
-      return `<div class="hrow" data-sid="${esc(s.id)}" style="cursor:pointer"><div style="font-size:22px">${done ? '✅' : late ? '⏰' : '⬜'}</div><div class="hx"><b style="${done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(s.name)}</b>
-        <div class="small">${esc(s.time)} · ${esc(s.dose)}${s.how ? ' · ' + esc(s.how) : ''}${done ? ` · taken ${esc(done)}` : ''}</div></div></div>`; }).join('') : '<div class="small" style="margin-top:6px">Nothing due today. 🎉</div>'}
+  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">${K.label} · TODAY</div><div class="small">${doses.filter(x => tl[x.key]).length}/${doses.length} ${K.verb}${due ? ` · 30-day ${Math.round(took / due * 100)}%` : ''}</div></div>
+    ${doses.length ? doses.map(({s, k, time, key}) => { const done = tl[key], late = !done && time < nowHM, n = suppTimes(s).length;
+      return `<div class="hrow" data-sid="${esc(key)}" style="cursor:pointer"><div style="font-size:22px">${done ? '✅' : late ? '⏰' : '⬜'}</div><div class="hx"><b style="${done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(s.name)}${n > 1 ? ` <span class="small" style="font-weight:400">(${k + 1} of ${n})</span>` : ''}</b>
+        <div class="small">${[time, s.dose, s.how].filter(Boolean).map(esc).join(' · ')}${done ? ` · ${K.verb} ${esc(done)}` : ''}</div></div></div>`; }).join('') : '<div class="small" style="margin-top:6px">Nothing due today. 🎉</div>'}
     ${reviews.length ? `<div class="small" style="margin-top:8px;color:var(--warn)">📅 Review due: ${reviews.map(s => `${esc(s.name)} (${fmtShort(s.review)})`).join(', ')}. Check with your doctor or a lab test before continuing.</div>` : ''}
-    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Tap to tick off (tap again to undo). Manage the list in Settings → Supplements.</div><button class="ghost" id="suppHistBtn" style="padding:5px 10px;white-space:nowrap">History ›</button></div>
-    <div id="suppHist" style="display:none"></div>`;
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Tap to tick off (tap again to undo). Manage the list in ${K.where}.</div><button class="ghost" id="${K.btn}" style="padding:5px 10px;white-space:nowrap">History ›</button></div>
+    <div id="${K.hist}" style="display:none"></div>`;
   c.querySelectorAll('[data-sid]').forEach(r => r.onclick = () => toggleSupp(r.dataset.sid, today));
-  $('suppHistBtn').onclick = () => { suppHistOpen = !suppHistOpen; renderSuppHistory(); };
-  renderSuppHistory();
+  $(K.btn).onclick = () => { suppHistOpen[kind] = !suppHistOpen[kind]; renderSuppHistory(kind); };
+  renderSuppHistory(kind);
 }
 // tick / untick a supplement for any day (today from the checklist, past days from the history grid)
 function toggleSupp(id, d){
   const today = localDate(new Date()), L2 = suppLog(), day = L2[d] || {}, undo = !!day[id];
   if(undo) delete day[id]; else day[id] = d === today ? new Date().toTimeString().slice(0, 5) : 'later';
-  { const ss = supps(), sx = ss.find(x => x.id === id); if(sx && sx.stock !== '' && sx.stock != null){ sx.stock = Math.max(0, +sx.stock + (undo ? 1 : -1) * (+sx.perDose || 1)); S.supps = ss; save('pt_settings', S); } }
+  { const ss = supps(), sx = ss.find(x => x.id === suppBase(id)); if(sx && sx.stock !== '' && sx.stock != null){ sx.stock = Math.max(0, +sx.stock + (undo ? 1 : -1) * (+sx.perDose || 1)); S.supps = ss; save('pt_settings', S); } }
   if(Object.keys(day).length) L2[d] = day; else delete L2[d]; save('pt_supp_log', L2);
-  const s = supps().find(x => x.id === id), due = s ? suppDue(s, d) : false;
-  Sync.enqueue({type: 'supp', data: {id: d + '_' + id, date: d, supp: s ? s.name : id, supp_id: id, taken: day[id] ? 'yes' : (d < today && due ? 'missed' : 'no'), time: day[id] === 'later' ? 'logged later' : (day[id] || ''), updated_at: new Date().toISOString()}});
+  const s = supps().find(x => x.id === suppBase(id)), due = s ? suppDue(s, d) : false, kk = +(String(id).split('#')[1] || 0), tt = s ? suppTimes(s) : [];
+  Sync.enqueue({type: 'supp', data: {id: d + '_' + id, date: d, supp: s ? (isHab(s) ? '✅ ' : '') + s.name + (tt.length > 1 ? ` (${tt[kk] || 'dose ' + (kk + 1)})` : '') : id, supp_id: id, taken: day[id] ? 'yes' : (d < today && due ? 'missed' : 'no'), time: day[id] === 'later' ? 'logged later' : (day[id] || ''), updated_at: new Date().toISOString()}});
   if(s && s.sched === 'every') scheduleSuppReminders();
   renderSuppCard(); renderTodos();
 }
 // ---- history: per supplement, taken / missed / not due, over 30 or 90 days
-let suppHistOpen = false, suppHistDays = 30;
-function suppFirstDay(id){ const L = suppLog(); return Object.keys(L).filter(d => L[d][id]).sort()[0] || ''; }
-function suppDayState(s, d){ const L = suppLog(), t = (L[d] || {})[s.id], first = suppFirstDay(s.id);
-  if(t) return {k: 'took', t}; if(!first || d < first) return {k: 'none'}; if(d >= localDate(new Date())) return {k: suppDue(s, d) ? 'due' : 'off'};
-  return {k: suppDue(s, d) ? 'miss' : 'off'}; }
-function renderSuppHistory(){
-  const box = $('suppHist'); if(!box) return;
-  if(!suppHistOpen){ box.style.display = 'none'; $('suppHistBtn').textContent = 'History ›'; return; }
-  box.style.display = ''; $('suppHistBtn').textContent = 'Hide history';
+let suppHistOpen = {supp: false, habit: false}, suppHistDays = 30;
+function suppFirstDay(id){ const L = suppLog(); return Object.keys(L).filter(d => L[d][id] || Object.keys(L[d]).some(k => k.startsWith(id + '#'))).sort()[0] || ''; }
+function suppDayState(s, d){ const L = suppLog(), day = L[d] || {}, keys = suppDoses(s).map(x => x.key), of = keys.length, n = keys.filter(k => day[k]).length, first = suppFirstDay(s.id);
+  if(n === of) return {k: 'took', t: day[s.id], n, of}; if(n) return {k: d >= localDate(new Date()) ? 'due' : 'part', n, of};
+  if(!first || d < first) return {k: 'none', n, of}; if(d >= localDate(new Date())) return {k: suppDue(s, d) ? 'due' : 'off', n, of};
+  return {k: suppDue(s, d) ? 'miss' : 'off', n, of}; }
+function renderSuppHistory(kind){
+  if(!kind){ renderSuppHistory('supp'); renderSuppHistory('habit'); return; }
+  const K = KIND[kind], box = $(K.hist); if(!box) return;
+  if(!suppHistOpen[kind]){ box.style.display = 'none'; $(K.btn).textContent = 'History ›'; return; }
+  box.style.display = ''; $(K.btn).textContent = 'Hide history';
   const n = suppHistDays, days = []; for(let i = n - 1; i >= 0; i--) days.push(localDate(new Date(Date.now() - i * DAY)));
-  const list = supps().filter(s => s.on), cell = n > 45 ? 9 : 15, gap = n > 45 ? 2 : 3;
-  const col = {took: 'var(--good)', miss: 'var(--bad)', off: 'var(--card2)', none: 'transparent', due: 'var(--warn)'};
+  const list = supps().filter(s => s.on && ofKind(s, kind)), cell = n > 45 ? 9 : 15, gap = n > 45 ? 2 : 3;
+  const col = {took: 'var(--good)', miss: 'var(--bad)', off: 'var(--card2)', none: 'transparent', due: 'var(--warn)', part: 'var(--warn)'};
   box.innerHTML = `<div class="seg" id="shRng" style="margin:8px 0">${[30, 90].map(v => `<button data-d="${v}" class="${v === n ? 'on' : ''}">${v} days</button>`).join('')}</div>` +
-    list.map(s => { const st = days.map(d => ({d, ...suppDayState(s, d)})), dueDays = st.filter(x => x.k === 'took' || x.k === 'miss'), took = dueDays.filter(x => x.k === 'took').length;
-      let streak = 0; for(let i = st.length - 1; i >= 0; i--){ const k = st[i].k; if(k === 'took') streak++; else if(k === 'miss') break; else if(k === 'due' && i === st.length - 1) continue; }
-      const missed = st.filter(x => x.k === 'miss').slice(-4).map(x => new Date(parseD(x.d)).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric'}));
+    list.map(s => { const st = days.map(d => ({d, ...suppDayState(s, d)})), dueDays = st.filter(x => ['took', 'miss', 'part'].includes(x.k)), took = dueDays.filter(x => x.k === 'took').length;
+      let streak = 0; for(let i = st.length - 1; i >= 0; i--){ const k = st[i].k; if(k === 'took') streak++; else if(k === 'miss' || k === 'part') break; else if(k === 'due' && i === st.length - 1) continue; }
+      const missed = st.filter(x => x.k === 'miss' || x.k === 'part').slice(-4).map(x => new Date(parseD(x.d)).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric'}));
       return `<div style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:14px">${esc(s.name)}</b>
           <span class="small">${dueDays.length ? `${took}/${dueDays.length} days${streak > 1 ? ` · streak ${streak}` : ''}` : 'no ticks yet'}</span></div>
         <div style="display:flex;flex-wrap:wrap;gap:${gap}px;margin-top:4px">${st.map(x => `<span data-hs="${esc(s.id)}" data-hd="${x.d}" title="${x.d}" style="width:${cell}px;height:${cell}px;border-radius:3px;cursor:pointer;background:${col[x.k]};${x.k === 'none' ? 'border:1px dashed var(--line);' : ''}${x.k === 'due' ? 'opacity:.6;' : ''}"></span>`).join('')}</div>
         ${missed.length ? `<div class="small" style="margin-top:3px;color:var(--bad)">missed: ${missed.join(', ')}</div>` : ''}</div>`; }).join('') +
-    `<div class="legend" style="margin-top:10px"><span><i style="background:var(--good)"></i>taken</span><span><i style="background:var(--bad)"></i>missed</span><span><i style="background:var(--card2)"></i>not due</span><span><i style="background:var(--warn);opacity:.6"></i>due today</span></div>
-     <div class="note">Oldest on the left, today on the right. Tap a square to tick or untick that day (for when you took it but forgot to log). Days before your first tick of a supplement aren't counted. Missed days are also written to the Sheet's Supplements tab.</div>`;
-  box.querySelectorAll('#shRng [data-d]').forEach(b => b.onclick = () => { suppHistDays = +b.dataset.d; renderSuppHistory(); });
+    `<div class="legend" style="margin-top:10px"><span><i style="background:var(--good)"></i>${K.verb}</span><span><i style="background:var(--bad)"></i>missed</span><span><i style="background:var(--card2)"></i>not due</span><span><i style="background:var(--warn)"></i>some doses</span><span><i style="background:var(--warn);opacity:.6"></i>due today</span></div>
+     <div class="note">Oldest on the left, today on the right. Tap a square to tick or untick that day (for when you took it but forgot to log). Days before your first tick aren't counted. Missed days are also written to the Sheet's Supplements tab${kind === 'habit' ? ' (habits start with ✅)' : ''}.</div>`;
+  box.querySelectorAll('#shRng [data-d]').forEach(b => b.onclick = () => { suppHistDays = +b.dataset.d; renderSuppHistory(kind); });
   box.querySelectorAll('[data-hs]').forEach(c => c.onclick = () => { const s = supps().find(x => x.id === c.dataset.hs), d = c.dataset.hd;
-    if(d > localDate(new Date())) return; const had = !!((suppLog()[d] || {})[c.dataset.hs]);
-    if(confirm(`${had ? 'Untick' : 'Mark as taken'}: ${s ? s.name : ''} on ${fmtShort(d)}?`)){ toggleSupp(c.dataset.hs, d); suppHistOpen = true; renderSuppHistory(); } });
+    if(d > localDate(new Date()) || !s) return; const day = suppLog()[d] || {}, keys = suppDoses(s).map(x => x.key), had = keys.every(k => day[k]);
+    if(confirm(`${had ? 'Untick' : kind === 'habit' ? 'Mark as done' : 'Mark as taken'}${keys.length > 1 ? ' (all ' + keys.length + ' doses)' : ''}: ${s.name} on ${fmtShort(d)}?`)){ keys.filter(k => !!day[k] === had).forEach(k => toggleSupp(k, d)); suppHistOpen[kind] = true; renderSuppHistory(kind); } });
 }
 // write missed days (due, not ticked) for the last 14 days to the Sheet, once each
 function syncMissedSupps(){
   const sent = load('pt_supp_missed', {}), today = localDate(new Date()); let n = 0;
   for(let i = 1; i <= 14; i++){ const d = localDate(new Date(Date.now() - i * DAY));
-    supps().filter(s => s.on && s.phase !== 'paused').forEach(s => { const k = d + '_' + s.id; if(sent[k]) return; const st = suppDayState(s, d);
-      if(st.k === 'miss'){ Sync.enqueue({type: 'supp', data: {id: k, date: d, supp: s.name, supp_id: s.id, taken: 'missed', time: '', updated_at: new Date().toISOString()}}); sent[k] = 1; n++; } }); }
+    supps().filter(s => s.on && s.phase !== 'paused').forEach(s => { const st = suppDayState(s, d); if(st.k !== 'miss' && st.k !== 'part') return; const day = suppLog()[d] || {}, multi = suppTimes(s).length > 1;
+      suppDoses(s).forEach(x => { const k = d + '_' + x.key; if(sent[k] || day[x.key]) return;
+        Sync.enqueue({type: 'supp', data: {id: k, date: d, supp: (isHab(s) ? '✅ ' : '') + s.name + (multi ? ` (${x.time})` : ''), supp_id: x.key, taken: 'missed', time: '', updated_at: new Date().toISOString()}}); sent[k] = 1; n++; }); }); }
   Object.keys(sent).forEach(k => { if(k.slice(0, 10) < localDate(new Date(Date.now() - 30 * DAY))) delete sent[k]; });
   localStorage.setItem('pt_supp_missed', JSON.stringify(sent)); if(n) log('Supplements: marked', n, 'missed day(s)');
 }
 function scheduleSuppReminders(){
   if(!NATIVE) return;
-  const on = S.suppRemind !== false, items = on ? supps().filter(s => s.on && s.phase !== 'paused').map(s => { const [hh, mm] = (s.time || '08:00').split(':').map(Number);
-    const it = {title: '💊 ' + s.name, body: [s.dose, s.how].filter(Boolean).join(' · '), hour: hh, minute: mm};
-    if(s.sched === 'weekdays') it.weekdays = (s.days || []).map(d => d + 1); else if(s.sched === 'every') it.dates = suppNextDates(s);
-    return it; }) : [];
-  TM.call('suppReminders', {items}).then(r => log('Supplement reminders:', r && r.scheduled)).catch(e => log('Supplement reminders:', errText(e)));
+  const items = supps().filter(s => s.on && s.phase !== 'paused' && (isHab(s) ? S.habRemind !== false : S.suppRemind !== false)).flatMap(s => suppTimes(s).map(time => { const [hh, mm] = time.split(':').map(Number);
+    const it = {title: (isHab(s) ? '✅ ' : '💊 ') + s.name, body: [s.dose, s.how].filter(Boolean).join(' · ') || (isHab(s) ? 'Tap to open Outdo and tick it off' : ''), hour: hh, minute: mm};
+    if(s.sched === 'weekdays') it.weekdays = (s.days || []).map(d => d + 1); else if(s.sched === 'every') it.dates = suppNextDates(s, 6);   // keep under iOS's 64 pending notifications
+    return it; }));
+  TM.call('suppReminders', {items}).then(r => log('Supplement & habit reminders:', r && r.scheduled)).catch(e => log('Supplement reminders:', errText(e)));
 }
-function renderSuppEditor(){
-  const box = $('suppEditor'); if(!box) return;
-  const list = supps().map(s => ({...s, days: [...(s.days || [])]}));
+function renderSuppEditor(kind){
+  if(!kind){ dhSeedOnce(); renderSuppEditor('supp'); renderSuppEditor('habit'); return; }
+  const K = KIND[kind], H = kind === 'habit', box = $(K.ed); if(!box) return;
+  const list = supps().filter(s => ofKind(s, kind)).map(s => ({...s, days: [...(s.days || [])], times: [...suppTimes(s)]}));
+  const pre = H ? 'dh' : 'sp';
   const draw = () => {
     box.innerHTML = list.map((s, i) => `<div class="edrow"><div class="edl">
-        <div class="edg"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Name and strength"></div>
-        <div class="edg"><input data-i="${i}" data-f="dose" value="${esc(s.dose)}" placeholder="Dose"><input data-i="${i}" data-f="time" type="time" value="${esc(s.time)}" style="max-width:120px"></div>
-        <input data-i="${i}" data-f="how" value="${esc(s.how || '')}" placeholder="How (e.g. empty stomach, with dinner)">
+        <div class="edg"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="${H ? 'Habit, e.g. Brush teeth' : 'Name and strength'}"></div>
+        ${H ? '' : `<div class="edg"><input data-i="${i}" data-f="dose" value="${esc(s.dose)}" placeholder="Dose (each time)"></div>`}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0">${s.times.map((t, k) => `<span style="display:inline-flex;align-items:center;gap:3px;flex:0 0 auto"><input data-ti="${i}" data-tk="${k}" type="time" value="${esc(t)}" style="width:118px;min-width:118px;flex:0 0 auto">${s.times.length > 1 ? `<button class="ghost" data-tdel="${i}" data-tk="${k}" style="padding:4px 8px" aria-label="Remove this time">✕</button>` : ''}</span>`).join('')}
+          ${s.times.length < 6 ? `<button class="ghost" data-tadd="${i}" style="padding:5px 9px;font-size:13px;white-space:nowrap">＋ Time</button>` : ''}</div>
+        <input data-i="${i}" data-f="how" value="${esc(s.how || '')}" placeholder="${H ? 'Note (optional, e.g. 2 minutes, floss at night)' : 'How (e.g. empty stomach, with dinner)'}">
         <div class="edg"><select data-i="${i}" data-f="sched"><option value="daily" ${s.sched === 'daily' ? 'selected' : ''}>Every day</option><option value="weekdays" ${s.sched === 'weekdays' ? 'selected' : ''}>Certain days</option><option value="every" ${s.sched === 'every' ? 'selected' : ''}>Every N days</option></select>
           ${s.sched === 'every' ? `<input data-i="${i}" data-f="every" type="number" inputmode="numeric" value="${esc(s.every || 7)}" placeholder="days" style="max-width:90px">` : ''}</div>
         ${s.sched === 'weekdays' ? `<div class="occs">${DOW1.map((d, k) => `<button data-i="${i}" data-dow="${k}" class="${s.days.includes(k) ? 'on' : ''}">${d}</button>`).join('')}</div>` : ''}
-        ${s.sched === 'every' ? `<div class="small">Last dose: ${suppLastTaken(s.id, '9999') ? fmtShort(suppLastTaken(s.id, '9999')) : 'not logged yet'}. <label style="display:inline">First / next due <input data-i="${i}" data-f="start" type="date" value="${esc(s.start || '')}" style="width:auto;display:inline-block;padding:4px 6px"></label></div>` : ''}
-        <div class="edg"><label class="small" style="display:flex;align-items:center;gap:4px">In stock <input data-i="${i}" data-f="stock" type="number" inputmode="numeric" value="${esc(s.stock ?? '')}" placeholder="optional" style="padding:5px 6px"></label>
+        ${s.sched === 'every' ? `<div class="small">Last ${H ? 'done' : 'dose'}: ${suppLastTaken(s.id, '9999') ? fmtShort(suppLastTaken(s.id, '9999')) : 'not logged yet'}. <label style="display:inline">First / next due <input data-i="${i}" data-f="start" type="date" value="${esc(s.start || '')}" style="width:auto;display:inline-block;padding:4px 6px"></label></div>` : ''}
+        ${H ? '' : `<div class="edg"><label class="small" style="display:flex;align-items:center;gap:4px">In stock <input data-i="${i}" data-f="stock" type="number" inputmode="numeric" value="${esc(s.stock ?? '')}" placeholder="optional" style="padding:5px 6px"></label>
           <label class="small" style="display:flex;align-items:center;gap:4px">per dose <input data-i="${i}" data-f="perDose" type="number" inputmode="decimal" value="${esc(s.perDose ?? 1)}" style="padding:5px 6px;max-width:64px"></label></div>
         <div class="edg"><select data-i="${i}" data-f="phase">${Object.entries(PHASES).map(([k, v]) => `<option value="${k}" ${s.phase === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-          <label class="small" style="display:flex;align-items:center;gap:4px;white-space:nowrap">Review <input data-i="${i}" data-f="review" type="date" value="${esc(s.review || '')}" style="padding:5px 6px"></label></div>
+          <label class="small" style="display:flex;align-items:center;gap:4px;white-space:nowrap">Review <input data-i="${i}" data-f="review" type="date" value="${esc(s.review || '')}" style="padding:5px 6px"></label></div>`}
       </div><div class="edc"><button class="ghost" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="ghost" data-del="${i}">✕</button></div></div>`).join('') +
-      `<div class="row" style="gap:6px;margin-top:8px"><button class="ghost grow" id="spAdd">＋ Add supplement</button></div>
-       <div class="toggle" style="margin-top:8px"><span>Reminders (iPhone notifications at each time)</span><input type="checkbox" id="spRem" ${S.suppRemind !== false ? 'checked' : ''}></div>
-       <button class="primary" id="spSave" style="width:100%;margin-top:8px">Save supplements</button>
-       <div class="note">In stock: how many tablets/capsules (or grams) you have; each tick subtracts "per dose", and Home's to-do list warns when about a week is left. Phase and review date: set a review date for anything temporary (iron, a loading phase, a vitamin D course). Home reminds you a week before, so it doesn't run longer than planned. Set the phase to "Paused" to stop it without deleting.</div>`;
-    const read = () => box.querySelectorAll('[data-i][data-f]').forEach(el => { list[+el.dataset.i][el.dataset.f] = el.value; });
+      `<div class="row" style="gap:6px;margin-top:8px"><button class="ghost grow" id="${pre}Add">＋ Add ${H ? 'habit' : 'supplement'}</button></div>
+       <div class="toggle" style="margin-top:8px"><span>Reminders (iPhone notifications at each time)</span><input type="checkbox" id="${pre}Rem" ${(H ? S.habRemind : S.suppRemind) !== false ? 'checked' : ''}></div>
+       <button class="primary" id="${pre}Save" style="width:100%;margin-top:8px">Save ${H ? 'habits' : 'supplements'}</button>
+       ${H ? '<div class="note">＋ Time adds another time in the day (brush morning and night = two ticks, two reminders). "Certain days" for things like a weekly long walk; "Every N days" for e.g. changing your toothbrush head. History on Home shows done / missed per day.</div>' : `<div class="note">In stock: how many tablets/capsules (or grams) you have; each tick subtracts "per dose", and Home's to-do list warns when about a week is left. ＋ Time adds another dose in the day (e.g. black coffee morning and afternoon): each gets its own tick and reminder, and "In stock" drops by "per dose" each time. Phase and review date: set a review date for anything temporary (iron, a loading phase, a vitamin D course). Home reminds you a week before, so it doesn't run longer than planned. Set the phase to "Paused" to stop it without deleting.</div>`}`;
+    const read = () => { box.querySelectorAll('[data-i][data-f]').forEach(el => { list[+el.dataset.i][el.dataset.f] = el.value; });
+      box.querySelectorAll('[data-ti]').forEach(el => { list[+el.dataset.ti].times[+el.dataset.tk] = el.value; }); };
+    box.querySelectorAll('[data-tadd]').forEach(b => b.onclick = () => { read(); const s = list[+b.dataset.tadd], last = s.times[s.times.length - 1] || '08:00', h = Math.min(23, +last.slice(0, 2) + 10); s.times.push(String(h).padStart(2, '0') + last.slice(2)); draw(); });
+    box.querySelectorAll('[data-tdel]').forEach(b => b.onclick = () => { read(); list[+b.dataset.tdel].times.splice(+b.dataset.tk, 1); draw(); });
     box.querySelectorAll('[data-f="sched"]').forEach(el => el.onchange = () => { read(); draw(); });
     box.querySelectorAll('[data-dow]').forEach(b => b.onclick = () => { read(); const s = list[+b.dataset.i], k = +b.dataset.dow; s.days = s.days.includes(k) ? s.days.filter(x => x !== k) : [...s.days, k].sort(); draw(); });
     box.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { read(); const i = +b.dataset.up; [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); });
-    box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { read(); if(confirm(`Remove ${list[+b.dataset.del].name}? (Its past ticks stay in your Sheet.)`)){ list.splice(+b.dataset.del, 1); draw(); } });
-    $('spAdd').onclick = () => { read(); list.push({id: newId('s'), name: '', dose: '', how: '', time: '08:00', sched: 'daily', days: [], phase: 'maintenance', review: '', start: '', on: true}); draw(); };
-    $('spSave').onclick = () => { read(); const out = list.filter(s => (s.name || '').trim()).map(s => ({...s, name: s.name.trim(), every: s.sched === 'every' ? Math.max(1, +s.every || 7) : undefined, stock: s.stock === '' || s.stock == null ? '' : +s.stock, perDose: +s.perDose || 1, on: true}));
-      S.supps = out; S.suppRemind = $('spRem').checked; save('pt_settings', S); scheduleSuppReminders(); renderSuppCard(); showBanner('Supplements saved' + (NATIVE && S.suppRemind ? ' · reminders updated.' : '.')); draw(); };
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { read(); if(confirm(`Remove ${list[+b.dataset.del].name || 'this'}? (Its past ticks stay in your Sheet.)`)){ list.splice(+b.dataset.del, 1); draw(); } });
+    $(pre + 'Add').onclick = () => { read(); list.push({id: newId(H ? 'h' : 's'), kind: H ? 'habit' : undefined, name: '', dose: '', how: '', time: '08:00', times: ['08:00'], sched: 'daily', days: [], phase: 'maintenance', review: '', start: '', on: true}); draw(); };
+    $(pre + 'Save').onclick = () => { read(); const out = list.filter(s => (s.name || '').trim()).map(s => { const times = [...new Set(s.times.filter(Boolean))].sort(); return {...s, times: times.length ? times : ['08:00'], time: times[0] || '08:00'}; }).map(s => ({...s, name: s.name.trim(), every: s.sched === 'every' ? Math.max(1, +s.every || 7) : undefined, stock: s.stock === '' || s.stock == null ? '' : +s.stock, perDose: +s.perDose || 1, on: true}));
+      out.forEach(s => { if(H) s.kind = 'habit'; else delete s.kind; });
+      S.supps = [...supps().filter(s => !ofKind(s, kind)), ...out]; if(H) S.habRemind = $(pre + 'Rem').checked; else S.suppRemind = $(pre + 'Rem').checked;
+      save('pt_settings', S); scheduleSuppReminders(); renderSuppCard(); showBanner((H ? 'Habits' : 'Supplements') + ' saved' + (NATIVE && (H ? S.habRemind : S.suppRemind) ? ' · reminders updated.' : '.')); list.splice(0, list.length, ...supps().filter(s => ofKind(s, kind)).map(s => ({...s, days: [...(s.days || [])], times: [...suppTimes(s)]}))); draw(); };
   };
   draw();
 }
@@ -3675,7 +3745,7 @@ function todoItems(){
   supps().forEach(s => {
     if(s.on && s.phase !== 'paused' && s.review && s.review <= soon(7)) add('rev_' + s.id + '_' + s.review, '💊', `Review ${s.name}`, `${PHASES[s.phase] || s.phase} review date; decide continue / change / stop with your doctor`, s.review, [['done', '✓ Reviewed']]);
     const left = suppDaysLeft(s); if(left != null && left <= 7) add('stk_' + s.id + '_' + s.stock, '🛒', `Refill ${s.name}`, `${s.stock} left · about ${left} day${left === 1 ? '' : 's'}`, soon(Math.max(0, left - 2)), [['restock:' + s.id, 'Bought']]);
-    if(s.sched === 'every' && s.on && s.phase !== 'paused'){ const nd = suppNextDates(s, 1)[0]; if(nd && nd <= soon(1) && !(suppLog()[today] || {})[s.id]) add('dose_' + s.id + '_' + nd, '💊', `${s.name} due ${nd === today ? 'today' : 'tomorrow'}`, `${s.dose}${s.how ? ' · ' + s.how : ''} · every ${s.every} days`, nd, [['open:home', 'Tick on checklist']]); }
+    if(s.sched === 'every' && s.on && s.phase !== 'paused'){ const nd = suppNextDates(s, 1)[0]; if(nd && nd <= soon(1) && !(suppLog()[today] || {})[s.id]) add('dose_' + s.id + '_' + nd, isHab(s) ? '✅' : '💊', `${s.name} due ${nd === today ? 'today' : 'tomorrow'}`, `${s.dose}${s.how ? ' · ' + s.how : ''} · every ${s.every} days`, nd, [['open:home', 'Tick on checklist']]); }
   });
   // app renewal
   const ex = +load('pt_expiry', 0); if(NATIVE && ex && ex - Date.now() < 3 * DAY) add('exp_' + ex, '📱', 'Renew the app in Xcode', `stops opening ${new Date(ex).toLocaleString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})} · plug in the iPhone and press ▶`, localDate(new Date(ex - DAY)), [['done', '✓ Renewed']]);
@@ -3684,6 +3754,9 @@ function todoItems(){
   if(!lastW || lastW < soon(-7)) add('wt_' + (lastW || 'none'), '⚖️', 'Weekly weigh-in + waist', lastW ? `last on ${fmtShort(lastW)}` : 'no weight logged yet', today, [['open:body', 'Log']]);
   // VO2 max needs an outdoor session
   const v = load('pt_vo2', []); if(NATIVE && v.length && Date.now() - v[v.length - 1].t > 14 * DAY) add('vo2_' + localDate(new Date(v[v.length - 1].t)), '❤️', 'Outdoor walk or run this week', `no VO2 max reading since ${new Date(v[v.length - 1].t).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}; the Watch only updates it outdoors with GPS`, soon(3), [['done', 'OK']]);
+  // blood / platelet donation reminder
+  { const n = dnNext(), rd = dnRemind(n), c = dnCfg(); if(rd && rd <= soon(7)){ const h = dnHb().hb, low = h && h.value < c.hbMin;
+    add('dn_' + rd, '🩸', c.remind === 'whole' ? 'You can donate whole blood again' : 'You can donate platelets again', `last donated ${fmtShort(n.last.date)}${low ? ` · ⚠️ last Hb ${h.value}, below ${c.hbMin}` : ''}`, rd, [['open:body', 'Details'], ['done', 'Not now']]); } }
   // your own
   load('pt_todos', []).filter(t => !t.done).forEach(t => items.push({key: 'own_' + t.id, own: t.id, icon: '📝', title: t.title, sub: t.note || '', due: t.due || '', acts: [['owndone', '✓ Done']]}));
   return items.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
@@ -3712,8 +3785,110 @@ function renderTodos(){
     const e = {id: newId('td'), title, due: $('tdDue').value || '', note: $('tdNote').value.trim(), done: false, done_at: '', updated_at: new Date().toISOString()};
     const all = load('pt_todos', []); all.push(e); save('pt_todos', all); Sync.enqueue({type: 'todo', data: e}); renderTodos(); };
 }
+// ---------- Blood & platelet donations (India NBTC donor rules; every gap editable) ----------
+const DN_TYPES = {sdp: ['Platelets (SDP)', '🟡'], whole: ['Whole blood', '🩸'], plasma: ['Plasma', '🟠'], '': ['Type not recorded', '❔']};
+const DN_SEED = [['2018-05-05', 'Chandigarh', 'PGI', ''], ['2026-05-26', 'Mohali', 'Max', ''], ['2026-08-22', 'Mohali', 'Livasa Hospital', 'Kanta Devi'], ['2026-09-20', 'Mohali', 'Park Hospital', 'Sumitra Devi']];
+function dnCfg(){ const c = S.dono || {}; return {wholeGap: c.wholeGap ?? 90, wholeToSdp: c.wholeToSdp ?? 28, sdpGap: c.sdpGap ?? 2, sdpToWhole: c.sdpToWhole ?? 28, weekMax: c.weekMax ?? 2, yearMax: c.yearMax ?? 24, hbMin: c.hbMin ?? 12.5, remind: c.remind ?? 'sdp', every: c.every ?? 90}; }
+function dnSeedOnce(){ if(load('pt_dono_seeded', 0) || load('pt_dono', []).length) return;
+  const out = DN_SEED.map(([date, place, hospital, patient]) => ({id: 'dn_' + date, date, type: '', patient, place, hospital, hb: '', rbc_loss: false, reaction: '', notes: '', updated_at: new Date().toISOString()}));
+  save('pt_dono', out); save('pt_dono_seeded', 1); out.forEach(e => Sync.enqueue({type: 'donation', data: e})); }
+function dnAll(){ dnSeedOnce(); return load('pt_dono', []).map(r => ({...r, id: String(r.id), date: String(r.date).slice(0, 10), type: DN_TYPES[r.type] ? r.type : '', hb: r.hb === '' || r.hb == null ? '' : +r.hb,
+  rbc_loss: r.rbc_loss === true || r.rbc_loss === 'TRUE' || r.rbc_loss === 'true'})).sort((a, b) => b.date.localeCompare(a.date)); }
+const dnAd = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return localDate(x); };
+const dnAph = r => r.type === 'sdp' || r.type === 'plasma';
+// Earliest date for each kind of donation. A donation with no type counts as whole blood (the stricter rule).
+function dnNext(list){
+  const c = dnCfg(), L = list || dnAll(), o = {whole: '', sdp: '', why: {whole: '', sdp: ''}, last: L[0] || null};
+  const bump = (k, d, w) => { if(d > o[k]){ o[k] = d; o.why[k] = w; } };
+  L.forEach(r => { const on = ` on ${fmtShort(r.date)}`;
+    if(dnAph(r)){ const nm = r.type === 'sdp' ? 'platelets' : 'plasma'; bump('sdp', dnAd(r.date, c.sdpGap), `${c.sdpGap * 24} h after ${nm}${on}`);
+      const g = r.rbc_loss ? c.wholeGap : c.sdpToWhole; bump('whole', dnAd(r.date, g), `${g} days after ${nm}${on}${r.rbc_loss ? ' (red cells not fully returned)' : ''}`); }
+    else { const nm = r.type ? 'whole blood' : 'a donation with no type (counted as whole blood)'; bump('whole', dnAd(r.date, c.wholeGap), `${c.wholeGap} days after ${nm}${on}`); bump('sdp', dnAd(r.date, c.wholeToSdp), `${c.wholeToSdp} days after ${nm}${on}`); } });
+  const aph = L.filter(dnAph).map(r => r.date).sort();
+  if(c.weekMax > 0 && aph.length >= c.weekMax) bump('sdp', dnAd(aph[aph.length - c.weekMax], 7), `at most ${c.weekMax} platelet/plasma donations in 7 days`);
+  if(c.yearMax > 0 && aph.length >= c.yearMax) bump('sdp', dnAd(aph[aph.length - c.yearMax], 365), `at most ${c.yearMax} platelet/plasma donations in 12 months`);
+  o.year = aph.filter(d => d > dnAd(localDate(new Date()), -365)).length; return o;
+}
+function dnRemind(n){ const c = dnCfg(); if(c.remind === 'off' || !n.last) return ''; const el = c.remind === 'whole' ? n.whole : n.sdp, d = dnAd(n.last.date, +c.every || 0); return d > el ? d : el; }
+function dnHb(){ const L = labRows(), pick = m => L.filter(x => x.marker === m && !isNaN(x.value)).pop() || null; return {hb: pick('hb'), plt: pick('plt')}; }
+function dnWhen(d){ const t = localDate(new Date()); if(!d || d <= t) return {ok: true, txt: 'Eligible now'}; const n = Math.round((parseD(d) - parseD(t)) / DAY); return {ok: false, txt: `From ${fmtShort(d)} · in ${n} day${n === 1 ? '' : 's'}`}; }
+function dnHbLine(short){
+  const c = dnCfg(), {hb, plt} = dnHb(); if(!hb) return `<span style="color:var(--muted)">No Hb result yet: the blood bank checks it before you donate (minimum ${c.hbMin}).</span>`;
+  const ok = hb.value >= c.hbMin, age = Math.round((Date.now() - parseD(hb.date)) / DAY);
+  return `${ok ? '✅' : '⚠️'} Hb <b>${hb.value}</b> g/dL${short ? '' : ` (${esc(hb.lab || 'lab')}, ${fmtShort(hb.date)})`}${ok ? '' : ` · <span style="color:var(--bad)">below the ${c.hbMin} cut-off: the blood bank will probably turn you away</span>`}`
+    + (age > 120 && !short ? ` · <span style="color:var(--muted)">${Math.round(age / 30)} months old</span>` : '')
+    + (!short && plt ? ` · platelets ${Math.round(plt.value / 1000)}k${plt.value < 150000 ? ' <span style="color:var(--bad)">(below 150k)</span>' : ''}` : ''); }
+function dnTrainNote(it){
+  if(!it || it.kind === 'easy') return ''; const t = localDate(new Date()), r = dnAll().find(x => x.date <= t); if(!r) return '';
+  const days = Math.round((parseD(t) - parseD(r.date)) / DAY), whole = r.type === 'whole';
+  if(days === 0) return 'Donation day: skip hard training. An easy walk is fine; drink extra water.';
+  if(days === 1 && !whole && dnAph(r)) return 'Day after platelets: keep it easy (Zone 2) and drink extra water.';
+  if(whole && days <= 2) return `Whole blood ${days} days ago: rest or an easy walk for 48 hours.`;
+  if(whole && days <= 21) return `Whole blood ${days} days ago: heart rate runs higher than usual for about 3 weeks. Go by HR, not speed; slower paces now aren't lost fitness.`;
+  return ''; }
+let dnEditId = null, dnType = 'sdp';
+function renderDono(){
+  const c0 = $('donoCard'); if(!c0) return; const L = dnAll(), n = dnNext(L), c = dnCfg(), rd = dnRemind(n), noType = L.filter(r => !r.type).length;
+  const box = (lbl, d, why) => { const w = dnWhen(d); return `<div style="flex:1;min-width:140px;background:var(--card2);border-radius:12px;padding:10px"><div class="small">${lbl}</div>
+    <div style="font-size:17px;font-weight:700;margin-top:2px;color:${w.ok ? 'var(--good)' : 'var(--text)'}">${w.ok ? '✅ ' : ''}${w.txt}</div>${!w.ok && why ? `<div class="small" style="margin-top:2px">${esc(why)}</div>` : ''}</div>`; };
+  const e = dnEditId ? L.find(x => x.id === dnEditId) : null;
+  c0.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">🩸 Blood donation</div><div class="small">${L.length} donation${L.length === 1 ? '' : 's'}</div></div>
+    ${L.length ? `<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">${box('🟡 PLATELETS / PLASMA', n.sdp, n.why.sdp)}${box('🩸 WHOLE BLOOD', n.whole, n.why.whole)}</div>` : '<div class="small">Log your first donation below.</div>'}
+    <div class="small" style="margin-top:8px">${dnHbLine(false)}</div>
+    ${L.length ? `<div class="small" style="margin-top:4px">Platelet/plasma donations in the last 12 months: <b>${n.year}</b> of ${c.yearMax}${rd ? ` · reminder ${rd <= localDate(new Date()) ? 'on Home now' : 'on ' + fmtShort(rd)}` : ''}</div>` : ''}
+    ${noType ? `<div class="note" style="color:var(--warn)">${noType} donation${noType === 1 ? ' has' : 's have'} no type. Tap ✎ to set it; until then ${noType === 1 ? 'it counts' : 'they count'} as whole blood, the stricter rule.</div>` : ''}
+    <div style="margin-top:8px">${L.map(r => `<div class="grow2" style="padding:7px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><div style="font-weight:600">${DN_TYPES[r.type][1]} ${fmtShort(r.date)}${r.date.slice(0, 4) !== String(new Date().getFullYear()) ? ' ' + r.date.slice(0, 4) : ''} · ${DN_TYPES[r.type][0]}</div>
+        <div class="small">${[r.hospital, r.place].filter(Boolean).map(esc).join(', ')}${r.patient ? ' · for ' + esc(r.patient) : ''}${r.hb !== '' ? ' · Hb ' + r.hb : ''}${r.rbc_loss ? ' · red cells not returned' : ''}${r.reaction ? ' · ' + esc(r.reaction) : ''}${r.notes ? ' · ' + esc(r.notes) : ''}</div></div>
+      <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="ghost" data-dne="${esc(r.id)}" style="padding:4px 9px">✎</button><button class="ghost" data-dnd="${esc(r.id)}" style="padding:4px 9px">🗑</button></div></div>`).join('')}</div>
+    <details id="dnForm" ${e ? 'open' : ''} style="margin-top:8px"><summary class="small" style="cursor:pointer">${e ? '✎ Edit donation' : '＋ Log a donation'}</summary>
+      <div class="seg" id="dnType" style="margin-top:8px">${['sdp', 'whole', 'plasma'].map(k => `<button data-t="${k}" class="${(e ? e.type : dnType) === k ? 'on' : ''}">${DN_TYPES[k][1]} ${DN_TYPES[k][0]}</button>`).join('')}</div>
+      <div class="fgrid" style="margin-top:8px"><div><label>Date</label><input type="date" id="dnDate" value="${e ? e.date : localDate(new Date())}"></div><div><label>Hb at screening (g/dL)</label><input id="dnHb" type="number" inputmode="decimal" step="0.1" value="${e && e.hb !== '' ? e.hb : ''}" placeholder="optional"></div></div>
+      <div class="fgrid"><div><label>Hospital / blood bank</label><input id="dnHosp" value="${e ? esc(e.hospital || '') : ''}" placeholder="e.g. Fortis"></div><div><label>Place</label><input id="dnPlace" value="${e ? esc(e.place || '') : 'Mohali'}"></div></div>
+      <div class="fgrid"><div><label>For patient</label><input id="dnPat" value="${e ? esc(e.patient || '') : ''}" placeholder="optional"></div><div><label>How you felt</label><input id="dnReact" value="${e ? esc(e.reaction || '') : ''}" placeholder="e.g. fine, dizzy, tingling"></div></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px"><input type="checkbox" id="dnRbc" ${e && e.rbc_loss ? 'checked' : ''} style="width:auto"> Red cells not fully returned (apheresis stopped early)</label>
+      <input id="dnNotes" value="${e ? esc(e.notes || '') : ''}" placeholder="Notes (optional)" style="margin-top:6px">
+      <div class="row" style="margin-top:8px"><button class="primary grow" id="dnSave">${e ? 'Save changes' : 'Save donation'}</button>${e ? '<button class="ghost" id="dnCancel">Cancel</button>' : ''}</div>
+      <div class="note">An Hb value is also added to Lab results, so it shows in your haemoglobin trend.</div></details>
+    <details style="margin-top:6px"><summary class="small" style="cursor:pointer">⚙︎ Rules & reminder</summary>
+      <div class="fgrid" style="margin-top:8px"><div><label>Remind me about</label><select id="dnRem"><option value="sdp">Platelets</option><option value="whole">Whole blood</option><option value="off">Off</option></select></div><div><label>…at least this many days after my last donation</label><input id="dnEvery" type="number" inputmode="numeric" value="${c.every}"></div></div>
+      <div class="fgrid"><div><label>Whole blood → whole blood (days)</label><input data-dnc="wholeGap" type="number" value="${c.wholeGap}"></div><div><label>Whole blood → platelets (days)</label><input data-dnc="wholeToSdp" type="number" value="${c.wholeToSdp}"></div></div>
+      <div class="fgrid"><div><label>Platelets → platelets (days)</label><input data-dnc="sdpGap" type="number" value="${c.sdpGap}"></div><div><label>Platelets → whole blood (days)</label><input data-dnc="sdpToWhole" type="number" value="${c.sdpToWhole}"></div></div>
+      <div class="fgrid"><div><label>Max platelet donations / week</label><input data-dnc="weekMax" type="number" value="${c.weekMax}"></div><div><label>Max per 12 months</label><input data-dnc="yearMax" type="number" value="${c.yearMax}"></div></div>
+      <div class="fgrid"><div><label>Minimum Hb (g/dL)</label><input data-dnc="hbMin" type="number" step="0.1" value="${c.hbMin}"></div><div></div></div>
+      <div class="note">Defaults are India's NBTC donor rules for men: whole blood every 90 days; platelets 48 h apart, at most 2 a week and 24 a year; 28 days between whole blood and platelets either way (90 days to whole blood if your red cells weren't fully returned); Hb at least 12.5. If your blood bank uses longer gaps (some ask 14 days between platelet donations), change them here. The blood bank's own check on the day always decides.<br><br>Before platelets: no aspirin or painkillers like ibuprofen for 3 days, no alcohol the day before, eat a normal meal and drink well. On the day: no hard workout.</div></details>`;
+  const T = c0; $('dnRem').value = c.remind;
+  T.querySelectorAll('#dnType [data-t]').forEach(b => b.onclick = () => { dnType = b.dataset.t; T.querySelectorAll('#dnType [data-t]').forEach(x => x.classList.toggle('on', x === b)); });
+  const putCfg = (k, v) => { S.dono = {...(S.dono || {}), [k]: v}; save('pt_settings', S); dnRefresh(); };
+  $('dnRem').onchange = ev => putCfg('remind', ev.target.value);
+  $('dnEvery').onchange = ev => putCfg('every', Math.max(0, +ev.target.value || 0));
+  T.querySelectorAll('[data-dnc]').forEach(x => x.onchange = () => { const v = +x.value; if(isNaN(v) || v < 0) return showBanner('Enter a number.'); putCfg(x.dataset.dnc, v); });
+  T.querySelectorAll('[data-dne]').forEach(b => b.onclick = () => { dnEditId = b.dataset.dne; const r = L.find(x => x.id === dnEditId); dnType = r && r.type ? r.type : 'sdp'; renderDono(); $('dnForm').scrollIntoView({behavior: 'smooth', block: 'center'}); });
+  T.querySelectorAll('[data-dnd]').forEach(b => b.onclick = () => { if(!confirm('Delete this donation?')) return; save('pt_dono', load('pt_dono', []).filter(x => String(x.id) !== b.dataset.dnd)); Sync.enqueue({type: 'deleteDonation', id: b.dataset.dnd}); if(dnEditId === b.dataset.dnd) dnEditId = null; dnRefresh(); });
+  if($('dnCancel')) $('dnCancel').onclick = () => { dnEditId = null; renderDono(); };
+  $('dnSave').onclick = () => {
+    const date = $('dnDate').value; if(!date) return showBanner('Pick the date.'); if(date > localDate(new Date())) return showBanner('That date is in the future: log a donation after you give it.');
+    const hbv = $('dnHb').value === '' ? '' : +$('dnHb').value; if(hbv !== '' && (hbv < 5 || hbv > 22)) return showBanner('Hb looks wrong: it is in g/dL, e.g. 13.9.');
+    const ty = T.querySelector('#dnType .on') ? T.querySelector('#dnType .on').dataset.t : dnType;
+    const all = load('pt_dono', []), old = dnEditId ? all.find(x => String(x.id) === dnEditId) : null;
+    const rec = {id: old ? String(old.id) : newId('dn'), date, type: ty, patient: $('dnPat').value.trim(), place: $('dnPlace').value.trim(), hospital: $('dnHosp').value.trim(), hb: hbv, rbc_loss: $('dnRbc').checked && ty !== 'whole', reaction: $('dnReact').value.trim(), notes: $('dnNotes').value.trim(), updated_at: new Date().toISOString()};
+    save('pt_dono', [...all.filter(x => String(x.id) !== rec.id), rec]); Sync.enqueue({type: 'donation', data: rec});
+    if(hbv !== ''){ const labs = load('pt_labs', []), lid = 'lb_' + date + '_hb', ex = labs.find(x => x.id === lid) || labs.find(x => x.date === date && x.marker === 'hb');
+      if(!ex || ex.id === lid){ const lr = {id: lid, date, marker: 'hb', value: hbv, unit: 'g/dL', lab: (rec.hospital || 'Blood bank') + ' (pre-donation)', note: '', updated_at: rec.updated_at};
+        save('pt_labs', [...labs.filter(x => x.id !== lid), lr]); Sync.enqueue({type: 'lab', data: lr}); } }
+    dnEditId = null; showBanner(old ? 'Donation updated.' : 'Donation saved. Thank you 🩸'); dnRefresh(); };
+}
+function renderDonoHome(){
+  const c0 = $('donoHome'); if(!c0) return; const L = dnAll(); if(!L.length){ c0.style.display = 'none'; return; } c0.style.display = '';
+  const n = dnNext(L), a = dnWhen(n.sdp), b = dnWhen(n.whole), l = n.last;
+  c0.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">🩸 BLOOD DONATION</div><button class="ghost" data-dngo="1" style="padding:4px 10px;font-size:12px">Log / details</button></div>
+    <div style="margin-top:4px;font-size:15px">🟡 Platelets: <b style="color:${a.ok ? 'var(--good)' : 'var(--text)'}">${a.ok ? 'eligible now' : a.txt.replace('From ', 'from ')}</b></div>
+    <div style="font-size:15px">🩸 Whole blood: <b style="color:${b.ok ? 'var(--good)' : 'var(--text)'}">${b.ok ? 'eligible now' : b.txt.replace('From ', 'from ')}</b></div>
+    <div class="small" style="margin-top:4px">Last: ${fmtShort(l.date)} · ${DN_TYPES[l.type][0]}${l.hospital ? ' · ' + esc(l.hospital) : ''} · ${dnHbLine(true)}</div>`;
+  c0.querySelectorAll('[data-dngo]').forEach(x => x.onclick = () => { showTab('body'); setTimeout(() => collOpen('donoCard'), 80); });
+}
+function dnRefresh(){ renderDono(); renderDonoHome(); if(typeof renderTodos === 'function') renderTodos(); if(typeof planBriefings === 'function') planBriefings(); if(typeof renderLabs === 'function') renderLabs(); }
 // ---------- Customise Home: show/hide and order sections and tiles ----------
-const HOME_SECS = [['rings', 'Activity rings'], ['fuel', 'Fuel rings (food & water)'], ['lift', 'Strength'], ['streaks', 'Streaks (sober / sugar / junk)'], ['todos', 'Health to-dos'], ['supps', 'Supplements checklist'], ['tiles', 'Tiles'],
+const HOME_SECS = [['rings', 'Activity rings'], ['fuel', 'Fuel rings (food & water)'], ['lift', 'Strength'], ['streaks', 'Streaks (sober / sugar / junk)'], ['todos', 'Health to-dos'], ['supps', 'Supplements checklist'], ['dhabits', 'Daily habits checklist'], ['dono', 'Blood donation'], ['tiles', 'Tiles'],
   ['watch', 'Watch workouts to import'], ['ready', 'Readiness'], ['coach', 'Next session coach'], ['k5', '5K goal'], ['today', "Today's plan"], ['week', 'This week'], ['km', 'Kilometres chart'],
   ['trends', 'Trends'], ['hr', 'Heart rate at run speed'], ['recent', 'Recent sessions']];
 const HOME_TILES = [['Walking', '🚶'], ['Running', '🏃'], ['Steps', '👣'], ['Water', '💧'], ['Nutrition', '🥗'], ['Strength', '💪'], ['Weight', '⚖️'], ['Sleep', '😴'], ['VO2 max', '❤️'], ['Lab results', '🧪'], ['Habits', '🍺'], ['Latest workout', '🏁']];
@@ -3834,7 +4009,7 @@ function renderSummary(){
     ${tod.length ? `<div style="margin-top:8px">${tod.map(r => `<div class="small" style="margin:3px 0">${sessKind(r) === 'run' ? '🏃' : '🚶'} <b>${esc(r.workout || '')}</b> · ${Math.round(+r.duration_min || 0)} min · ${km(r.distance_km)} km${r.avg_hr ? ` · HR ${r.avg_hr}` : ''}</div>`).join('')}</div>` : ''}
     <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Exercise = minutes of logged walks and runs (treadmill + Watch). Weekly goal = sum of your daily goals.</div><button class="ghost" id="sumGoals" style="padding:6px 10px;white-space:nowrap">Edit goals</button></div>`;
   try{ renderFuel(); }catch(e){ log('Fuel card failed', errText(e)); }
-  $('sumGoals').onclick = () => { showTab('settings'); setTimeout(() => $('goalsCardWrap') && $('goalsCardWrap').scrollIntoView({behavior: 'smooth', block: 'start'}), 50); };
+  $('sumGoals').onclick = () => { showTab('settings'); setTimeout(() => collOpen('goalsCardWrap'), 50); };
   // tiles
   const tile = (goto, col, icon, name, when, val, sub, wide) => `<div class="tile${wide ? ' wide' : ''}" data-goto="${goto}" data-tid="${name}"><div class="tk"><span style="color:${col}">${icon} ${name}</span><span>${when} ›</span></div><div class="tv">${val}</div><div class="td">${sub}</div></div>`;
   const wT = byK(tod, 'walk'), rT = byK(tod, 'run'), wW = byK(wk, 'walk'), rW = byK(wk, 'run'), wL = byK(lwk, 'walk'), rL = byK(lwk, 'run');
@@ -3906,7 +4081,7 @@ function renderHome(){
   const pid = plan()[dow], w = null;
   const doneToday = rows.filter(r => r.date === tStr);
   const doneTxt = doneToday.length ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ Done today: ${doneToday.map(r => esc(r.workout) + ' · ' + Math.round(r.duration_min) + ' min').join(', ')}</div>` : '';
-  $('todayCard').innerHTML = wpTodayHtml();
+  $('todayCard').innerHTML = wpTodayHtml(); renderDonoHome();
   { const td = wpResolve().find(x => x.today); $('todayCard').querySelectorAll('[data-wpgo]').forEach(b => b.onclick = () => wpStart(td.items[+b.dataset.wpgo]));
     if($('wpEditBtn')) $('wpEditBtn').onclick = () => { libTab = 'plan'; showTab('workouts'); };
     $('todayCard').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto)); }
@@ -3993,6 +4168,7 @@ function renderHome(){
 
   try{ renderK5(rows); }catch(e){ log('5K card failed', errText(e)); }
   try{ renderLiftHome(); }catch(e){ log('Strength card failed', errText(e)); }
+  try{ planBriefings(); }catch(e){}
   // Recent
   const rec = sortSessions(rows.slice()).slice(0, 4);
   $('homeRecent').innerHTML = rec.length ? rec.map(r => `<div class="rec" data-row="${esc(r.id)}" style="cursor:pointer"><div><b>${esc(r.workout)}</b><div class="small">${parseD(r.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})}${r.time ? ' · ' + esc(r.time) : ''}</div></div>
@@ -4001,6 +4177,34 @@ function renderHome(){
   document.querySelectorAll('#tab-home [data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto));
   $('homeRecent').querySelectorAll('[data-row]').forEach(x => x.onclick = () => editSession(x.dataset.row));
   bindTips('#tab-home');
+  if(typeof collSetup === 'function') setTimeout(() => { try{ collSetup(); }catch(e){} }, 0);
+}
+// ---------- Collapsible cards: tap a card's header to fold it; state remembered per card ----------
+const COLL_TABS = {settings: 'shut', home: 'open', workouts: 'open', lift: 'open', habits: 'open', body: 'open', labs: 'open', reports: 'open'};   // Run (live workout screen) stays as is   // default state of each tab's cards
+function collKey(card){ const tab = card.closest('.tab'); return card.id || (tab ? tab.id : '') + '#' + [...card.parentNode.children].filter(x => x.classList.contains('card')).indexOf(card); }
+// only cards that start with a title (h3 / .h3 / small caps label, or a row starting with one) fold; period pickers, KPI grids and buttons don't
+function collHeady(h){ if(!h) return false; const t = x => x && (x.tagName === 'H3' || x.classList.contains('h3') || x.classList.contains('small'));
+  return t(h) || (h.classList.contains('row') && t(h.firstElementChild)); }
+function collOpen(id){ const c = $(id); if(!c) return; if(c.classList.contains('shut')){ c.classList.remove('shut'); const s2 = load('pt_coll', {}); s2[collKey(c)] = 1; save('pt_coll', s2); }
+  setTimeout(() => c.scrollIntoView({behavior: 'smooth', block: 'start'}), 30); }
+// top-level cards of a tab, also inside section wrappers (Workouts tab), but not cards inside cards or the workout editor
+function collCards(tab){ return [...tab.querySelectorAll('.card')].filter(c => !(c.parentElement.closest('.card') && tab.contains(c.parentElement.closest('.card'))) && !c.closest('#wkEditor')); }
+function collSetup(){
+  const st = load('pt_coll', {});
+  Object.entries(COLL_TABS).forEach(([t, def]) => { const tab = $('tab-' + t); if(!tab) return;
+    collCards(tab).forEach(c => { if(c.dataset.nocoll != null || c.classList.contains('coll') || !collHeady(c.firstElementChild)) return; c.classList.add('coll');
+      const k = collKey(c); c.classList.toggle('shut', k in st ? st[k] === 0 : def === 'shut'); });
+    if(!tab.querySelector(':scope > .collbar')){ const bar = document.createElement('div'); bar.className = 'collbar';
+      bar.innerHTML = '<button class="ghost" data-coll="open">Expand all</button><button class="ghost" data-coll="shut">Collapse all</button>'; const hello = tab.querySelector(':scope > .hello'); tab.insertBefore(bar, hello ? hello.nextSibling : tab.firstElementChild);
+      bar.querySelectorAll('[data-coll]').forEach(b => b.onclick = () => { const s2 = load('pt_coll', {}), shut = b.dataset.coll === 'shut';
+        collCards(tab).filter(c => c.classList.contains('coll')).forEach(c => { if(c.offsetParent === null && !c.classList.contains('shut') && !shut) return; c.classList.toggle('shut', shut); s2[collKey(c)] = shut ? 0 : 1; }); save('pt_coll', s2); }); } });
+  if(!document.body.dataset.collBound){ document.body.dataset.collBound = 1;
+    // cards that are re-drawn later (library lists, Home cards appearing) pick up their folded state automatically
+    let collT = null; const mo = new MutationObserver(() => { clearTimeout(collT); collT = setTimeout(() => { try{ collSetup(); }catch(e){} }, 60); });
+    Object.keys(COLL_TABS).forEach(t => { const el = $('tab-' + t); if(el) mo.observe(el, {childList: true, subtree: true}); });
+    document.addEventListener('click', e => { const card = e.target.closest('.card.coll'); if(!card) return; const head = card.firstElementChild; if(!head || !head.contains(e.target)) return;
+      if(e.target.closest('button, a, input, select, textarea, label, summary, [data-goto]') && !card.classList.contains('shut')) return;   // buttons in the header keep working while open
+      const s2 = load('pt_coll', {}), shut = !card.classList.contains('shut'); card.classList.toggle('shut', shut); s2[collKey(card)] = shut ? 0 : 1; save('pt_coll', s2); }); }
 }
 function showTab(name){
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
@@ -4011,7 +4215,9 @@ function showTab(name){
   if(name === 'habits') renderHabits();
   if(name === 'lift'){ renderLift(); lfBindImport(); }
   if(name === 'workouts') renderLibrary();
+  if(name === 'settings') try{ renderBriefSet(); }catch(e){ log('Briefing settings', errText(e)); }
   if(name === 'labs') renderLabs();
+  if(COLL_TABS[name]) setTimeout(() => { try{ collSetup(); }catch(e){} }, 0);
   window.scrollTo({top:0});
 }
 function renderHistory(){
@@ -5192,7 +5398,7 @@ function wpWeek(){
   const w = S.week; if(w && typeof w === 'object' && [0, 1, 2, 3, 4, 5, 6].every(d => Array.isArray(w[d]))) return w;
   const out = {}; plan().forEach((id, d) => { out[d] = id === 'rest' ? [] : [{t: 'tread', id}]; }); return out;
 }
-function wpSave(w){ S.week = w; const p = plan(); for(let d = 0; d < 7; d++){ const tr = w[d].find(x => x.t === 'tread'); p[d] = tr ? tr.id : 'rest'; } S.plan = p; save('pt_settings', S); }
+function wpSave(w){ setTimeout(() => planBriefings(), 0); S.week = w; const p = plan(); for(let d = 0; d < 7; d++){ const tr = w[d].find(x => x.t === 'tread'); p[d] = tr ? tr.id : 'rest'; } S.plan = p; save('pt_settings', S); }
 function wpTreadKind(w){ if(!w) return 'easy'; const n = (w.name || '') + ' ' + (w.desc || ''); if(/5k|benchmark|test/i.test(n)) return 'test';
   if(/zone ?2|\bz2\b|easy|recovery/i.test(n) || w.id === 'z2') return 'easy'; return flattenSteps(w.steps || []).some(s => s.mode === 'run') ? 'run' : 'easy'; }
 // resolve 'next' strength items into split names for the 7 days starting Monday of this week
@@ -5237,6 +5443,7 @@ function wpWarnings(days){
 }
 // readiness-aware advice for one planned item (READY.lvl: 0 good, 1 take it easier, 2 recovery)
 function wpAdvice(it){
+  const dn = dnTrainNote(it); if(dn) return dn;
   const L = READY && READY.lvl != null ? READY.lvl : null; if(!L) return '';
   if(L === 2) return it.kind === 'easy' ? 'Recovery day: keep it truly easy, or rest.' : it.t === 'lift' ? 'Recovery day: skip it, or do a light version (same weights, 1 set per exercise, stop well short of failure).' : 'Recovery day: swap for a Zone 2 walk or rest.';
   return it.t === 'lift' ? 'Take it easier: same weights, one set less per exercise, no new PR attempts.' : it.kind === 'skip' ? 'Take it easier: cut rounds by a third and rest longer.' : it.kind === 'easy' ? '' : 'Take it easier: hold the speed (no progression) and step down early if HR climbs.';
@@ -5290,6 +5497,128 @@ function renderWeekPlanner(el){
   $('wpSuggest').onclick = () => { if(!confirm('Replace this week plan with the suggested one?')) return; const p = plan(), tr = d => p[d] && p[d] !== 'rest' ? [{t: 'tread', id: p[d]}] : [];
     const w2 = {0: tr(0), 1: [{t: 'lift', split: 'next'}, {t: 'skip', id: 'auto'}], 2: [...tr(2), {t: 'lift', split: 'next'}], 3: tr(3), 4: [...tr(4), {t: 'lift', split: 'next'}], 5: tr(5), 6: []};
     wpSave(w2); redraw(); };
+}
+
+// ================= SELF-CHECK (Settings) =================
+async function runSelfCheck(){
+  const out = $('scOut'), btn = $('scRun'); if(!out) return; btn.disabled = true; btn.textContent = 'Checking…';
+  const R = []; const add = (s, name, detail, fix) => { R.push({s, name, detail, fix}); draw(); };
+  const draw = () => { out.innerHTML = R.map(r => `<div class="scrow"><span class="scs">${r.s}</span><div style="min-width:0"><b>${esc(r.name)}</b><div class="small">${esc(r.detail)}</div>${r.fix && r.s !== '✅' ? `<div class="small" style="color:var(--warn)">→ ${esc(r.fix)}</div>` : ''}</div></div>`).join(''); };
+  const tmo = (p, ms = 12000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('no answer in ' + ms / 1000 + ' s')), ms))]);
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+  out.innerHTML = '';
+  // 1. app
+  add(NATIVE ? '✅' : '⚠️', 'App', `${APP_VERSION} · ${NATIVE ? 'iPhone app' : 'web version (no Health, notifications or background running)'}`, 'Open the Outdo app on the iPhone, not the website, for the full check.');
+  if(NATIVE){
+    // 2. expiry
+    try{ const r = await tmo(TM.call('expiry')); if(r && r.expires){ const d = (r.expires - Date.now()) / DAY; add(d > 2 ? '✅' : d > 0 ? '⚠️' : '❌', 'App renewal (free Apple ID)', `Works until ${new Date(r.expires).toLocaleString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})} (${d > 0 ? d.toFixed(1) + ' days left' : 'expired'})`, 'Plug the iPhone in and press ▶ in Xcode this week.'); } else add('⚠️', 'App renewal', 'Expiry date not available', 'Not urgent; press ▶ in Xcode weekly.'); }catch(e){ add('⚠️', 'App renewal', errText(e), 'Not urgent; press ▶ in Xcode weekly.'); }
+    // 3. Health: heart rate
+    try{ const r = await tmo(TM.call('heartRate', {from: Date.now() - 2 * DAY, to: Date.now()})), n = (r.samples || []).length, last = n ? Math.max(...r.samples.map(x => x.t)) : 0;
+      add(n ? '✅' : '⚠️', 'Apple Health: heart rate', n ? `${n} readings in 48 h, latest ${ago(last)}` : 'No heart-rate readings in the last 48 h', 'Wear the Watch, and check iPhone Settings → Health → Data Access & Devices → Outdo → Heart Rate is on.'); }
+    catch(e){ add('❌', 'Apple Health: heart rate', errText(e), 'iPhone Settings → Health → Data Access & Devices → Outdo → turn on all categories.'); }
+    // 4. Health: workouts (incl. strength / jump rope)
+    try{ const r = await tmo(TM.call('workouts', {from: Date.now() - 14 * DAY, to: Date.now(), strength: true})), ws = r.workouts || [];
+      const k = {}; ws.forEach(w => k[w.kind] = (k[w.kind] || 0) + 1);
+      add('✅', 'Apple Health: Watch workouts', ws.length ? `${ws.length} in 14 days (${Object.entries(k).map(([a, b]) => b + ' ' + a).join(', ')})` : 'None in 14 days (fine if you haven\'t started any)', ''); }
+    catch(e){ add('❌', 'Apple Health: Watch workouts', errText(e), 'Health → Data Access & Devices → Outdo → Workouts on.'); }
+    // 5. steps + motion
+    try{ const r = await tmo(TM.call('steps', {from: Date.now() - 2 * DAY})), days = r.days || r.steps || [];
+      const mo = String(r.motion || 'ok'), moOk = !/denied|setup|error|unavailable/i.test(mo);
+      add(moOk ? '✅' : '⚠️', 'Apple Health: steps + car/bus detection', `${Array.isArray(days) ? days.length : 0} day(s) of steps read · car/bus detection ${moOk ? 'on' : mo}`, 'iPhone Settings → Privacy & Security → Motion & Fitness → Outdo on.'); }
+    catch(e){ add('❌', 'Apple Health: steps', errText(e), 'Settings → Privacy → Motion & Fitness → Outdo, and Health → Outdo → Steps.'); }
+    // 6. nutrition / water
+    try{ const r = await tmo(TM.call('nutrition', {from: Date.now() - 3 * DAY})), d = r.days || [];
+      const any = (Array.isArray(d) ? d : []).some(x => (+x.protein || 0) + (+x.water || 0) + (+x.kcal || 0) > 0);
+      add(any ? '✅' : '⚠️', 'Apple Health: food + water', any ? 'Recent food/water found' : 'Nothing in the last 3 days', 'Check Google Health has permission to write Nutrition and Water to Apple Health, and that it has synced.'); }
+    catch(e){ add('❌', 'Apple Health: food + water', errText(e), 'Health → Data Access & Devices → Outdo → Nutrition/Water on.'); }
+    // 7. notifications (sends a real test in 5 s)
+    try{ const r = await tmo(TM.call('cues', {items: [{at: Date.now() + 5000, title: '✅ Outdo self-check', body: 'Notifications work: rest timers and skipping cues will reach you.'}]}));
+      add(r && r.scheduled ? '✅' : '❌', 'Notifications', r && r.scheduled ? 'Test notification sent: lock the phone now, it arrives in 5 seconds' : 'Notifications are switched off for Outdo' + (r && r.reason ? ` (${r.reason})` : ''), 'iPhone Settings → Notifications → Outdo → Allow, with Time Sensitive on.'); }
+    catch(e){ add('❌', 'Notifications', errText(e), 'Install the latest TreadmillPlugin.swift (it adds the "cues" method), then ▶ in Xcode.'); }
+  }
+  // 8. voice
+  add(S.voice ? '✅' : '⚠️', 'Voice announcements', S.voice ? 'On: you should hear "Voice check" now' : 'Voice is off: no spoken cues for runs, rests or skipping', 'Settings → Voice → turn on.');
+  if(S.voice) speak('Voice check. Outdo can talk to you.');
+  // 9. sync + backend version
+  if(!Sync.configured()) add('⚠️', 'Google Sheet sync', 'Not set up', 'Settings → Sync: paste the Apps Script URL and key.');
+  else try{ const res = await tmo(fetch(S.hook + (S.hook.includes('?') ? '&' : '?') + 'action=pull&key=' + encodeURIComponent(S.key)), 20000), d = await readJson(res), q = Sync.queue().length;
+      if(!d.ok) add('❌', 'Google Sheet sync', d.error || 'Error', d.error === 'Wrong key' ? 'The key in Settings must match KEY on line 18 of Code.gs.' : 'Re-deploy the Apps Script (Deploy → Manage deployments → Edit → New version).');
+      else { add(q ? '⚠️' : '✅', 'Google Sheet sync', `Connected · ${(d.sessions || []).length} sessions in the Sheet${q ? ` · ${q} change(s) waiting to upload` : ' · nothing waiting'}`, 'Waiting changes upload on the next sync; open Home or tap Sync.');
+        add(Array.isArray(d.lifts) ? '✅' : '❌', 'Apps Script version', Array.isArray(d.lifts) ? 'Up to date (has Strength/Skipping)' : 'Old Code.gs: strength and skipping workouts are not saved to the Sheet', 'Paste the latest Code.gs, key on line 18, Deploy → New version.'); } }
+    catch(e){ add('❌', 'Google Sheet sync', errText(e), 'Check internet, then the Apps Script URL in Settings.'); }
+  // 10. settings backup
+  { const at = load('pt_bk_at', 0); add(!Sync.configured() ? '⚠️' : at && Date.now() - at < 14 * DAY ? '✅' : '⚠️', 'Settings backup', at ? 'Last backed up ' + ago(at) : 'Not backed up yet', 'Settings → Back up now (needs Sheet sync).'); }
+  // 11. treadmill link
+  add(st.connected ? '✅' : 'ℹ️', 'Treadmill (Bluetooth)', st.connected ? `Connected${st.elapsed != null ? ' · timer ' + mmss(st.elapsed) : ''}` : 'Not connected right now (normal when not on the treadmill)', 'On the treadmill: Run tab → Connect.');
+  // 12. storage / unfinished
+  { let bytes = 0; try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); bytes += k.length + (localStorage.getItem(k) || '').length; } }catch(e){}
+    const mb = bytes * 2 / 1048576; add(mb < 3.5 ? '✅' : '⚠️', 'On-phone storage', `${mb.toFixed(2)} MB used of about 5 MB`, 'Getting full: ask Claude to trim old step/heart-rate caches.');
+    const live = load('pt_live', null), lf = load('pt_lift_live', null);
+    if(live || lf) add('⚠️', 'Unfinished workout', `${live ? 'A treadmill session' : ''}${live && lf ? ' and ' : ''}${lf ? 'a strength/skipping workout' : ''} is still open`, 'Open it and Finish or Discard.'); }
+  const bad = R.filter(r => r.s === '❌').length, warn = R.filter(r => r.s === '⚠️').length;
+  out.insertAdjacentHTML('afterbegin', `<div class="${bad ? 'wpwarn' : warn ? 'wpwarn' : 'wpok'}" style="margin-bottom:8px">${bad ? `❌ ${bad} problem${bad > 1 ? 's' : ''}` : ''}${bad && warn ? ' · ' : ''}${warn ? `⚠️ ${warn} to look at` : ''}${!bad && !warn ? '✅ Everything checks out' : ''} · ${new Date().toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit'})}</div>`);
+  save('pt_selfcheck', {at: Date.now(), r: R});
+  btn.disabled = false; btn.textContent = 'Run again';
+  $('scCopy').style.display = '';
+}
+function selfCheckText(){ const c = load('pt_selfcheck', null); if(!c) return ''; return `Outdo self-check ${new Date(c.at).toLocaleString('en-IN')}\n` + c.r.map(r => `${r.s} ${r.name}: ${r.detail}`).join('\n'); }
+
+// ================= MORNING BRIEFING (local notifications, scheduled 7 days ahead) =================
+// Readiness depends on last night's sleep/HRV, which the app can't read while closed, so the briefing points to Home for it.
+function briefCfg(){ const b = S.brief || {}; return {on: b.on ?? true, time: b.time || '06:15'}; }
+function wpForward(n){   // plan items for the next n days from today, with "next in rotation" resolved in order
+  const w = wpWeek(), out = [], today = localDate(new Date()); let nxt = lfNextSplit();
+  const doneToday = lfAll().find(l => l.date === today && l.split >= 0);
+  for(let i = 0; i < n; i++){
+    const dt = new Date(dOnly(new Date()).getTime() + i * DAY), ds = localDate(dt), items = [];
+    (w[dt.getDay()] || []).forEach(it => {
+      if(it.t === 'tread'){ const wk = findWorkout(it.id); if(wk) items.push({t: 'tread', name: wk.name}); }
+      else if(it.t === 'lift'){ let sp = it.split; if(sp === 'next'){ sp = i === 0 && doneToday ? doneToday.split : nxt; } nxt = (sp + 1) % LF_SPLITS.length; items.push({t: 'lift', name: LF_SPLITS[sp].n}); }
+      else { const sw = it.id === 'auto' ? null : lfSkipWorkouts().find(x => x.id === it.id); items.push({t: 'skip', name: sw ? sw.name : 'Skipping'}); }
+    });
+    out.push({ds, dt, items});
+  }
+  return out;
+}
+function briefFor(day, ctx){
+  const short = n => { n = n.replace(/\s*—.*$/, ''); return n.length > 26 ? n.slice(0, 25) + '…' : n; }, dn = day.dt.toLocaleDateString('en-IN', {weekday: 'short'});
+  const title = day.items.length ? `☀️ ${dn}: ${day.items.map(it => ({tread: '🏃', lift: '💪', skip: '❤️'}[it.t]) + ' ' + short(it.name)).join(' + ')}` : `☀️ ${dn}: rest day 😴`;
+  const today = localDate(new Date());
+  const due = s => { if(s.sched !== 'every' || day.ds === today) return suppDue(s, day.ds);     // every-N-days: first due day in the window, then every N days
+    const k = 'f_' + s.id; if(!ctx) return suppDue(s, day.ds); if(ctx[k] === undefined){ ctx[k] = null; for(let i = 0; i < 30; i++){ const d = localDate(new Date(parseD(today).getTime() + i * DAY)); if(suppDue(s, d)){ ctx[k] = d; break; } } }
+    if(!ctx[k]) return false; const gap = Math.round((parseD(day.ds) - parseD(ctx[k])) / DAY); return gap >= 0 && gap % (+s.every || 1) === 0; };
+  const spl = supps().filter(s => !isHab(s)).filter(due).sort((a, b) => String(a.time).localeCompare(String(b.time))).map(s => `${s.name.length <= 14 ? s.name : s.name.split(/[ (]/)[0]} ${suppTimes(s).join(' & ')}`);
+  const sp = spl.length > 3 ? [...spl.slice(0, 3), `+${spl.length - 3} more`] : spl;
+  const td = (typeof todoItems === 'function' ? todoItems() : []).filter(t => t.due && (day.ds === today ? t.due <= day.ds : t.due === day.ds) && !/^💊|supp_/.test(t.key || '')).slice(0, 2).map(t => t.title);
+  const exp = load('pt_expiry', 0), expDay = exp && localDate(new Date(exp - 86400e3)) <= day.ds && localDate(new Date(exp)) >= day.ds;
+  const body = [`💧 ${(nutGoals().water / 1000).toFixed(1)} L water, most of it by ${waterRem().end}`, sp.length ? `💊 ${sp.join(', ')}` : '', td.length ? `✅ ${td.join(' · ')}` : '',
+    expDay ? '⚠️ Renew Outdo in Xcode today' : '', 'Open Outdo for today\'s readiness'].filter(Boolean).join('\n');
+  return {title, body};
+}
+let briefT = null;
+function planBriefings(force){
+  if(!NATIVE) return; clearTimeout(briefT);
+  briefT = setTimeout(() => {
+    const c = briefCfg();
+    if(!c.on){ if(load('pt_brief_sig', '') !== 'off'){ TM.call('cues', {prefix: 'brief_', items: []}).catch(() => {}); save('pt_brief_sig', 'off'); } return; }
+    const [h, m] = c.time.split(':').map(Number), now = Date.now(), items = [];
+    const ctx = {}; wpForward(8).forEach(d => { const at = new Date(d.dt.getFullYear(), d.dt.getMonth(), d.dt.getDate(), h, m).getTime(); const b = briefFor(d, ctx); if(at > now + 60000 && items.length < 7) items.push({at, ...b}); });
+    const sig = JSON.stringify(items);
+    if(!force && sig === load('pt_brief_sig', '')) return;
+    TM.call('cues', {prefix: 'brief_', items}).then(r => { save('pt_brief_sig', sig); log(`Morning briefings scheduled: ${r && r.scheduled}`); }).catch(e => log('Briefing schedule failed', errText(e)));
+  }, 2500);
+}
+function renderBriefSet(){
+  const el = $('briefSet'); if(!el) return; const c = briefCfg(), today = wpForward(1)[0], p = briefFor(today);
+  el.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="brOn" ${c.on ? 'checked' : ''} style="width:auto"> Send every morning at</label>
+      <input type="time" id="brTime" value="${c.time}" style="width:120px"></div>
+    <div class="small" style="margin-top:10px">Today's would look like:</div>
+    <div class="brprev"><b>${esc(p.title)}</b><div>${esc(p.body).replace(/\n/g, '<br>')}</div></div>
+    <button class="ghost lfsm" id="brTest" style="width:100%;margin-top:8px" ${NATIVE ? '' : 'disabled'}>Send today's briefing now (in 5 s)</button>
+    <div class="small" style="margin-top:6px">Scheduled 7 days ahead and refreshed whenever you open Outdo or change your plan, supplements or to-dos. Readiness needs last night's sleep and HRV, so it's on Home when you open the app.</div>`;
+  $('brOn').onchange = e => { S.brief = {...briefCfg(), on: e.target.checked}; save('pt_settings', S); planBriefings(true); renderBriefSet(); };
+  $('brTime').onchange = e => { S.brief = {...briefCfg(), time: e.target.value || '06:15'}; save('pt_settings', S); planBriefings(true); renderBriefSet(); };
+  $('brTest').onclick = () => { TM.call('cues', {prefix: 'brtest_', items: [{at: Date.now() + 5000, ...p}]}).then(() => showBanner('Lock the phone: the briefing arrives in 5 seconds.')).catch(e => showBanner('Could not send: ' + errText(e))); };
 }
 
 let lfProgOpen = null, lfProgAll = false, lfHistN = 10, lfSkipPick = false;
@@ -5473,9 +5802,11 @@ function init(){
   $('sLat').onchange = $('sLon').onchange = setPlace;
   document.querySelectorAll('[data-place]').forEach(b => b.onclick = () => { const [a, o] = b.dataset.place.split(','); $('sLat').value = a; $('sLon').value = o; setPlace(); showBanner('Weather location set to ' + b.textContent); });
   bindGoals(); renderSuppEditor(); renderBackupStatus(); renderHomeEditor(); applyHomeLayout();
-  $('editHomeBtn').onclick = () => { showTab('settings'); setTimeout(() => $('homeSetCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 50); };
+  $('editHomeBtn').onclick = () => { showTab('settings'); setTimeout(() => collOpen('homeSetCard'), 50); };
   $('habBack').onclick = () => showTab('home');
   $('liftBack').onclick = () => showTab('home');
+  $('scRun').onclick = () => runSelfCheck();
+  $('scCopy').onclick = async () => { try{ await navigator.clipboard.writeText(selfCheckText()); showBanner('Self-check copied: paste it to Claude.'); }catch(e){ showBanner('Copy failed: take a screenshot instead.'); } };
   document.querySelectorAll('#libSeg button').forEach(b => b.onclick = () => { libTab = b.dataset.lib; renderLibrary(); });
   $('labBack').onclick = () => showTab('home');
   $('sTheme').value = S.theme || 'auto';
@@ -5525,6 +5856,7 @@ function init(){
   if(resuming){ checkExpiry(); const later = () => { if(W.active && !W.done){ setTimeout(later, 60000); return; } renderHistory(); renderTargets(); renderReports(); renderHome(); if(Sync.configured()) Sync.pull(); startBackgroundWork(); }; setTimeout(later, 90000); }
   else startBackgroundWork();
   bindBody(); bindStrength(); if(!resuming) renderBody();
+  try{ collSetup(); }catch(e){ log('Collapsible cards:', e.message); }
   log('Ready. Bluetooth ' + (navigator.bluetooth ? 'available' : 'NOT available') + ' in this browser.');
 }
 window.addEventListener('beforeunload', e => { if(W.active){ e.preventDefault(); e.returnValue = ''; } });
