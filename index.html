@@ -813,7 +813,7 @@ const BUILTIN = [
 ];
 
 // ---------- Settings ----------
-const APP_VERSION = '2026-12-22f (steps by source fix)';
+const APP_VERSION = '2026-12-22h (activity: all workouts)';
 const DEFAULTS = {voiceURI:'', voiceRate:1.0, voicePitch:1.0, manualMode:'auto', plan:null, theme:'auto', maxSpeed:8.0, guard:true, guardHr:158, guardSec:30, guardDrop:0.3, autoStop:true, voice:true, hook:'', key:'', msDist:500, msTime:600, msHalf:true, msRounds:true, msRecords:true, msSummary:true, lat:30.70, lon:76.72};
 let S = Object.assign({}, DEFAULTS, load('pt_settings', {}));
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -2507,11 +2507,12 @@ function toggleDrive(date, f){
 }
 // ---- Steps by source: each workout (named from your Outdo sessions), walks after lunch and dinner, and everything else ----
 const WK_TYPES = {52: ['🚶', 'Walk'], 37: ['🏃', 'Run'], 24: ['🥾', 'Hike'], 64: ['❤️', 'Skipping'], 50: ['💪', 'Strength'], 20: ['💪', 'Strength'], 59: ['💪', 'Core'], 63: ['⚡', 'HIIT'], 73: ['⚡', 'Mixed cardio'], 13: ['🚴', 'Cycling'], 16: ['⚡', 'Elliptical'], 62: ['🧘', 'Flexibility'], 57: ['🧘', 'Yoga'], 80: ['🚶', 'Cool-down']};
-function mealCfg(){ const m = S.meals || {}; return {lunch: m.lunch || '13:30', dinner: m.dinner || '19:30', win: +m.win || 75, min: +m.min || 1000}; }
+function mealCfg(){ const m = S.meals || {}; return {lunch: m.lunch || '13:30', dinner: m.dinner || '19:30', win: +m.win || 75, min: +m.min || 1000, clock: !!m.clock}; }
+const MEAL_TAGS = {'After breakfast': ['breakfast', '☀️', 'After breakfast'], 'After lunch': ['lunch', '🍽', 'After lunch'], 'After dinner': ['dinner', '🌙', 'After dinner']};
 function stLabel(w){
   const ov = (a, b) => Math.min(b, w.t) - Math.max(a, w.f);
   const tr = load('pt_history', []).map(r => { const a = r.date && r.time ? new Date(`${r.date}T${String(r.time).slice(0, 5)}:00`).getTime() : 0; return {r, a, b: a + (+r.duration_min || 0) * 60000}; }).filter(x => x.a && ov(x.a, x.b) > 60000).sort((x, y) => ov(y.a, y.b) - ov(x.a, x.b))[0];
-  if(tr) return {ic: (+tr.r.run_min || 0) > 1 ? '🏃' : '🚶', n: tr.r.workout || 'Treadmill'};
+  if(tr) return {ic: (+tr.r.run_min || 0) > 1 ? '🏃' : '🚶', n: tr.r.workout || 'Treadmill', fuel: parseCond(tr.r.notes || '').c.fuel || ''};
   const lf = lfAll().filter(o => o.start && o.end && ov(o.start, o.end) > 60000).sort((x, y) => ov(y.start, y.end) - ov(x.start, x.end))[0];
   if(lf){ const skip = (lf.ex || []).some(x => lfKind(x.n) === 'skip'), solo = typeof lfIsSolo === 'function' && lfIsSolo(lf); return {ic: solo ? '❤️' : '💪', n: solo ? (lf.name && lf.name !== 'Skipping' ? 'Skipping · ' + lf.name : 'Skipping') : (lf.name || 'Strength') + (skip ? ' + skipping' : '')}; }
   const t = WK_TYPES[w.ty] || ['⚡', 'Workout']; return {ic: t[0], n: t[1] + ' (Watch)'};
@@ -2520,29 +2521,35 @@ function stepBreakdown(r){
   if(!r) return null; const wkm = load('pt_steps_wk', {})[r.date], wk = wkm || (() => { try{ return JSON.parse(r.wk || '[]'); }catch(e){ return []; } })(), q = load('pt_steps_q15', []), mc = mealCfg(), Q = 15 * 60000;
   const d0 = parseD(r.date).getTime(), d1 = d0 + DAY + 3600e3, qd = q.filter(([t]) => t >= d0 && t < d0 + DAY);
   const busy = [...wk.map(w => [w.f, w.t]), ...(r.drives || []).filter(x => !stepIgn().has(+x.f)).map(x => [+x.f, +x.t])];
-  const items = wk.map(w => ({...stLabel(w), f: w.f, t: w.t, s: w.s, ty: w.ty, kind: 'wk'}));
+  // a workout tagged "After lunch / dinner / breakfast" (Fuel before, in the session) is that meal's walk
+  const items = wk.map(w => { const L = stLabel(w), m = MEAL_TAGS[L.fuel]; return {...L, f: w.f, t: w.t, s: w.s, ty: w.ty, kind: 'wk', meal: m ? m[0] : '', ...(m ? {ic: m[1], n: `${m[2]} · ${L.n}`} : {})}; });
   if(!wk.length && r.workout > 0) items.push({ic: '⚡', n: 'Workouts', f: d0, t: d0, s: r.workout, kind: 'wkall'});      // split not read yet (fills on the next Health refresh)
-  if(qd.length){ [['lunch', '🍽', 'After lunch'], ['dinner', '🌙', 'After dinner']].forEach(([k, ic, n]) => { const a = new Date(`${r.date}T${mc[k]}:00`).getTime(), b = a + mc.win * 60000;
+  if(qd.length && mc.clock){ [['lunch', '🍽', 'After lunch'], ['dinner', '🌙', 'After dinner']].filter(([k]) => !items.some(i => i.meal === k)).forEach(([k, ic, n]) => { const a = new Date(`${r.date}T${mc[k]}:00`).getTime(), b = a + mc.win * 60000;
       const sum = qd.filter(([t]) => t >= a && t < b && !busy.some(([f, e]) => t < e && t + Q > f)).reduce((x, [, v]) => x + v, 0);
       if(a < Date.now()) items.push({ic, n, f: a, t: b, s: Math.round(sum), kind: 'meal', ok: sum >= mc.min}); }); }
   const used = items.reduce((x, i) => x + i.s, 0), other = Math.max(0, r.steps - used);
-  return {items: items.sort((x, y) => x.f - y.f), other, total: r.steps, q: !!qd.length};
+  const meals = ['breakfast', 'lunch', 'dinner'].map(k => ({k, it: items.find(i => i.meal === k || (i.kind === 'meal' && i.ok && i.n.toLowerCase().includes(k)))}));
+  return {items: items.sort((x, y) => x.f - y.f), other, total: r.steps, q: !!qd.length, meals};
 }
 function stepBreakdownHtml(r){
   const B = stepBreakdown(r); if(!B || (!B.items.length && !B.q)) return ''; const fmt = n => Math.round(n).toLocaleString('en-IN'), hm = t => new Date(t).toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', hour12: false}), mc = mealCfg();
   const row = (ic, n, sub, v, extra) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div style="font-size:18px;width:24px;text-align:center">${ic}</div>
     <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${n}${extra || ''}</div><div class="small">${sub}</div></div><div style="font-weight:700;font-variant-numeric:tabular-nums">${fmt(v)}</div></div>`;
   return `<div class="small" style="margin-top:12px;font-weight:600">STEPS BY SOURCE</div>
+    <div class="small" style="margin:2px 0 4px">After-meal walks: ${B.meals.map(m => `${{breakfast: '☀️', lunch: '🍽', dinner: '🌙'}[m.k]} ${m.k} ${m.it ? `<b style="color:var(--good)">✅ ${fmt(m.it.s)}</b>` : '<span style="color:var(--muted)">–</span>'}`).join(' · ')}</div>
     ${B.items.map(i => row(i.ic, esc(i.n), i.kind === 'wkall' ? 'per-workout split appears after the next Apple Health refresh' : `${hm(i.f)}–${hm(i.t)}${i.kind === 'meal' ? ` · outside workouts` : ''}${i.ic === '❤️' ? ' · the Watch counts jumps as steps' : ''}`, i.s,
       i.kind === 'meal' ? (i.ok ? ' <span style="color:var(--good)">✅</span>' : ` <span class="small" style="color:var(--warn)">(under ${fmt(mc.min)})</span>`) : '')).join('')}
     ${row('🏠', 'Other everyday', 'office, home, errands', B.other)}
     <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:2px solid var(--line);font-weight:800"><span>Total</span><span>${fmt(B.total)}</span></div>
-    ${B.q ? '' : '<div class="note">After-lunch and after-dinner walks show for the last 8 days only (the iPhone app reads them in 15-minute blocks).</div>'}
-    <details style="margin-top:4px"><summary class="small" style="cursor:pointer">⚙︎ Meal times</summary><div class="fgrid" style="margin-top:6px"><div><label>Lunch</label><input type="time" id="mlL" value="${mc.lunch}"></div><div><label>Dinner</label><input type="time" id="mlD" value="${mc.dinner}"></div></div>
-      <div class="fgrid"><div><label>Walk window (min after the meal)</label><input type="number" id="mlW" value="${mc.win}"></div><div><label>Counts as a walk from (steps)</label><input type="number" id="mlM" value="${mc.min}"></div></div>
+    <details style="margin-top:4px"><summary class="small" style="cursor:pointer">⚙︎ After-meal walks</summary>
+      <div class="note" style="margin-top:6px">A walk counts as after a meal when you tag its session <b>Fuel before → After breakfast / lunch / dinner</b> (session summary → Conditions).</div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px"><input type="checkbox" id="mlC" ${mc.clock ? 'checked' : ''} style="width:auto"> Also count untagged walking after lunch and dinner by clock time</label>
+      ${mc.clock ? `<div class="fgrid" style="margin-top:6px"><div><label>Lunch</label><input type="time" id="mlL" value="${mc.lunch}"></div><div><label>Dinner</label><input type="time" id="mlD" value="${mc.dinner}"></div></div>
+      <div class="fgrid"><div><label>Walk window (min after the meal)</label><input type="number" id="mlW" value="${mc.win}"></div><div><label>Counts as a walk from (steps)</label><input type="number" id="mlM" value="${mc.min}"></div></div>${B.q ? '' : '<div class="note">Clock-time walks show for the last 8 days only.</div>'}` : ''}
       <div class="note">A walk after meals, especially lunch and dinner, is one of the best habits for triglycerides and blood sugar. Workouts and car/bus time inside the window aren't counted twice.</div></details>`;
 }
 function bindMeals(root){ const put = (k, v) => { S.meals = {...(S.meals || {}), [k]: v}; save('pt_settings', S); renderSteps(); };
+  { const c = root.querySelector('#mlC'); if(c) c.onchange = () => put('clock', c.checked); }
   [['mlL', 'lunch'], ['mlD', 'dinner']].forEach(([id, k]) => { const el = root.querySelector('#' + id); if(el) el.onchange = () => el.value && put(k, el.value); });
   [['mlW', 'win'], ['mlM', 'min']].forEach(([id, k]) => { const el = root.querySelector('#' + id); if(el) el.onchange = () => { const v = +el.value; if(v > 0) put(k, v); }; }); }
 function renderSteps(){
@@ -4163,7 +4170,10 @@ function renderSummary(){
   const rows = load('pt_history', []).map(normSession);
   const tod = rows.filter(r => r.date === tStr), wk = rows.filter(r => r.date >= wsStr && r.date <= tStr), lwk = rows.filter(r => r.date >= lwsStr && r.date <= lweStr);
   const sum = (a, k) => a.reduce((x, r) => x + (+r[k] || 0), 0), byK = (a, k) => a.filter(r => sessKind(r) === k);
-  const exT = sum(tod, 'duration_min'), exW = sum(wk, 'duration_min'), gS = stepGoal(tStr), gE = exGoal(tStr), gW = exGoalWeek();
+  // strength and skipping sessions count as exercise too
+  const LF_ = typeof lfAll === 'function' ? lfAll() : [], lMin = l => l.end && l.start ? Math.max(0, (l.end - l.start) / 60000) : 0;
+  const lTod = LF_.filter(l => l.date === tStr), lWk = LF_.filter(l => l.date >= wsStr && l.date <= tStr);
+  const exT = sum(tod, 'duration_min') + lTod.reduce((a, l) => a + lMin(l), 0), exW = sum(wk, 'duration_min') + lWk.reduce((a, l) => a + lMin(l), 0), gS = stepGoal(tStr), gE = exGoal(tStr), gW = exGoalWeek();
   const st = typeof stepRows === 'function' ? stepRows() : [], stT = st.find(r => r.date === tStr), steps = stT ? stT.steps : 0;
   const stW = st.filter(r => r.date >= wsStr && r.date < tStr), stAvg = stW.length ? stW.reduce((a, r) => a + r.steps, 0) / stW.length : null;
   // rings: outer steps today · middle exercise today · inner exercise this week
@@ -4180,8 +4190,12 @@ function renderSummary(){
         <div class="it"><div class="k" style="color:var(--s1)">EXERCISE TODAY</div><div class="v">${Math.round(exT)}<small>${gE ? `/${gE} min` : ' min · rest day'}</small></div></div>
         <div class="it"><div class="k" style="color:var(--s2)">EXERCISE THIS WEEK</div><div class="v">${Math.round(exW)}<small>/${gW} min</small></div></div>
       </div></div>
-    ${tod.length ? `<div style="margin-top:8px">${tod.map(r => `<div class="small" style="margin:3px 0">${sessKind(r) === 'run' ? '🏃' : '🚶'} <b>${esc(r.workout || '')}</b> · ${Math.round(+r.duration_min || 0)} min · ${km(r.distance_km)} km${r.avg_hr ? ` · HR ${r.avg_hr}` : ''}</div>`).join('')}</div>` : ''}
-    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Exercise = minutes of logged walks and runs (treadmill + Watch). Weekly goal = sum of your daily goals.</div><button class="ghost" id="sumGoals" style="padding:6px 10px;white-space:nowrap">Edit goals</button></div>`;
+    ${tod.length || lTod.length ? `<div style="margin-top:8px">${[
+      ...tod.map(r => ({t: r.time ? new Date(`${r.date}T${String(r.time).slice(0, 5)}:00`).getTime() : 0, h: `${sessKind(r) === 'run' ? '🏃' : '🚶'} <b>${esc(r.workout || '')}</b> · ${Math.round(+r.duration_min || 0)} min · ${km(r.distance_km)} km${r.avg_hr ? ` · HR ${r.avg_hr}` : ''}`})),
+      ...lTod.map(l => { const solo = lfIsSolo(l), sk = (l.ex || []).filter(x => lfKind(x.n) === 'skip').map(lfSkipTot), skips = sk.reduce((a, t) => a + (t.skips || 0), 0), sets = (l.ex || []).filter(x => lfKind(x.n) !== 'skip').reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0), hr = l.hr && l.hr.avg;
+        return {t: l.start || 0, h: `${solo ? '❤️' : '💪'} <b>${esc(solo ? (l.name && l.name !== 'Skipping' ? 'Skipping · ' + l.name : 'Skipping') : (l.name || 'Strength'))}</b> · ${Math.round(lMin(l))} min${sets ? ` · ${sets} sets` : ''}${skips ? ` · ${skips.toLocaleString('en-IN')} skips` : ''}${hr ? ` · HR ${hr}` : ''}`}; })
+    ].sort((a, b) => a.t - b.t).map(x => `<div class="small" style="margin:3px 0">${x.h}</div>`).join('')}</div>` : ''}
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><div class="small" style="flex:1">Exercise = minutes of your walks, runs, skipping and strength workouts. Weekly goal = sum of your daily goals.</div><button class="ghost" id="sumGoals" style="padding:6px 10px;white-space:nowrap">Edit goals</button></div>`;
   try{ renderFuel(); }catch(e){ log('Fuel card failed', errText(e)); }
   $('sumGoals').onclick = () => { showTab('settings'); setTimeout(() => collOpen('goalsCardWrap'), 50); };
   // tiles
