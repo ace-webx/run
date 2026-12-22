@@ -336,6 +336,7 @@
   <div class="card" id="todoCard" data-sec="todos"></div>
   <div class="card" id="suppCard" data-sec="supps" style="display:none"></div>
   <div class="card" id="dhCard" data-sec="dhabits" style="display:none"></div>
+  <div class="card" id="sleepHome" data-sec="sleep" style="display:none"></div>
   <div class="card" id="donoHome" data-sec="dono" style="display:none"></div>
   <div class="sumtiles" id="sumTiles" data-sec="tiles"></div>
   <div class="card" id="hkCard" data-sec="watch" style="display:none"></div>
@@ -363,11 +364,10 @@
 
 <!-- STRENGTH (opened from the Home card) -->
 <div class="tab" id="tab-lift">
-  <div class="row" style="align-items:center;gap:10px;margin:6px 0 12px"><button class="ghost" id="liftBack" style="padding:6px 12px">‹ Home</button><h2 style="margin:0">Strength</h2></div>
+  <div class="row" style="align-items:center;gap:10px;margin:6px 0 12px"><button class="ghost" id="liftBack" style="padding:6px 12px">‹ Home</button><h2 style="margin:0" id="liftTitle">Strength</h2></div>
   <div class="card" id="lfTop"></div>
   <div id="lfWork" style="display:none"></div>
   <div class="card" id="lfWeek"></div>
-  <div class="card" id="lfSkipC" style="display:none"></div>
   <div class="card" id="lfProg"></div>
   <div class="card" id="lfHist"></div>
   <div class="card"><details><summary class="h3" style="cursor:pointer">Settings & import from LiftLog</summary>
@@ -383,7 +383,7 @@
 
 <!-- HABITS (opened from the Home tile) -->
 <div class="tab" id="tab-habits">
-  <div class="row" style="align-items:center;gap:10px;margin:6px 0 12px"><button class="ghost" id="habBack" style="padding:6px 12px">‹ Home</button><h2 style="margin:0">Habits</h2></div>
+  <div class="row" style="align-items:center;gap:10px;margin:6px 0 12px"><button class="ghost" id="habBack" style="padding:6px 12px">‹ Home</button><h2 style="margin:0">Habits (Cut Down)</h2></div>
   <div class="card" id="habToday"></div>
   <div class="card" id="habAsk" style="display:none"></div>
   <div class="card" id="habLog"></div>
@@ -394,10 +394,12 @@
 
 <!-- WORKOUTS -->
 <div class="tab" id="tab-workouts">
-  <div class="sxseg" id="libSeg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 4px"><button data-lib="plan">📅 Plan</button><button data-lib="treadmill" class="on">🏃 Tread</button><button data-lib="strength">💪 Strength</button><button data-lib="skipping">❤️ Skip</button></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 0;font-size:10.5px;letter-spacing:.06em;color:var(--muted);text-align:center"><span></span><span style="grid-column:span 2;border-bottom:1px solid var(--line);padding-bottom:2px">CARDIO</span><span style="padding-bottom:2px">STRENGTH</span></div>
+  <div class="sxseg" id="libSeg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:4px 0 4px"><button data-lib="plan">📅 Plan</button><button data-lib="treadmill" class="on">🏃 Tread</button><button data-lib="skipping">❤️ Skip</button><button data-lib="strength">💪 Strength</button></div>
   <div id="libPlan" class="card" style="display:none"></div>
   <div id="libStrength" style="display:none"></div>
   <div id="libSkip" style="display:none"></div>
+  <div class="card" id="lfSkipC" style="display:none"></div>
   <div id="wkListView">
     <button class="primary" id="btnNewWk" style="width:100%;margin:10px 0">＋ New workout</button>
     <div class="card"><div class="h3">My workouts</div><div id="wkCustomList"></div></div>
@@ -520,6 +522,7 @@
     <button class="primary" id="strSave" style="width:100%;margin-top:10px">Save</button>
     <div class="note" id="strHint">Type each set's reps separated by commas, or tap the quick buttons to add a set. Several entries on one day add up.</div></div>
   <div class="card"><div class="h3">Strength history</div><div class="small">Reps per day</div><div id="strLegend" class="legend"></div><div id="strChart"></div><div class="small" style="margin-top:10px">Plank time per day</div><div id="plkLegend" class="legend"></div><div id="plkChart"></div><div id="strList" style="margin-top:8px"></div></div>
+  <div class="card" id="sleepCard"></div>
   <div class="card" id="donoCard"></div>
   <div class="card" id="bodyKpis"></div>
   <div class="card"><div class="h3">Weight</div><div class="small">Dots = weigh-ins · line = 7-day average (the number to watch; daily weight swings 0.5–1 kg with water and food).</div>
@@ -601,7 +604,7 @@
     <div id="suppEditor"></div>
   </div>
   <div class="card" id="dhSetCard">
-    <h3 style="margin:0">✅ Daily habits</h3>
+    <h3 style="margin:0">✅ Daily routine</h3>
     <div class="small">Good habits to tick off on Home, with reminders: brushing twice, stretching, reading… Each time of day gets its own tick and notification.</div>
     <div id="habEditor"></div>
   </div>
@@ -810,7 +813,7 @@ const BUILTIN = [
 ];
 
 // ---------- Settings ----------
-const APP_VERSION = '2026-12-20d (daily habits)';
+const APP_VERSION = '2026-12-22f (steps by source fix)';
 const DEFAULTS = {voiceURI:'', voiceRate:1.0, voicePitch:1.0, manualMode:'auto', plan:null, theme:'auto', maxSpeed:8.0, guard:true, guardHr:158, guardSec:30, guardDrop:0.3, autoStop:true, voice:true, hook:'', key:'', msDist:500, msTime:600, msHalf:true, msRounds:true, msRecords:true, msSummary:true, lat:30.70, lon:76.72};
 let S = Object.assign({}, DEFAULTS, load('pt_settings', {}));
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -2460,14 +2463,18 @@ const stepIgn = () => new Set(load('pt_steps_ign', []).map(Number));
 function drivingFrom(spans, total){ const ign = stepIgn(); return Math.min(total, Math.round(spans.filter(x => !ign.has(+x.f)).reduce((a, x) => a + (+x.s || 0), 0))); }
 async function importSteps(force){
   if(!NATIVE) return;
-  if(!force && Date.now() - +load('pt_steps_at', 0) < 10 * 60 * 1000) return;
+  if(!force && Date.now() - +load('pt_steps_at', 0) < 10 * 60 * 1000 && load('pt_steps_wk', null)) return;
   try{
     const full = load('pt_steps_full', 0);                                         // first run: a year of history, then the last 35 days
     const r = await TM.call('steps', {from: Date.now() - (full ? 35 : 366) * DAY});
     save('pt_steps_at', Date.now()); save('pt_steps_motion', r.motion || ''); save('pt_steps_full', 1);
     const ok = r.motion === 'ok', mf = +r.motionFrom || 0;
     const spansBy = {}; (r.drives || []).forEach(x => { const d = localDate(new Date(x.from)); (spansBy[d] = spansBy[d] || []).push({f: Math.round(x.from), t: Math.round(x.to), s: Math.round(+x.steps || 0)}); });
-    const wo = {}; (r.workouts || []).forEach(x => { const d = localDate(new Date(x.from)); wo[d] = (wo[d] || 0) + (+x.steps || 0); });
+    const wo = {}, wl = {}; (r.workouts || []).forEach(x => { const d = localDate(new Date(x.from)); wo[d] = (wo[d] || 0) + (+x.steps || 0); (wl[d] = wl[d] || []).push({f: Math.round(x.from), t: Math.round(x.to), s: Math.round(+x.steps || 0), ty: +x.type || 0}); });
+    if(Array.isArray(r.q15)) save('pt_steps_q15', r.q15.map(q => [Math.round(q[0]), Math.round(q[1])]));
+    // per-workout steps kept in their own store: the Sheet's Steps tab has no column for them, so a sync from the Sheet must not wipe them
+    { const m = load('pt_steps_wk', {}), cut = localDate(new Date(Date.now() - 400 * DAY)); (r.days || []).forEach(x => { const d = localDate(new Date(x.t)); m[d] = (wl[d] || []).sort((a, b) => a.f - b.f); });
+      Object.keys(m).forEach(d => { if(d < cut) delete m[d]; }); save('pt_steps_wk', m); }
     const have = load('pt_steps', []), by = Object.fromEntries(have.map(x => [x.date, x])); let n = 0;
     (r.days || []).forEach(x => {
       const d = localDate(new Date(x.t)), total = Math.round(+x.steps || 0), old = by[d], t0 = parseD(d).getTime(), fresh = spansBy[d] || [];
@@ -2479,9 +2486,9 @@ async function importSteps(force){
       else { spans = oldSp; checked = oldChecked; }
       const driving = checked ? drivingFrom(spans, total) : null;
       if(!total && !old) return;
-      const steps = total - (driving || 0), workout = Math.min(steps, Math.round(wo[d] || 0)), dj = JSON.stringify(spans);
-      if(old && +old.total === total && (oldChecked ? +old.driving : null) === driving && +(old.workout || 0) === workout && JSON.stringify(oldSp) === dj) return;
-      const e = {id: 'st_' + d, date: d, total, driving: driving == null ? '' : driving, steps, source: ok ? 'health+motion' : 'health', workout, drives: dj, updated_at: new Date().toISOString()};
+      const steps = total - (driving || 0), workout = Math.min(steps, Math.round(wo[d] || 0)), dj = JSON.stringify(spans), wk = JSON.stringify((wl[d] || []).sort((a, b) => a.f - b.f));
+      if(old && +old.total === total && (oldChecked ? +old.driving : null) === driving && +(old.workout || 0) === workout && JSON.stringify(oldSp) === dj && (old.wk || '[]') === wk) return;
+      const e = {id: 'st_' + d, date: d, total, driving: driving == null ? '' : driving, steps, source: ok ? 'health+motion' : 'health', workout, drives: dj, wk, updated_at: new Date().toISOString()};
       by[d] = e; Sync.enqueue({type: 'steps', data: e}); n++;
     });
     if(n){ save('pt_steps', Object.values(by)); log('Steps: updated', n, 'day(s)'); }
@@ -2498,6 +2505,46 @@ function toggleDrive(date, f){
   e.driving = driving; e.steps = +e.total - driving; e.workout = Math.min(+e.workout || 0, e.steps); e.updated_at = new Date().toISOString();
   save('pt_steps', all); Sync.enqueue({type: 'steps', data: e}); renderSteps();
 }
+// ---- Steps by source: each workout (named from your Outdo sessions), walks after lunch and dinner, and everything else ----
+const WK_TYPES = {52: ['🚶', 'Walk'], 37: ['🏃', 'Run'], 24: ['🥾', 'Hike'], 64: ['❤️', 'Skipping'], 50: ['💪', 'Strength'], 20: ['💪', 'Strength'], 59: ['💪', 'Core'], 63: ['⚡', 'HIIT'], 73: ['⚡', 'Mixed cardio'], 13: ['🚴', 'Cycling'], 16: ['⚡', 'Elliptical'], 62: ['🧘', 'Flexibility'], 57: ['🧘', 'Yoga'], 80: ['🚶', 'Cool-down']};
+function mealCfg(){ const m = S.meals || {}; return {lunch: m.lunch || '13:30', dinner: m.dinner || '19:30', win: +m.win || 75, min: +m.min || 1000}; }
+function stLabel(w){
+  const ov = (a, b) => Math.min(b, w.t) - Math.max(a, w.f);
+  const tr = load('pt_history', []).map(r => { const a = r.date && r.time ? new Date(`${r.date}T${String(r.time).slice(0, 5)}:00`).getTime() : 0; return {r, a, b: a + (+r.duration_min || 0) * 60000}; }).filter(x => x.a && ov(x.a, x.b) > 60000).sort((x, y) => ov(y.a, y.b) - ov(x.a, x.b))[0];
+  if(tr) return {ic: (+tr.r.run_min || 0) > 1 ? '🏃' : '🚶', n: tr.r.workout || 'Treadmill'};
+  const lf = lfAll().filter(o => o.start && o.end && ov(o.start, o.end) > 60000).sort((x, y) => ov(y.start, y.end) - ov(x.start, x.end))[0];
+  if(lf){ const skip = (lf.ex || []).some(x => lfKind(x.n) === 'skip'), solo = typeof lfIsSolo === 'function' && lfIsSolo(lf); return {ic: solo ? '❤️' : '💪', n: solo ? (lf.name && lf.name !== 'Skipping' ? 'Skipping · ' + lf.name : 'Skipping') : (lf.name || 'Strength') + (skip ? ' + skipping' : '')}; }
+  const t = WK_TYPES[w.ty] || ['⚡', 'Workout']; return {ic: t[0], n: t[1] + ' (Watch)'};
+}
+function stepBreakdown(r){
+  if(!r) return null; const wkm = load('pt_steps_wk', {})[r.date], wk = wkm || (() => { try{ return JSON.parse(r.wk || '[]'); }catch(e){ return []; } })(), q = load('pt_steps_q15', []), mc = mealCfg(), Q = 15 * 60000;
+  const d0 = parseD(r.date).getTime(), d1 = d0 + DAY + 3600e3, qd = q.filter(([t]) => t >= d0 && t < d0 + DAY);
+  const busy = [...wk.map(w => [w.f, w.t]), ...(r.drives || []).filter(x => !stepIgn().has(+x.f)).map(x => [+x.f, +x.t])];
+  const items = wk.map(w => ({...stLabel(w), f: w.f, t: w.t, s: w.s, ty: w.ty, kind: 'wk'}));
+  if(!wk.length && r.workout > 0) items.push({ic: '⚡', n: 'Workouts', f: d0, t: d0, s: r.workout, kind: 'wkall'});      // split not read yet (fills on the next Health refresh)
+  if(qd.length){ [['lunch', '🍽', 'After lunch'], ['dinner', '🌙', 'After dinner']].forEach(([k, ic, n]) => { const a = new Date(`${r.date}T${mc[k]}:00`).getTime(), b = a + mc.win * 60000;
+      const sum = qd.filter(([t]) => t >= a && t < b && !busy.some(([f, e]) => t < e && t + Q > f)).reduce((x, [, v]) => x + v, 0);
+      if(a < Date.now()) items.push({ic, n, f: a, t: b, s: Math.round(sum), kind: 'meal', ok: sum >= mc.min}); }); }
+  const used = items.reduce((x, i) => x + i.s, 0), other = Math.max(0, r.steps - used);
+  return {items: items.sort((x, y) => x.f - y.f), other, total: r.steps, q: !!qd.length};
+}
+function stepBreakdownHtml(r){
+  const B = stepBreakdown(r); if(!B || (!B.items.length && !B.q)) return ''; const fmt = n => Math.round(n).toLocaleString('en-IN'), hm = t => new Date(t).toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', hour12: false}), mc = mealCfg();
+  const row = (ic, n, sub, v, extra) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div style="font-size:18px;width:24px;text-align:center">${ic}</div>
+    <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${n}${extra || ''}</div><div class="small">${sub}</div></div><div style="font-weight:700;font-variant-numeric:tabular-nums">${fmt(v)}</div></div>`;
+  return `<div class="small" style="margin-top:12px;font-weight:600">STEPS BY SOURCE</div>
+    ${B.items.map(i => row(i.ic, esc(i.n), i.kind === 'wkall' ? 'per-workout split appears after the next Apple Health refresh' : `${hm(i.f)}–${hm(i.t)}${i.kind === 'meal' ? ` · outside workouts` : ''}${i.ic === '❤️' ? ' · the Watch counts jumps as steps' : ''}`, i.s,
+      i.kind === 'meal' ? (i.ok ? ' <span style="color:var(--good)">✅</span>' : ` <span class="small" style="color:var(--warn)">(under ${fmt(mc.min)})</span>`) : '')).join('')}
+    ${row('🏠', 'Other everyday', 'office, home, errands', B.other)}
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:2px solid var(--line);font-weight:800"><span>Total</span><span>${fmt(B.total)}</span></div>
+    ${B.q ? '' : '<div class="note">After-lunch and after-dinner walks show for the last 8 days only (the iPhone app reads them in 15-minute blocks).</div>'}
+    <details style="margin-top:4px"><summary class="small" style="cursor:pointer">⚙︎ Meal times</summary><div class="fgrid" style="margin-top:6px"><div><label>Lunch</label><input type="time" id="mlL" value="${mc.lunch}"></div><div><label>Dinner</label><input type="time" id="mlD" value="${mc.dinner}"></div></div>
+      <div class="fgrid"><div><label>Walk window (min after the meal)</label><input type="number" id="mlW" value="${mc.win}"></div><div><label>Counts as a walk from (steps)</label><input type="number" id="mlM" value="${mc.min}"></div></div>
+      <div class="note">A walk after meals, especially lunch and dinner, is one of the best habits for triglycerides and blood sugar. Workouts and car/bus time inside the window aren't counted twice.</div></details>`;
+}
+function bindMeals(root){ const put = (k, v) => { S.meals = {...(S.meals || {}), [k]: v}; save('pt_settings', S); renderSteps(); };
+  [['mlL', 'lunch'], ['mlD', 'dinner']].forEach(([id, k]) => { const el = root.querySelector('#' + id); if(el) el.onchange = () => el.value && put(k, el.value); });
+  [['mlW', 'win'], ['mlM', 'min']].forEach(([id, k]) => { const el = root.querySelector('#' + id); if(el) el.onchange = () => { const v = +el.value; if(v > 0) put(k, v); }; }); }
 function renderSteps(){
   if(!$('stepsCard')) return;
   const rows = stepRows(), byD = Object.fromEntries(rows.map(r => [r.date, r])), today = localDate(new Date()), mot = load('pt_steps_motion', '');
@@ -2515,15 +2562,17 @@ function renderSteps(){
     : mot ? `<div class="note">Driving detection unavailable (${esc(mot)}); showing the Apple Health total.</div>` : '';
   $('stepsCard').innerHTML = `<div class="small">STEPS · TODAY</div>
     <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><div style="font-size:30px;font-weight:700">${fmt(t.steps)}</div><div class="small">of ${fmt(gT)}${t.driving > 0 ? ` · ${fmt(t.driving)} car/bus steps removed` : ''}</div></div>
-    <div class="small">${fmt(t.workout)} workout + ${fmt(t.steps - t.workout)} everyday</div>
+    <div class="small">${fmt(t.workout)} workout + ${fmt(t.steps - t.workout)} everyday · details under "Steps by source"</div>
     <div style="height:8px;background:var(--card2);border-radius:4px;margin:6px 0 10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${pct >= 100 ? 'var(--good)' : 'var(--s1)'};border-radius:4px"></div></div>
     <div class="kpis"><div class="kpi"><div class="v">${fmt(a7)}</div><div class="l">7-day average</div><div class="d">full days only</div></div>
       <div class="kpi"><div class="v">${hit}/${tw.length}</div><div class="l">Goal days this week</div>
       <div class="d ${diff == null ? '' : diff >= 0 ? 'good' : 'bad'}">${diff == null ? '' : `${diff >= 0 ? '+' : '−'}${fmt(Math.abs(diff))}/day vs same days last week`}</div></div>
       <div class="kpi"><div class="v">${fmt(a7w)}</div><div class="l">Workout steps/day</div><div class="d">7-day average</div></div>
       <div class="kpi"><div class="v">${fmt(a7 - a7w)}</div><div class="l">Everyday steps/day</div><div class="d">office, home, errands</div></div></div>
+    <div id="stepsBy">${byD[today] ? stepBreakdownHtml(byD[today]) : ''}</div>
     <div id="stepsX" style="margin-top:14px"></div>
     <div class="note">Car and bus steps are removed using your iPhone's motion detection (keep the phone with you when travelling). The iPhone keeps only 7 days of that history, so open the app at least once a week. Workout steps = steps logged during your Watch workouts.</div>${motNote}`;
+  bindMeals($('stepsCard'));
   renderStepsX();
 }
 
@@ -2588,6 +2637,7 @@ function renderStepsX(){
       <div class="sxcall"><div class="sxk">TOTAL</div><div><span class="sxv">${fmt(r.steps)}</span> <span class="sxu">steps</span></div><div class="sxd">${esc(dmy(pf))}</div></div>
       <div style="height:10px;background:var(--card2);border-radius:5px;margin:10px 0 6px;overflow:hidden"><div style="height:100%;width:${p}%;background:${p >= 100 ? 'var(--good)' : 'var(--s1)'};border-radius:5px"></div></div>
       <div class="small">${r.steps >= gD ? `✅ ${fmt(gD)} goal reached` : r.total ? `${fmt(gD - r.steps)} short of the ${fmt(gD)} goal` : 'No steps recorded'}${r.total ? ' · ' + brk(r) : ''}${r.driving > 0 ? `<br>Apple Health showed ${fmt(r.total)}` : ''}</div>
+      ${r.date !== localDate(new Date()) ? stepBreakdownHtml(r).replace(/<details[\s\S]*<\/details>/, '') : ''}
       <div class="h3" style="margin-top:14px">Car / bus periods</div>${drivesList(r)}`;
     box.querySelectorAll('[data-drv]').forEach(b => b.onclick = () => toggleDrive(pf, b.dataset.drv));
     bindSX(); return;
@@ -2902,7 +2952,7 @@ function bindStrength(){
   };
 }
 function renderBody(){
-  renderSteps(); renderNutrition(); renderWater(); renderStrength(); renderDono();
+  renderSteps(); renderNutrition(); renderWater(); renderStrength(); renderDono(); renderSleep(); loadSleep();
   if(!$('bodyKpis')) return;
   const rows = bodyRows(), w = rows.filter(r => r.weight_kg !== '').slice().reverse();      // oldest first
   const avg7 = i => { const t = parseD(w[i].date).getTime(), win = w.filter(x => { const u = parseD(x.date).getTime(); return u <= t && u > t - 7 * DAY; }); return win.reduce((a, x) => a + x.weight_kg, 0) / win.length; };
@@ -3459,10 +3509,10 @@ const SUPP_DEF = [
 const PHASES = {loading: 'Loading', treatment: 'Treatment course', maintenance: 'Maintenance', paused: 'Paused'};
 const DOW1 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function supps(){ return Array.isArray(S.supps) ? S.supps : SUPP_DEF; }
-// Daily habits (brush twice, stretch…) share the supplement machinery: same list with kind 'habit', same log, ticks, history and reminders
+// Daily routine (brush twice, stretch…) share the supplement machinery: same list with kind 'habit', same log, ticks, history and reminders
 const isHab = s => s.kind === 'habit';
 const KIND = {supp: {card: 'suppCard', label: 'SUPPLEMENTS', verb: 'taken', icon: '💊', hist: 'suppHist', btn: 'suppHistBtn', ed: 'suppEditor', where: 'Settings → Supplements'},
-  habit: {card: 'dhCard', label: 'DAILY HABITS', verb: 'done', icon: '✅', hist: 'dhHist', btn: 'dhHistBtn', ed: 'habEditor', where: 'Settings → Daily habits'}};
+  habit: {card: 'dhCard', label: 'DAILY ROUTINE', verb: 'done', icon: '✅', hist: 'dhHist', btn: 'dhHistBtn', ed: 'habEditor', where: 'Settings → Daily routine'}};
 const ofKind = (s, kind) => kind === 'habit' ? isHab(s) : !isHab(s);
 function dhSeedOnce(){ if(load('pt_dh_seeded', 0)) return; save('pt_dh_seeded', 1); if(supps().some(isHab)) return;
   S.supps = [...supps(), {id: 'h_brush', kind: 'habit', name: 'Brush teeth', dose: '', how: '2 minutes', time: '06:30', times: ['06:30', '22:45'], sched: 'daily', days: [], phase: 'maintenance', review: '', start: '', on: true}]; save('pt_settings', S); }
@@ -3513,7 +3563,9 @@ function toggleSupp(id, d){
   { const ss = supps(), sx = ss.find(x => x.id === suppBase(id)); if(sx && sx.stock !== '' && sx.stock != null){ sx.stock = Math.max(0, +sx.stock + (undo ? 1 : -1) * (+sx.perDose || 1)); S.supps = ss; save('pt_settings', S); } }
   if(Object.keys(day).length) L2[d] = day; else delete L2[d]; save('pt_supp_log', L2);
   const s = supps().find(x => x.id === suppBase(id)), due = s ? suppDue(s, d) : false, kk = +(String(id).split('#')[1] || 0), tt = s ? suppTimes(s) : [];
-  Sync.enqueue({type: 'supp', data: {id: d + '_' + id, date: d, supp: s ? (isHab(s) ? '✅ ' : '') + s.name + (tt.length > 1 ? ` (${tt[kk] || 'dose ' + (kk + 1)})` : '') : id, supp_id: id, taken: day[id] ? 'yes' : (d < today && due ? 'missed' : 'no'), time: day[id] === 'later' ? 'logged later' : (day[id] || ''), updated_at: new Date().toISOString()}});
+  { const nm = s ? s.name + (tt.length > 1 ? ` (${tt[kk] || 'dose ' + (kk + 1)})` : '') : id, st = day[id] ? 'yes' : (d < today && due ? 'missed' : 'no'), tm = day[id] === 'later' ? 'logged later' : (day[id] || ''), at = new Date().toISOString();
+    Sync.enqueue(s && isHab(s) ? {type: 'dhabit', data: {id: d + '_' + id, date: d, habit: nm, habit_id: id, done: st, time: tm, updated_at: at}}       // Sheet tab "Daily habits"
+      : {type: 'supp', data: {id: d + '_' + id, date: d, supp: nm, supp_id: id, taken: st, time: tm, updated_at: at}}); }
   if(s && s.sched === 'every') scheduleSuppReminders();
   renderSuppCard(); renderTodos();
 }
@@ -3541,7 +3593,7 @@ function renderSuppHistory(kind){
         <div style="display:flex;flex-wrap:wrap;gap:${gap}px;margin-top:4px">${st.map(x => `<span data-hs="${esc(s.id)}" data-hd="${x.d}" title="${x.d}" style="width:${cell}px;height:${cell}px;border-radius:3px;cursor:pointer;background:${col[x.k]};${x.k === 'none' ? 'border:1px dashed var(--line);' : ''}${x.k === 'due' ? 'opacity:.6;' : ''}"></span>`).join('')}</div>
         ${missed.length ? `<div class="small" style="margin-top:3px;color:var(--bad)">missed: ${missed.join(', ')}</div>` : ''}</div>`; }).join('') +
     `<div class="legend" style="margin-top:10px"><span><i style="background:var(--good)"></i>${K.verb}</span><span><i style="background:var(--bad)"></i>missed</span><span><i style="background:var(--card2)"></i>not due</span><span><i style="background:var(--warn)"></i>some doses</span><span><i style="background:var(--warn);opacity:.6"></i>due today</span></div>
-     <div class="note">Oldest on the left, today on the right. Tap a square to tick or untick that day (for when you took it but forgot to log). Days before your first tick aren't counted. Missed days are also written to the Sheet's Supplements tab${kind === 'habit' ? ' (habits start with ✅)' : ''}.</div>`;
+     <div class="note">Oldest on the left, today on the right. Tap a square to tick or untick that day (for when you took it but forgot to log). Days before your first tick aren't counted. Missed days are also written to the Sheet's ${kind === 'habit' ? '"Daily routine"' : 'Supplements'} tab.</div>`;
   box.querySelectorAll('#shRng [data-d]').forEach(b => b.onclick = () => { suppHistDays = +b.dataset.d; renderSuppHistory(kind); });
   box.querySelectorAll('[data-hs]').forEach(c => c.onclick = () => { const s = supps().find(x => x.id === c.dataset.hs), d = c.dataset.hd;
     if(d > localDate(new Date()) || !s) return; const day = suppLog()[d] || {}, keys = suppDoses(s).map(x => x.key), had = keys.every(k => day[k]);
@@ -3553,7 +3605,8 @@ function syncMissedSupps(){
   for(let i = 1; i <= 14; i++){ const d = localDate(new Date(Date.now() - i * DAY));
     supps().filter(s => s.on && s.phase !== 'paused').forEach(s => { const st = suppDayState(s, d); if(st.k !== 'miss' && st.k !== 'part') return; const day = suppLog()[d] || {}, multi = suppTimes(s).length > 1;
       suppDoses(s).forEach(x => { const k = d + '_' + x.key; if(sent[k] || day[x.key]) return;
-        Sync.enqueue({type: 'supp', data: {id: k, date: d, supp: (isHab(s) ? '✅ ' : '') + s.name + (multi ? ` (${x.time})` : ''), supp_id: x.key, taken: 'missed', time: '', updated_at: new Date().toISOString()}}); sent[k] = 1; n++; }); }); }
+        const nm = s.name + (multi ? ` (${x.time})` : ''), at = new Date().toISOString();
+        Sync.enqueue(isHab(s) ? {type: 'dhabit', data: {id: k, date: d, habit: nm, habit_id: x.key, done: 'missed', time: '', updated_at: at}} : {type: 'supp', data: {id: k, date: d, supp: nm, supp_id: x.key, taken: 'missed', time: '', updated_at: at}}); sent[k] = 1; n++; }); }); }
   Object.keys(sent).forEach(k => { if(k.slice(0, 10) < localDate(new Date(Date.now() - 30 * DAY))) delete sent[k]; });
   localStorage.setItem('pt_supp_missed', JSON.stringify(sent)); if(n) log('Supplements: marked', n, 'missed day(s)');
 }
@@ -3572,7 +3625,7 @@ function renderSuppEditor(kind){
   const pre = H ? 'dh' : 'sp';
   const draw = () => {
     box.innerHTML = list.map((s, i) => `<div class="edrow"><div class="edl">
-        <div class="edg"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="${H ? 'Habit, e.g. Brush teeth' : 'Name and strength'}"></div>
+        <div class="edg"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="${H ? 'e.g. Brush teeth' : 'Name and strength'}"></div>
         ${H ? '' : `<div class="edg"><input data-i="${i}" data-f="dose" value="${esc(s.dose)}" placeholder="Dose (each time)"></div>`}
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0">${s.times.map((t, k) => `<span style="display:inline-flex;align-items:center;gap:3px;flex:0 0 auto"><input data-ti="${i}" data-tk="${k}" type="time" value="${esc(t)}" style="width:118px;min-width:118px;flex:0 0 auto">${s.times.length > 1 ? `<button class="ghost" data-tdel="${i}" data-tk="${k}" style="padding:4px 8px" aria-label="Remove this time">✕</button>` : ''}</span>`).join('')}
           ${s.times.length < 6 ? `<button class="ghost" data-tadd="${i}" style="padding:5px 9px;font-size:13px;white-space:nowrap">＋ Time</button>` : ''}</div>
@@ -3586,9 +3639,9 @@ function renderSuppEditor(kind){
         <div class="edg"><select data-i="${i}" data-f="phase">${Object.entries(PHASES).map(([k, v]) => `<option value="${k}" ${s.phase === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
           <label class="small" style="display:flex;align-items:center;gap:4px;white-space:nowrap">Review <input data-i="${i}" data-f="review" type="date" value="${esc(s.review || '')}" style="padding:5px 6px"></label></div>`}
       </div><div class="edc"><button class="ghost" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="ghost" data-del="${i}">✕</button></div></div>`).join('') +
-      `<div class="row" style="gap:6px;margin-top:8px"><button class="ghost grow" id="${pre}Add">＋ Add ${H ? 'habit' : 'supplement'}</button></div>
+      `<div class="row" style="gap:6px;margin-top:8px"><button class="ghost grow" id="${pre}Add">＋ Add ${H ? 'routine item' : 'supplement'}</button></div>
        <div class="toggle" style="margin-top:8px"><span>Reminders (iPhone notifications at each time)</span><input type="checkbox" id="${pre}Rem" ${(H ? S.habRemind : S.suppRemind) !== false ? 'checked' : ''}></div>
-       <button class="primary" id="${pre}Save" style="width:100%;margin-top:8px">Save ${H ? 'habits' : 'supplements'}</button>
+       <button class="primary" id="${pre}Save" style="width:100%;margin-top:8px">Save ${H ? 'routine' : 'supplements'}</button>
        ${H ? '<div class="note">＋ Time adds another time in the day (brush morning and night = two ticks, two reminders). "Certain days" for things like a weekly long walk; "Every N days" for e.g. changing your toothbrush head. History on Home shows done / missed per day.</div>' : `<div class="note">In stock: how many tablets/capsules (or grams) you have; each tick subtracts "per dose", and Home's to-do list warns when about a week is left. ＋ Time adds another dose in the day (e.g. black coffee morning and afternoon): each gets its own tick and reminder, and "In stock" drops by "per dose" each time. Phase and review date: set a review date for anything temporary (iron, a loading phase, a vitamin D course). Home reminds you a week before, so it doesn't run longer than planned. Set the phase to "Paused" to stop it without deleting.</div>`}`;
     const read = () => { box.querySelectorAll('[data-i][data-f]').forEach(el => { list[+el.dataset.i][el.dataset.f] = el.value; });
       box.querySelectorAll('[data-ti]').forEach(el => { list[+el.dataset.ti].times[+el.dataset.tk] = el.value; }); };
@@ -3602,7 +3655,7 @@ function renderSuppEditor(kind){
     $(pre + 'Save').onclick = () => { read(); const out = list.filter(s => (s.name || '').trim()).map(s => { const times = [...new Set(s.times.filter(Boolean))].sort(); return {...s, times: times.length ? times : ['08:00'], time: times[0] || '08:00'}; }).map(s => ({...s, name: s.name.trim(), every: s.sched === 'every' ? Math.max(1, +s.every || 7) : undefined, stock: s.stock === '' || s.stock == null ? '' : +s.stock, perDose: +s.perDose || 1, on: true}));
       out.forEach(s => { if(H) s.kind = 'habit'; else delete s.kind; });
       S.supps = [...supps().filter(s => !ofKind(s, kind)), ...out]; if(H) S.habRemind = $(pre + 'Rem').checked; else S.suppRemind = $(pre + 'Rem').checked;
-      save('pt_settings', S); scheduleSuppReminders(); renderSuppCard(); showBanner((H ? 'Habits' : 'Supplements') + ' saved' + (NATIVE && (H ? S.habRemind : S.suppRemind) ? ' · reminders updated.' : '.')); list.splice(0, list.length, ...supps().filter(s => ofKind(s, kind)).map(s => ({...s, days: [...(s.days || [])], times: [...suppTimes(s)]}))); draw(); };
+      save('pt_settings', S); scheduleSuppReminders(); renderSuppCard(); showBanner((H ? 'Daily routine' : 'Supplements') + ' saved' + (NATIVE && (H ? S.habRemind : S.suppRemind) ? ' · reminders updated.' : '.')); list.splice(0, list.length, ...supps().filter(s => ofKind(s, kind)).map(s => ({...s, days: [...(s.days || [])], times: [...suppTimes(s)]}))); draw(); };
   };
   draw();
 }
@@ -3785,6 +3838,127 @@ function renderTodos(){
     const e = {id: newId('td'), title, due: $('tdDue').value || '', note: $('tdNote').value.trim(), done: false, done_at: '', updated_at: new Date().toISOString()};
     const all = load('pt_todos', []); all.push(e); save('pt_todos', all); Sync.enqueue({type: 'todo', data: e}); renderTodos(); };
 }
+// ---------- Sleep (Apple Health sleep stages from the Watch): last night, bedtime → wake chart, early wakes and what they have in common ----------
+function slCfg(){ const c = S.sleep || {}; return {bed: c.bed || '22:45', wake: c.wake || '06:00', goal: c.goal ?? 7}; }
+const slM18 = t => { const d = new Date(t); return ((d.getHours() * 60 + d.getMinutes()) - 1080 + 1440) % 1440; };          // minutes after 6 PM
+const slHM = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const slHM2m18 = hm => { const [h, m] = hm.split(':').map(Number); return ((h * 60 + m) - 1080 + 1440) % 1440; };
+const slDur = min => `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, '0')}`;
+function slMerge(iv){ const out = []; iv.slice().sort((x, y) => x[0] - y[0]).forEach(([a, b]) => { const l = out[out.length - 1]; if(l && a <= l[1]) l[1] = Math.max(l[1], b); else out.push([a, b]); }); return out; }
+// Turn raw samples into one record per night (keyed by the morning's date). Picks one source per night (the Watch, if it has stages), ignores naps.
+function slNights(samples){
+  const by = {}, cfg = slCfg();
+  samples.forEach(([a, b, st, src]) => { const k = localDate(new Date(a + 6 * 3600e3)); (by[k] = by[k] || []).push({a, b, st, src}); });
+  const out = {};
+  Object.entries(by).forEach(([k, L]) => {
+    const srcs = [...new Set(L.map(x => x.src))], score = s => { const m = L.filter(x => x.src === s); return (m.some(x => x.st >= 3) ? 1e9 : 0) + m.filter(x => x.st === 1 || x.st >= 3).reduce((t, x) => t + x.b - x.a, 0); };
+    const src = srcs.sort((x, y) => score(y) - score(x))[0], M = L.filter(x => x.src === src);
+    const asl = slMerge(M.filter(x => x.st === 1 || x.st >= 3).map(x => [x.a, x.b])); if(!asl.length) return;
+    // main sleep = the biggest cluster (gaps under 90 min join); the rest are naps
+    const cl = []; asl.forEach(iv => { const c = cl[cl.length - 1]; if(c && iv[0] - c.e < 90 * 60000){ c.iv.push(iv); c.e = Math.max(c.e, iv[1]); } else cl.push({s: iv[0], e: iv[1], iv: [iv]}); });
+    cl.forEach(c => c.tot = c.iv.reduce((t, [a, b]) => t + b - a, 0)); const main = cl.slice().sort((x, y) => y.tot - x.tot)[0];
+    const inMain = x => x.b > main.s && x.a < main.e, st = n => Math.round(M.filter(x => x.st === n && inMain(x)).reduce((t, x) => t + Math.min(x.b, main.e) - Math.max(x.a, main.s), 0) / 60000);
+    const gaps = []; for(let i = 1; i < main.iv.length; i++) gaps.push([main.iv[i - 1][1], main.iv[i][0]]);
+    const wakes = slMerge([...gaps, ...M.filter(x => x.st === 2 && inMain(x)).map(x => [Math.max(x.a, main.s), Math.min(x.b, main.e)])]).filter(([a, b]) => b - a >= 5 * 60000);
+    const inBed = M.filter(x => x.st === 0 && x.a < main.s && main.s - x.a < 3 * 3600e3).map(x => x.a).sort((a, b) => a - b)[0];
+    const asleep = Math.round(main.tot / 60000), wakeM = slM18(main.e), longest = Math.round(Math.max(0, ...wakes.map(([a, b]) => b - a)) / 60000);
+    const early = wakeM < slHM2m18(cfg.wake) - 45 && asleep < cfg.goal * 60 - 30;
+    out[k] = {date: k, bed: slHM(main.s), wake: slHM(main.e), bedM: slM18(main.s), wakeM, asleep, deep: st(4), core: st(3), rem: st(5), awake: Math.round(wakes.reduce((t, [a, b]) => t + b - a, 0) / 60000),
+      wakes: wakes.length, longest, early, latency: inBed ? Math.round((main.s - inBed) / 60000) : '', nap: Math.round(cl.filter(c => c !== main).reduce((t, c) => t + c.tot, 0) / 60000), staged: M.some(x => x.st >= 3),
+      segs: M.filter(x => inMain(x) && x.st >= 2).map(x => [Math.round((Math.max(x.a, main.s) - main.s) / 60000), Math.round((Math.min(x.b, main.e) - main.s) / 60000), x.st]).concat(M.some(x => x.st >= 3) ? [] : main.iv.map(([a, b]) => [Math.round((a - main.s) / 60000), Math.round((b - main.s) / 60000), 1])),
+      start: main.s};
+  });
+  return out;
+}
+let SLEEP_AT = 0;
+async function loadSleep(force){
+  if(!NATIVE || (!force && Date.now() - SLEEP_AT < 20 * 60000)) return; SLEEP_AT = Date.now();
+  try{ const r = await TM.call('sleep', {days: 45}), N = slNights(r.samples || []), old = load('pt_sleep', {}), sent = load('pt_sleep_sent', {});
+    const today = localDate(new Date());
+    const cf = slCfg(); Object.values(N).forEach(n => { const sig = [n.bed, n.wake, n.asleep, n.deep, n.rem, n.awake, cf.goal, cf.bed].join('|');
+      if(n.date < today || new Date().getHours() >= 10) if(sent[n.date] !== sig){ const {segs, start, bedM, wakeM, staged, ...row} = n; Sync.enqueue({type: 'sleep', data: {id: n.date, ...row, early: n.early ? 'yes' : '', goal: cf.goal, bedT: cf.bed, updated_at: new Date().toISOString()}}); sent[n.date] = sig; } });
+    const keep = Object.fromEntries(Object.entries({...old, ...N}).filter(([d]) => d >= localDate(new Date(Date.now() - 120 * DAY))));
+    save('pt_sleep', keep); save('pt_sleep_sent', sent); renderSleep(); renderSleepHome();
+  }catch(e){ log('Sleep:', errText(e)); }
+}
+function slAll(){ return Object.values(load('pt_sleep', {})).sort((a, b) => b.date.localeCompare(a.date)); }
+// what happened the evening before each night (for the "early wake" comparison)
+function slFactors(n){
+  const ev = localDate(new Date(parseD(n.date).getTime() - DAY + 3600e3)), f = [], c = slCfg();
+  if(n.bedM < slHM2m18(c.bed) - 30) f.push('early');
+  const L = (suppLog()[ev] || {}), caf = supps().filter(s => /coffee|tea\b|chai|caffeine|pre-?workout|energy drink/i.test(s.name));
+  if(caf.some(s => suppDoses(s).some(x => L[x.key] && (L[x.key] === 'later' ? x.time : L[x.key]) >= '14:00'))) f.push('caf');
+  try{ const h = habDay(ev); if(h.alcohol > 0) f.push('alc'); if(h.junk > 0 || h.sugar >= 25) f.push('junk'); }catch(e){}
+  const late = load('pt_history', []).some(r => r.date === ev && String(r.time || '') >= '19:00') || lfAll().some(s => s.date === ev && s.start && new Date(s.start).getHours() >= 19);
+  if(late) f.push('work');
+  return f;
+}
+const SL_F = {early: 'Asleep before ' , caf: 'Coffee/tea after 2 PM', alc: 'Alcohol that evening', junk: 'Junk or sugary food', work: 'Workout after 7 PM'};
+function slChart(list){
+  const c = slCfg(), N = list.slice(0, 14).reverse(); if(!N.length) return '';
+  const W = 340, H = 190, top = 14, bot = 22, x0 = 34, y = m => top + (m - 120) / (840 - 120) * (H - top - bot), bw = Math.min(16, (W - x0 - 6) / N.length - 5);     // 8 PM … 8 AM
+  const hl = [120, 240, 360, 480, 600, 720, 840].map(m => `<line x1="${x0}" x2="${W}" y1="${y(m)}" y2="${y(m)}" stroke="var(--line)" stroke-width="1"/><text x="${x0 - 4}" y="${y(m) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${['8p', '10p', '12a', '2a', '4a', '6a', '8a'][(m - 120) / 120]}</text>`).join('');
+  const tb = slHM2m18(c.bed), tw = slHM2m18(c.wake);
+  const band = `<rect x="${x0}" width="${W - x0}" y="${y(tb)}" height="${y(tw) - y(tb)}" fill="var(--accent)" opacity=".07"/><line x1="${x0}" x2="${W}" y1="${y(tb)}" y2="${y(tb)}" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".6"/><line x1="${x0}" x2="${W}" y1="${y(tw)}" y2="${y(tw)}" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".6"/>`;
+  const bars = N.map((n, i) => { const cx = x0 + 6 + i * ((W - x0 - 6) / N.length) + bw / 2, a = Math.max(120, Math.min(840, n.bedM)), b = Math.max(120, Math.min(840, n.wakeM));
+    const col = n.early ? 'var(--warn)' : n.asleep >= c.goal * 60 - 15 ? 'var(--good)' : '#5b8def';
+    return `<rect x="${cx - bw / 2}" y="${y(a)}" width="${bw}" height="${Math.max(2, y(b) - y(a))}" rx="4" fill="${col}"><title>${fmtShort(n.date)}: ${n.bed} → ${n.wake}, asleep ${slDur(n.asleep)}${n.early ? ' (early wake)' : ''}</title></rect>
+      <text x="${cx}" y="${H - 6}" font-size="10" text-anchor="middle" fill="var(--muted)">${'SMTWTFS'[parseD(n.date).getDay()]}</text>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:6px" role="img" aria-label="Bedtime to wake time, last ${N.length} nights">${hl}${band}${bars}</svg>
+    <div class="small" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2px"><span><b style="color:var(--good)">■</b> ${c.goal} h+</span><span><b style="color:#5b8def">■</b> shorter</span><span><b style="color:var(--warn)">■</b> early wake</span><span>dashed = your target ${c.bed}–${c.wake}</span></div>`;
+}
+function slHypno(n){
+  if(!n || !n.segs || !n.segs.length) return ''; const W = 340, H = 86, tot = Math.max(1, (n.wakeM - n.bedM + 1440) % 1440 || n.asleep), row = {2: 0, 5: 1, 3: 2, 1: 2, 4: 3}, col = {2: '#ef8a7a', 5: '#5bc0e6', 3: '#3b82f6', 1: '#3b82f6', 4: '#3730a3'};
+  const bars = n.segs.map(([a, b, st]) => `<rect x="${(a / tot * (W - 40) + 40).toFixed(1)}" y="${row[st] * 20 + 2}" width="${Math.max(1.5, (b - a) / tot * (W - 40)).toFixed(1)}" height="16" rx="3" fill="${col[st]}"/>`).join('');
+  const lab = ['Awake', 'REM', 'Core', 'Deep'].map((t, i) => `<text x="0" y="${i * 20 + 14}" font-size="10" fill="var(--muted)">${t}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:6px" role="img" aria-label="Sleep stages last night">${lab}${bars}<text x="40" y="${H - 1}" font-size="10" fill="var(--muted)">${n.bed}</text><text x="${W}" y="${H - 1}" font-size="10" text-anchor="end" fill="var(--muted)">${n.wake}</text></svg>`;
+}
+function slAvg(list, f){ const v = list.map(f).filter(x => x !== '' && x != null && !isNaN(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+function slM18toHM(m){ const t = (Math.round(m) + 1080) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+function renderSleep(){
+  const box = $('sleepCard'); if(!box) return; const L = slAll(), c = slCfg(), n = L[0];
+  if(!L.length){ box.innerHTML = `<div class="h3">😴 Sleep</div><div class="small">${NATIVE ? 'No sleep data yet. Wear your Watch to bed with Sleep turned on (Watch app → Sleep), then open Outdo in the morning.' : 'Sleep comes from Apple Health, so it shows in the iPhone app.'}</div>`; return; }
+  const wk = L.filter(x => x.date > localDate(new Date(Date.now() - 14 * DAY))), early = wk.filter(x => x.early).length;
+  const sd = (() => { const v = wk.map(x => x.bedM); if(v.length < 3) return null; const m = v.reduce((a, b) => a + b, 0) / v.length; return Math.round(Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length)); })();
+  // early-wake nights vs other nights (needs a few of each)
+  const L30 = L.filter(x => x.date > localDate(new Date(Date.now() - 45 * DAY))), E = L30.filter(x => x.early), O = L30.filter(x => !x.early);
+  let cmp = '';
+  if(E.length >= 2 && O.length >= 3){ const fe = E.map(slFactors), fo = O.map(slFactors), pc = (arr, k) => Math.round(arr.filter(f => f.includes(k)).length / arr.length * 100);
+    const rows = Object.keys(SL_F).map(k => ({k, e: pc(fe, k), o: pc(fo, k)})).filter(r => r.e || r.o).sort((a, b) => (b.e - b.o) - (a.e - a.o));
+    const top = rows.filter(r => r.e - r.o >= 25);
+    cmp = `<div class="small" style="margin-top:10px;font-weight:600">What your ${E.length} early-wake nights have in common (last 45 days)</div>
+      <table class="stbl" style="margin-top:4px"><tr><th>The evening before</th><th>Early-wake nights</th><th>Other nights</th></tr>${rows.map(r => `<tr><td>${r.k === 'early' ? 'Asleep before ' + slM18toHM(slHM2m18(c.bed) - 30) : SL_F[r.k]}</td><td><b style="color:${r.e - r.o >= 25 ? 'var(--warn)' : 'inherit'}">${r.e}%</b></td><td>${r.o}%</td></tr>`).join('') || '<tr><td colspan="3">None of the tracked causes yet.</td></tr>'}</table>
+      <div class="note">${top.length ? `Strongest link: <b>${top.map(r => r.k === 'early' ? 'going to sleep early' : SL_F[r.k].toLowerCase()).join(', ')}</b>. A pattern, not proof; it gets clearer with more nights.` : 'No clear link yet. Keep logging coffee (Supplements/Daily routine), drinks (Habits) and workouts; it gets clearer with more nights.'}</div>`; }
+  else cmp = `<div class="note">After a few more nights (at least 2 early wakes and 3 normal nights) Outdo compares what the evenings before them had in common: early bedtime, coffee after 2 PM, alcohol, junk food, late workouts.</div>`;
+  const hasWind = supps().some(s => isHab(s) && /wind/i.test(s.name));
+  box.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">😴 Sleep</div><div class="small">${fmtShort(n.date)}</div></div>
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font-size:28px;font-weight:800">${slDur(n.asleep)}</div><div class="small">asleep · ${n.bed} → ${n.wake}${n.latency !== '' && n.latency > 0 ? ` · fell asleep in ${n.latency} min` : ''}${n.nap ? ` · nap ${n.nap} min` : ''}</div></div>
+    ${n.early ? `<div class="note" style="color:var(--warn)">⚠️ Early wake: up at ${n.wake}, ${slDur(Math.max(0, c.goal * 60 - n.asleep))} short of your ${c.goal} h.${n.bedM < slHM2m18(c.bed) - 30 ? ` You were asleep by ${n.bed}, so most of your sleep need was used up by then. Aim for ${c.bed} tonight, even if sleepy earlier.` : ''}</div>` : ''}
+    ${n.staged ? `<div class="small" style="margin-top:6px">Deep ${n.deep} min · Core ${slDur(n.core)} · REM ${slDur(n.rem)} · Awake ${n.awake} min${n.wakes ? ` · woke ${n.wakes}×${n.longest >= 20 ? ', longest ' + n.longest + ' min' : ''}` : ''}</div>` : `<div class="small" style="margin-top:6px">Awake ${n.awake} min${n.wakes ? ` · woke ${n.wakes}×` : ''} · stages need the Watch</div>`}
+    ${slHypno(n)}
+    <div class="small" style="margin-top:12px;font-weight:600">Last ${Math.min(14, L.length)} nights</div>${slChart(L)}
+    <div class="small" style="margin-top:6px">Average ${slDur(slAvg(wk, x => x.asleep) || 0)} asleep · asleep at ${slM18toHM(slAvg(wk, x => x.bedM))} · up at ${slM18toHM(slAvg(wk, x => x.wakeM))}${sd != null ? ` · bedtime varies ±${sd} min${sd > 45 ? ' (try to keep it within 30)' : ''}` : ''} · <b style="color:${early ? 'var(--warn)' : 'inherit'}">${early} early wake${early === 1 ? '' : 's'}</b> in 14 days</div>
+    ${cmp}
+    ${hasWind ? '' : `<button class="ghost" id="slWind" style="width:100%;margin-top:8px">＋ Add a "Wind down" reminder at ${slM18toHM(slHM2m18(c.bed) - 30)} to Daily routine</button>`}
+    <details style="margin-top:8px"><summary class="small" style="cursor:pointer">⚙︎ Targets & tips</summary>
+      <div class="fgrid" style="margin-top:8px"><div><label>Asleep by</label><input type="time" id="slBed" value="${c.bed}"></div><div><label>Wake up</label><input type="time" id="slWake" value="${c.wake}"></div></div>
+      <div class="fgrid"><div><label>Sleep goal (h)</label><input type="number" id="slGoal" step="0.5" value="${c.goal}"></div><div></div></div>
+      <div class="note">Early wake = up more than 45 min before your wake time and over 30 min short of your goal.<br><br>If you wake at 3 AM: don't check the time or phone; if still awake after ~20 min, get up, sit in dim light and read until sleepy. Same wake time every day, morning daylight, no caffeine after 2 PM, hard workouts done by 7 PM. If early waking happens 3+ nights a week for a month, or with loud snoring or gasping, see a doctor.</div></details>`;
+  if($('slWind')) $('slWind').onclick = () => { const t = slM18toHM(slHM2m18(c.bed) - 30); S.supps = [...supps(), {id: newId('h'), kind: 'habit', name: 'Wind down', dose: '', how: 'lights dim, phone away', time: t, times: [t], sched: 'daily', days: [], phase: 'maintenance', review: '', start: '', on: true}];
+    save('pt_settings', S); scheduleSuppReminders(); renderSuppCard(); if(typeof renderSuppEditor === 'function') renderSuppEditor(); renderSleep(); showBanner(`Added "Wind down" at ${t} to Daily routine${NATIVE ? ' with a reminder' : ''}.`); };
+  const put = (k, v) => { S.sleep = {...(S.sleep || {}), [k]: v}; save('pt_settings', S); renderSleep(); renderSleepHome(); };
+  $('slBed').onchange = e => e.target.value && put('bed', e.target.value); $('slWake').onchange = e => e.target.value && put('wake', e.target.value);
+  $('slGoal').onchange = e => { const v = +e.target.value; if(v >= 4 && v <= 10) put('goal', v); };
+}
+function renderSleepHome(){
+  const c0 = $('sleepHome'); if(!c0) return; const n = slAll()[0], c = slCfg();
+  if(!n || n.date < localDate(new Date(Date.now() - 2 * DAY))){ c0.style.display = 'none'; return; } c0.style.display = '';
+  const wk = slAll().filter(x => x.date > localDate(new Date(Date.now() - 7 * DAY))), e = wk.filter(x => x.early).length;
+  c0.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">😴 SLEEP · ${n.date === localDate(new Date()) ? 'LAST NIGHT' : fmtShort(n.date).toUpperCase()}</div><button class="ghost" data-slgo="1" style="padding:4px 10px;font-size:12px">Details ›</button></div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><b style="font-size:20px">${slDur(n.asleep)}</b><span class="small">${n.bed} → ${n.wake}${n.staged ? ` · deep ${n.deep} min` : ''}</span></div>
+    ${n.early ? `<div class="small" style="color:var(--warn);margin-top:2px">⚠️ Early wake at ${n.wake}. Tonight: asleep by ${c.bed}, not earlier.</div>` : `<div class="small" style="margin-top:2px">${e ? `${e} early wake${e === 1 ? '' : 's'} this week` : 'No early wakes this week'} · target ${c.bed}–${c.wake}</div>`}`;
+  c0.querySelectorAll('[data-slgo]').forEach(x => x.onclick = () => { showTab('body'); setTimeout(() => collOpen('sleepCard'), 80); });
+}
 // ---------- Blood & platelet donations (India NBTC donor rules; every gap editable) ----------
 const DN_TYPES = {sdp: ['Platelets (SDP)', '🟡'], whole: ['Whole blood', '🩸'], plasma: ['Plasma', '🟠'], '': ['Type not recorded', '❔']};
 const DN_SEED = [['2018-05-05', 'Chandigarh', 'PGI', ''], ['2026-05-26', 'Mohali', 'Max', ''], ['2026-08-22', 'Mohali', 'Livasa Hospital', 'Kanta Devi'], ['2026-09-20', 'Mohali', 'Park Hospital', 'Sumitra Devi']];
@@ -3888,7 +4062,7 @@ function renderDonoHome(){
 }
 function dnRefresh(){ renderDono(); renderDonoHome(); if(typeof renderTodos === 'function') renderTodos(); if(typeof planBriefings === 'function') planBriefings(); if(typeof renderLabs === 'function') renderLabs(); }
 // ---------- Customise Home: show/hide and order sections and tiles ----------
-const HOME_SECS = [['rings', 'Activity rings'], ['fuel', 'Fuel rings (food & water)'], ['lift', 'Strength'], ['streaks', 'Streaks (sober / sugar / junk)'], ['todos', 'Health to-dos'], ['supps', 'Supplements checklist'], ['dhabits', 'Daily habits checklist'], ['dono', 'Blood donation'], ['tiles', 'Tiles'],
+const HOME_SECS = [['rings', 'Activity rings'], ['fuel', 'Fuel rings (food & water)'], ['lift', 'Strength'], ['streaks', 'Streaks (sober / sugar / junk)'], ['todos', 'Health to-dos'], ['supps', 'Supplements checklist'], ['dhabits', 'Daily routine checklist'], ['sleep', 'Sleep last night'], ['dono', 'Blood donation'], ['tiles', 'Tiles'],
   ['watch', 'Watch workouts to import'], ['ready', 'Readiness'], ['coach', 'Next session coach'], ['k5', '5K goal'], ['today', "Today's plan"], ['week', 'This week'], ['km', 'Kilometres chart'],
   ['trends', 'Trends'], ['hr', 'Heart rate at run speed'], ['recent', 'Recent sessions']];
 const HOME_TILES = [['Walking', '🚶'], ['Running', '🏃'], ['Steps', '👣'], ['Water', '💧'], ['Nutrition', '🥗'], ['Strength', '💪'], ['Weight', '⚖️'], ['Sleep', '😴'], ['VO2 max', '❤️'], ['Lab results', '🧪'], ['Habits', '🍺'], ['Latest workout', '🏁']];
@@ -4056,7 +4230,7 @@ function renderSummary(){
       nt ? `${Math.round(nt.kcal).toLocaleString('en-IN')} kcal · fibre ${Math.round(nt.fiber)} g · fat ${Math.round(nt.fat)} g${nwk.length ? `<br>protein target ${nwk.filter(r => r.protein >= ng.protein).length}/${nwk.length} days this week` : ''}` : 'nothing logged in Google Health yet today'); }
   // habits, wide: today + this week
   { const hr = habRows(), hg = habGoals(), hd = habDay(tStr, hr), hw = habWeek(wsStr, hr), f1 = v => (Math.round(v * 10) / 10).toString();
-    t += tile('habits', 'var(--s2)', '🍺', 'Habits', 'Today', `${f1(hd.alcohol)}<small> drinks · </small>${Math.round(hd.sugar)}<small> g sugar · </small>${f1(hd.junk)}<small> junk</small>`,
+    t += tile('habits', 'var(--s2)', '🍺', 'Cut down', 'Today', `${f1(hd.alcohol)}<small> drinks · </small>${Math.round(hd.sugar)}<small> g sugar · </small>${f1(hd.junk)}<small> junk</small>`,
       hr.length ? `This week: ${f1(hw.alcohol)}/${hg.alc} std drinks · ${hw.afd} alcohol-free days · ${f1(hw.junk)}/${hg.junk} junk · clean days ${hw.clean}/${hw.days}` : 'Track alcohol, sugar and junk food: tap to start', true); }
   // latest workout, wide
   const last = rows.slice().sort((a, b) => String(b.date + (b.time || '')).localeCompare(String(a.date + (a.time || ''))))[0];
@@ -4081,7 +4255,7 @@ function renderHome(){
   const pid = plan()[dow], w = null;
   const doneToday = rows.filter(r => r.date === tStr);
   const doneTxt = doneToday.length ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ Done today: ${doneToday.map(r => esc(r.workout) + ' · ' + Math.round(r.duration_min) + ' min').join(', ')}</div>` : '';
-  $('todayCard').innerHTML = wpTodayHtml(); renderDonoHome();
+  $('todayCard').innerHTML = wpTodayHtml(); renderDonoHome(); renderSleepHome();
   { const td = wpResolve().find(x => x.today); $('todayCard').querySelectorAll('[data-wpgo]').forEach(b => b.onclick = () => wpStart(td.items[+b.dataset.wpgo]));
     if($('wpEditBtn')) $('wpEditBtn').onclick = () => { libTab = 'plan'; showTab('workouts'); };
     $('todayCard').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto)); }
@@ -4101,7 +4275,13 @@ function renderHome(){
     chips += `<div class="day${doneAny ? ' done' : ''}${localDate(d) === tStr ? ' today' : ''}"><b>${DOW[dd].slice(0,1)}</b>${short}</div>`;
   }
   const wpW = wpWarnings(wpDays);
-  const mins = weekRows.reduce((a,r) => a + (+r.duration_min || 0), 0), km = weekRows.reduce((a,r) => a + (+r.distance_km || 0), 0);
+  const trMin = weekRows.reduce((a,r) => a + (+r.duration_min || 0), 0), km = weekRows.reduce((a,r) => a + (+r.distance_km || 0), 0);
+  // cardio = treadmill + skipping (skipping-only sessions, plus finishers' skipping time); strength = the rest of strength sessions
+  const wkL = lfAll().filter(l => l.date >= localDate(ws) && l.date <= localDate(new Date(ws.getTime() + 6 * DAY))), lDur = l => l.end && l.start ? (l.end - l.start) / 60000 : 0;
+  const solo = wkL.filter(lfIsSolo), str = wkL.filter(l => !lfIsSolo(l)), skx = wkL.flatMap(l => (l.ex || []).filter(x => lfKind(x.n) === 'skip')).map(lfSkipTot);
+  const skMin = solo.reduce((a, l) => a + lDur(l), 0) + str.reduce((a, l) => a + (l.ex || []).filter(x => lfKind(x.n) === 'skip').reduce((b, x) => b + lfSkipTot(x).secs / 60, 0), 0);
+  const stMin = str.reduce((a, l) => a + lDur(l), 0) - str.reduce((a, l) => a + (l.ex || []).filter(x => lfKind(x.n) === 'skip').reduce((b, x) => b + lfSkipTot(x).secs / 60, 0), 0);
+  const skips = skx.reduce((a, t) => a + (t.skips || 0), 0), mins = trMin + skMin + Math.max(0, stMin);
   // streak: consecutive weeks with ≥3 sessions (this week counts once it reaches 3)
   let streak = 0, wk = new Date(ws);
   const countIn = (a) => { const A = localDate(a), B = localDate(new Date(a.getTime() + 6*DAY)); return rows.filter(r => r.date >= A && r.date <= B).length; };
@@ -4112,6 +4292,7 @@ function renderHome(){
     <div class="pbar"><div style="width:${Math.min(100, planned ? doneN/planned*100 : 0)}%"></div></div>
     <div class="row" style="justify-content:space-between"><span class="small">Active minutes</span><span class="small"><b>${Math.round(mins)}</b> of ~${Math.round(plannedMin)}</span></div>
     <div class="pbar"><div style="width:${Math.min(100, plannedMin ? mins/plannedMin*100 : 0)}%;background:var(--accent2)"></div></div>
+    <div class="small">❤️ Cardio <b>${Math.round(trMin + skMin)}</b> min (treadmill ${Math.round(trMin)}${skMin ? ` · skipping ${Math.round(skMin)}${skips ? `, ${skips.toLocaleString('en-IN')} skips` : ''}` : ''}) · 💪 Strength ${str.length ? `<b>${str.length}</b> workout${str.length === 1 ? '' : 's'}` : 'none yet'}</div>
     <div class="small">${km.toFixed(1)} km this week${streak ? ` · 🔥 ${streak}-week streak of 3+ sessions` : ''}</div>
     ${wpW.length ? `<div class="wpwarn" style="margin-top:8px">${wpW.slice(0, 3).map(x => `<div>⚠️ ${esc(x)}</div>`).join('')}${wpW.length > 3 ? `<div>…and ${wpW.length - 3} more (Workouts → Plan)</div>` : ''}</div>` : ''}`;
 
@@ -4417,11 +4598,12 @@ function renderSumPrev(){
   const me = (r.date || '') + (r.time || '');
   const prev = sameWorkout(load('pt_history', []).map(normSession), r.workout).filter(x => x.id !== r.id && (x.date + x.time) < me);
   if(!prev.length){ box.style.display = 'none'; return; }
-  const p = prev[0];
+  // compare with the latest earlier session of the same length (±10%), e.g. a 60-min "3 Mins Walk" with the last 60-min one, not this morning's 21-min one
+  const same = prev.filter(x => sameLen(r, x)), p = same[0] || prev[0], like = !!same[0];
   const row = (l, a, b, d) => `<tr><td>${l}</td><td><b>${a}</b></td><td>${b}</td><td>${d}</td></tr>`;
   const v = (x, f) => x === '' || x == null ? '–' : f(x);
   box.style.display = '';
-  box.innerHTML = `<div class="h3">vs last time</div><div class="small">${esc(p.workout)} on ${parseD(p.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})}${p.time ? ' · ' + esc(p.time.slice(0,5)) : ''} · ${prev.length} earlier session${prev.length > 1 ? 's' : ''} with this name (see Reports → Compare)</div>
+  box.innerHTML = `<div class="h3">vs last time</div><div class="small">${esc(p.workout)} on ${parseD(p.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})}${p.time ? ' · ' + esc(p.time.slice(0,5)) : ''}${like ? ` · same length (${Math.round(p.duration_min)} min) · ${same.length} earlier session${same.length === 1 ? '' : 's'} of this length` : `<br><span style="color:var(--warn)">No earlier ${Math.round(r.duration_min)}-min session of this workout yet, so this is the ${Math.round(p.duration_min)}-min one: only pace and heart rate are roughly comparable.</span>`} · all ${prev.length} earlier ${prev.length === 1 ? 'one is' : 'ones are'} in Reports → Compare</div>
     <table class="stbl" style="margin-top:6px"><tr><th></th><th>Now</th><th>Last</th><th></th></tr>
     ${row('Time', v(r.duration_min, mmTxt), v(p.duration_min, mmTxt), chg(r.duration_min, p.duration_min, 1, ' min', null))}
     ${row('Distance', v(r.distance_km, x => x.toFixed(2)), v(p.distance_km, x => x.toFixed(2)), chg(r.distance_km, p.distance_km, 2, '', sameLen(r, p) ? 'up' : null))}
@@ -4800,7 +4982,7 @@ function initVoiceUi(){
 let wakeLock = null;
 async function requestWakeLock(){ try{ if('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); }catch(e){} }
 function releaseWakeLock(){ try{ wakeLock && wakeLock.release(); wakeLock = null; }catch(e){} }
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ if(W.active) keepAwake(true); tick(); syncFromNative(); if(NATIVE && !W.active){ checkWatchWorkouts(); importNutrition(); loadWaterLog(localDate(new Date())); importSteps(); } } else if(W.active) syncNative(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ if(W.active) keepAwake(true); tick(); syncFromNative(); if(NATIVE && !W.active){ checkWatchWorkouts(); importNutrition(); loadWaterLog(localDate(new Date())); importSteps(); loadSleep(); } } else if(W.active) syncNative(); });
 
 // ---------- Demo mode (simulated treadmill, for trying the app) ----------
 const demo = {target:0, running:false, hr:95, dist:0};
@@ -5033,17 +5215,33 @@ function lfIvCues(){   // schedule phone notifications for the remaining phase c
   const end = v.segs[v.segs.length - 1]; items.push({at: now + (end.o + end.d - pos) * 1000, title: '✅ Skipping done', body: 'Open Outdo to save it'});
   items.sort((a, b) => a.at - b.at); TM.call('cues', {items}).catch(() => {});
 }
-// per-round heart rate: average and peak while skipping, and how far HR drops in each rest
-function lfSkipHr(s, samples){
+// per-round heart rate: average and peak while skipping, the same for each rest (and how far HR drops in it), warm-up/cool-down, and time in each zone.
+// Windows come from Outdo's timer. If a Watch workout of the same length started at a different moment (e.g. a Watch custom workout used as the timer),
+// x.hrAlign = 'watch' shifts every window by that gap; the card lets you choose.
+function lfSkipHr(s, samples, watch){
   (s.ex || []).forEach(x => { if(lfKind(x.n) !== 'skip') return; const rs = lfWork(x).filter(t => t.at); if(!rs.length) return;
-    const inW = (a, b) => samples.filter(p => p.t >= a && p.t <= b).map(p => p.v ?? p.bpm ?? p.hr).filter(v => v > 40);
+    const P = x.prog || {}, warm = +P.warm || 0, cool = +P.cool || 0, t0 = rs[0].at - warm * 1000, last = rs[rs.length - 1], endPlan = last.at + last.sec * 1000 + cool * 1000;
+    // Watch workout of about the same length that started at a different time?
+    if(watch && watch.start && watch.end){ const off = watch.start - t0, wd = (watch.end - watch.start) / 1000, pd = (endPlan - t0) / 1000;
+      x.hrOff = Math.abs(off) >= 15000 && Math.abs(off) <= 15 * 60000 && Math.abs(wd - pd) <= Math.max(60, pd * 0.12) ? Math.round(off / 1000) : 0; } else if(watch !== undefined) x.hrOff = 0;
+    const sh = x.hrAlign === 'watch' && x.hrOff ? x.hrOff * 1000 : 0;
+    const pts = samples.map(p => ({t: p.t, v: p.v ?? p.bpm ?? p.hr})).filter(p => p.v > 40).sort((a, b) => a.t - b.t);
+    const inW = (a, b) => pts.filter(p => p.t >= a + sh && p.t <= b + sh).map(p => p.v), av = v => v.length ? Math.round(v.reduce((p, q) => p + q, 0) / v.length) : '';
     rs.forEach((t, k) => { const a = t.at, b = t.at + t.sec * 1000, v = inW(a + 5000, b + 3000);
-      if(v.length){ t.hA = Math.round(v.reduce((p, q) => p + q, 0) / v.length); t.hP = Math.round(Math.max(...v)); }
+      delete t.hA; delete t.hP; delete t.hD; delete t.rA; delete t.rP; delete t.rE;
+      if(v.length){ t.hA = av(v); t.hP = Math.round(Math.max(...v)); }
       const nx = rs[k + 1], restEnd = nx ? nx.at : (t.rest ? b + t.rest * 1000 : 0);
-      if(restEnd){ const e1 = inW(b - 8000, b + 4000), e2 = inW(restEnd - 8000, restEnd); if(e1.length && e2.length) t.hD = Math.round(Math.max(...e1) - Math.min(...e2)); } });
-    const av = rs.filter(t => t.hA), dr = rs.filter(t => t.hD != null), tot = rs.reduce((p, t) => p + (+t.reps || 0), 0) + (+x.total || 0), secs = rs.reduce((p, t) => p + t.sec, 0);
-    x.hr = {avg: av.length ? Math.round(av.reduce((p, t) => p + t.hA, 0) / av.length) : '', peak: av.length ? Math.max(...av.map(t => t.hP)) : '', drop: dr.length ? Math.round(dr.reduce((p, t) => p + t.hD, 0) / dr.length) : '',
-      spm: tot && secs ? Math.round(tot / (secs / 60)) : ''}; });
+      if(restEnd && restEnd - b >= 10000){ const rv = inW(b + 3000, restEnd), e1 = inW(b - 8000, b + 4000), e2 = inW(restEnd - 10000, restEnd);
+        if(rv.length){ t.rA = av(rv); t.rP = Math.round(Math.max(...rv)); }
+        if(e2.length) t.rE = av(e2);
+        if(e1.length && e2.length) t.hD = Math.round(Math.max(...e1) - Math.min(...e2)); } });
+    // time in zones over the whole block (warm-up to end of cool-down); each reading counts until the next one (max 15 s)
+    const z = [0, 0, 0, 0, 0], blk = pts.filter(p => p.t >= t0 + sh - 5000 && p.t <= endPlan + sh + 5000);
+    blk.forEach((p, i) => { const nx = blk[i + 1], dt = nx ? Math.min(15, (nx.t - p.t) / 1000) : 5, zi = zoneOf(p.v); if(zi >= 0) z[zi] += dt; });
+    const wv = warm ? inW(t0, rs[0].at) : [], cv = cool ? inW(last.at + last.sec * 1000 + 3000, endPlan) : [];
+    const avd = rs.filter(t => t.hA), dr = rs.filter(t => t.hD != null), rr = rs.filter(t => t.rA), tot = rs.reduce((p, t) => p + (+t.reps || 0), 0) + (+x.total || 0), secs = rs.reduce((p, t) => p + t.sec, 0);
+    x.hr = {avg: avd.length ? av(avd.map(t => t.hA)) : '', peak: avd.length ? Math.max(...avd.map(t => t.hP)) : '', drop: dr.length ? Math.round(dr.reduce((p, t) => p + t.hD, 0) / dr.length) : '',
+      rest: rr.length ? av(rr.map(t => t.rA)) : '', warm: av(wv), cool: av(cv), z: z.some(v => v) ? z.map(v => Math.round(v)) : null, spm: tot && secs ? Math.round(tot / (secs / 60)) : ''}; });
 }
 
 
@@ -5096,10 +5294,11 @@ async function lfAttachHr(s){
     let a = s.start, b = s.end, kcal = '';
     try{ const r = await TM.call('workouts', {from: s.start - 30 * 60000, to: s.end + 30 * 60000, strength: true});
       const w = (r.workouts || []).filter(w => w.kind === 'strength' || w.kind === 'jumprope').map(w => ({w, ov: Math.min(b, w.end) - Math.max(a, w.start)})).filter(x => x.ov > 0).sort((x, y) => y.ov - x.ov)[0];
-      if(w){ a = w.w.start; b = w.w.end; kcal = w.w.kcal ? Math.round(w.w.kcal) : ''; s.hk = w.w.id; } }catch(e){}
+      if(w){ a = w.w.start; b = w.w.end; kcal = w.w.kcal ? Math.round(w.w.kcal) : ''; s.hk = w.w.id; s.hkW = {start: w.w.start, end: w.w.end}; } }catch(e){}
     const res = await TM.call('heartRate', {from: Math.min(a, s.start) - 60000, to: Math.max(b, s.end) + 60000}), hs = hrStats(res.samples || [], a, b);
-    try{ lfSkipHr(s, res.samples || []); }catch(e){ log('Skipping HR:', errText(e)); }
-    if(hs || kcal){ s.hr = {avg: hs ? hs.avg_hr : '', max: hs ? hs.max_hr : '', z4: hs ? hs.z4plus_min : '', kcal, src: s.hk ? 'watch' : 'health'}; return true; }
+    s.hrBase = Math.min(a, s.start) - 60000; s.hrRaw = (res.samples || []).filter(p => p.t >= s.hrBase && p.t <= Math.max(b, s.end) + 60000).map(p => [Math.round((p.t - s.hrBase) / 1000), Math.round(p.v ?? p.bpm ?? p.hr)]);   // seconds from hrBase; kept so the windows can be re-aligned without asking Health again
+    try{ lfSkipHr(s, res.samples || [], s.hkW || null); }catch(e){ log('Skipping HR:', errText(e)); }
+    if(hs || kcal){ s.hr = {avg: hs ? hs.avg_hr : '', max: hs ? hs.max_hr : '', z4: hs ? hs.z4plus_min : '', z: hs ? [hs.z1_min, hs.z2_min, hs.z3_min, hs.z4plus_min] : null, kcal, src: s.hk ? 'watch' : 'health'}; return true; }
   }catch(e){ log('Strength HR:', errText(e)); }
 }
 async function lfFinish(){
@@ -5127,7 +5326,8 @@ async function lfFinish(){
     if(skT.skips) speak(`${skT.skips} skips in ${Math.round(skT.secs / 60)} minutes${pT && pT.skips ? `, ${skT.skips >= pT.skips ? 'up' : 'down'} ${Math.abs(skT.skips - pT.skips)} on last time` : ''}`); }
   if(lfIsSolo(s) && skLine) showBanner(skLine.trim()); else
   showBanner(skLine + `💪 ${s.name} saved: ${s.ex.length} exercises, ${s.ex.reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0)} working sets${prs.length ? '. 🏆 New best: ' + prs.join('; ') : ''}.`);
-  if(await lfAttachHr(s)){ lfStore(s); renderLift(); }
+  if(lfIsSolo(s) && wasLive){ libTab = 'skipping'; showTab('workouts'); }
+  if(await lfAttachHr(s)){ lfStore(s); renderLift(); if(libTab === 'skipping') try{ lfSkipCard(); }catch(e){} }
 }
 
 // ---------- rendering ----------
@@ -5215,7 +5415,7 @@ function renderLift(){
     top.innerHTML = `<div class="small">NEXT IN ROTATION</div><div class="h3" style="margin:2px 0 8px">${LF_SPLITS[nx].p.map(p => LF_ICON[p]).join('')} ${LF_SPLITS[nx].n}</div>
       <div class="seg" style="margin-bottom:10px">${LF_SPLITS.map((x, i) => `<button class="${i === nx ? 'on' : ''}" data-split="${i}">${x.n}${lastOf(i) ? `<br><span style="font-size:11px;opacity:.7">${sinceTxt(lastOf(i).date)}</span>` : ''}</button>`).join('')}</div>
       <button class="primary" id="lfGo" style="width:100%">Start ${LF_SPLITS[nx].n}</button>
-      <button class="ghost" id="lfSkip" style="width:100%;margin-top:8px">❤️ Skipping only${(() => { const L = lfLast('Skipping'); return L ? ` <span class="small">· last ${fmtShort(L.s.date)}</span>` : ''; })()} ${lfSkipPick ? '▲' : '▼'}</button>
+      <button class="ghost" id="lfSkip" style="width:100%;margin-top:8px">❤️ Skipping is cardio now: Workouts → Skipping ›</button>
       ${lfSkipPick ? (() => { const sg = lfSuggest('Skipping'), pr = lfProgFor('Skipping', sg, true), tot = p => (+p.warm || 0) + p.rounds * p.work + (p.rounds - 1) * p.rest + (+p.cool || 0);
         const item = (id, name, p, sub) => `<div class="drv"><div style="min-width:0"><b style="text-decoration:none">${esc(name)}</b><div class="small">${lfProgDesc(p)}${sub ? '<br>' + sub : ''}</div></div><button class="primary lfsm" data-skpick="${id}">▶ Start</button></div>`;
         return `<div style="margin-top:6px">${sg ? item('auto', 'Next progression (from your last session)', pr, esc(sg.text)) : ''}${lfSkipWorkouts().map(p => item(p.id, p.name, p, p.note ? esc(p.note) : '')).join('')}
@@ -5224,6 +5424,8 @@ function renderLift(){
     top.dataset.sel = nx;
     $('lfWork').innerHTML = ''; $('lfWork').style.display = 'none';
   }
+  { const solo = LF && LF.s && lfIsSolo(LF.s); if($('liftTitle')) $('liftTitle').textContent = solo ? '❤️ Skipping' : 'Strength';
+    ['lfWeek', 'lfProg', 'lfHist'].forEach(id => { const el = $(id); if(el) el.style.display = solo ? 'none' : ''; }); }
   // this week: sets per muscle (10–20 working sets/week is the usual growth range)
   const wk = lfWeekStats(ws, we), since = lfSince(), mus = LF_GROUPS.filter(g => g !== 'Cardio');
   const days = [...Array(7)].map((_, i) => localDate(new Date(wsD.getTime() + i * DAY)));
@@ -5243,13 +5445,13 @@ function renderLift(){
         ${lfProgOpen === n && ps.length > 1 ? `<div>${lineChart([{name: n, color: 'var(--s2)', pts: ps.map(p => ({x: p.t, y: +p.v.toFixed(1), tip: `<b>${fmtShort(p.d)}</b><br>${lfSetTxt({...p.top, n: 1}, n)} → ${p.v.toFixed(1)} kg`}))}], ps[0].t, ps[ps.length - 1].t, 'kg')}</div>` : ''}`; }).join('')
       + (names.length > 8 ? `<button class="ghost" id="lfProgMore" style="width:100%;margin-top:6px">${lfProgAll ? 'Show fewer' : `Show all ${names.length}`}</button>` : '') : '<div class="note">Your exercises appear here after the first workout.</div>');
   // history
-  const hist = lfAll();
+  const hist = lfAll().filter(s => !lfIsSolo(s));
   $('lfHist').innerHTML = `<div class="h3">History</div>` + (hist.length ? hist.slice(0, lfHistN).map(s => { const sets = (s.ex || []).reduce((a, x) => a + lfWork(x).reduce((b, t) => b + (t.n || 1), 0), 0), dur = s.end && s.start ? Math.round((s.end - s.start) / 60000) : null;
       return `<div class="drv" data-edit="${s.id}" style="cursor:pointer"><div><b style="text-decoration:none">${esc(s.name || 'Workout')}</b><div class="small">${fmtShort(s.date)}${dur ? ' · ' + dur + ' min' : ''}${(() => { const k = (s.ex || []).find(x => lfKind(x.n) === 'skip'); if(!k) return ''; const T = lfSkipTot(k); return T.skips ? ` · ❤️ ${T.skips.toLocaleString('en-IN')} skips in ${lfMs(T.secs)}` : ` · ❤️ ${T.rounds} rounds`; })()} · ${(s.ex || []).length} exercises · ${sets} sets${s.hr && s.hr.avg ? ` · HR ${s.hr.avg}/${s.hr.max || '–'}` : ''}${s.hr && s.hr.kcal ? ` · ${s.hr.kcal} kcal` : ''}</div>
-        <div class="small">${[...new Set((s.ex || []).map(x => x.p))].map(p => LF_ICON[p] || '').join(' ')} ${(s.ex || []).slice(0, 4).map(x => esc(x.n)).join(', ')}${(s.ex || []).length > 4 ? '…' : ''}</div></div><span class="small">Edit / delete ›</span></div>`; }).join('')
+        <div class="small">${[...new Set((s.ex || []).map(x => x.p))].map(p => LF_ICON[p] || '').join(' ')} ${(s.ex || []).slice(0, 4).map(x => esc(x.n)).join(', ')}${(s.ex || []).length > 4 ? '…' : ''}</div></div><span class="small" style="white-space:nowrap"><button class="ghost lfsm" data-hcopy="${s.id}" aria-label="Copy for Claude">📋</button> Edit ›</span></div>`; }).join('')
       + (hist.length > lfHistN ? `<button class="ghost" id="lfHistMore" style="width:100%;margin-top:6px">Show more</button>` : '') : '<div class="note">No strength workouts yet.</div>');
-  try{ lfSkipCard(); }catch(e){ log('Skipping card', errText(e)); }
   lfBind(); lfTick();
+  $('lfHist').querySelectorAll('[data-hcopy]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const s = lfAll().find(o => o.id === b.dataset.hcopy); if(s) copyForClaude(lfSessionText(s)); });
 }
 
 // Skipping progress: compare sessions with the same plan (rounds × skip / rest) and the same context (on its own vs after strength)
@@ -5265,6 +5467,12 @@ function lfSkipSessions(){
     out.push({s, x, rs, key, date: s.date, t: s.start || parseD(s.date).getTime(), hr: x.hr || {}, tot}); }));
   return out;
 }
+const lfDropTxt = v => v == null || v === '' ? '–' : v >= 0 ? '−' + v : '+' + (-v);          // HR fell by v (shown −v) or rose (shown +v)
+function lfSkipRealign(sid, xi, mode){ const s = lfAll().find(o => o.id === sid); if(!s || !s.hrRaw) return; const x = s.ex[xi]; if(!x) return; x.hrAlign = mode;
+  lfSkipHr(s, s.hrRaw.map(([d, v]) => ({t: s.hrBase + d * 1000, v})), s.hkW || null); lfStore(s); lfSkipCard(); }
+function lfZoneBar(z){ if(!z) return ''; const tot = z.reduce((a, b) => a + b, 0); if(!tot) return '';
+  return `<div class="small" style="margin-top:10px;font-weight:600">TIME IN ZONES (warm-up to cool-down)</div><div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:4px">${z.map((v, i) => v ? `<div style="width:${v / tot * 100}%;background:${ZONES[i].color}"></div>` : '').join('')}</div>
+    <div class="small" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">${z.map((v, i) => `<span><b style="color:${ZONES[i].color}">●</b> ${ZONES[i].name} ${lfMs(Math.round(v))}</span>`).join('')}</div>`; }
 function lfSkipCard(){
   const c = $('lfSkipC'); if(!c) return; const all = lfSkipSessions(); if(!all.length){ c.style.display = 'none'; return; }
   c.style.display = '';
@@ -5275,10 +5483,11 @@ function lfSkipCard(){
   const kp = (l, v, u, dd) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v === '' || v == null ? '–' : v}<small style="font-size:12px;font-weight:600"> ${u}</small>${dd || ''}</div></div>`;
   const bars = cur.rs.filter(t => t.hA).length ? (() => { const rs = cur.rs, mx = Math.max(...rs.map(t => t.hP || t.hA || 0), 170), mn = Math.min(...rs.map(t => t.hA || 200), 120) - 10, W = 320, Hh = 120, bw = W / rs.length;
       return `<svg class="chart" viewBox="0 0 ${W} ${Hh + 30}">${rs.map((t, k) => { const h = t.hA ? (t.hA - mn) / (mx - mn) * Hh : 0, x0 = k * bw + 3;
-        return `<rect x="${x0}" y="${Hh - h + 4}" width="${bw - 6}" height="${h}" rx="3" style="fill:var(--s5)"/><text x="${x0 + (bw - 6) / 2}" y="${Hh - h}" text-anchor="middle">${t.hA || ''}</text>
-          <text x="${x0 + (bw - 6) / 2}" y="${Hh + 18}" text-anchor="middle">R${k + 1}</text>${t.hD != null ? `<text x="${x0 + (bw - 6) / 2}" y="${Hh + 29}" text-anchor="middle" style="fill:var(--s1)">↓${t.hD}</text>` : ''}`; }).join('')}</svg>
-        <div class="small">Bars: average HR in each round. Blue ↓: how many bpm HR fell during the rest after it.</div>`; })() : '';
-  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">❤️ Skipping</div><span class="small">${all.length} session${all.length === 1 ? '' : 's'}</span></div>
+        const hr = t.rA ? (t.rA - mn) / (mx - mn) * Hh : 0, half = (bw - 6) / 2;
+        return `<rect x="${x0}" y="${Hh - h + 4}" width="${half + 2}" height="${h}" rx="3" style="fill:var(--s5)"/>${hr ? `<rect x="${x0 + half + 3}" y="${Hh - hr + 4}" width="${half - 3}" height="${hr}" rx="3" style="fill:var(--s1);opacity:.75"/>` : ''}<text x="${x0 + (bw - 6) / 2}" y="${Hh - Math.max(h, hr)}" text-anchor="middle">${t.hA || ''}</text>
+          <text x="${x0 + (bw - 6) / 2}" y="${Hh + 18}" text-anchor="middle">R${k + 1}</text>${t.hD != null ? `<text x="${x0 + (bw - 6) / 2}" y="${Hh + 29}" text-anchor="middle" style="fill:var(--s1)">${t.hD >= 0 ? '↓' + t.hD : '↑' + (-t.hD)}</text>` : ''}`; }).join('')}</svg>
+        <div class="small">Pink: average HR while skipping. Blue: average HR in the rest after it. ↓ how far HR fell during that rest (↑ = it was still rising).</div>`; })() : '';
+  c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="h3">❤️ Skipping</div><span class="small">${all.length} session${all.length === 1 ? '' : 's'} · <a href="#" id="lfSkipCopy">📋 Copy for Claude</a></span></div>
     ${keys.length > 1 ? `<select id="lfSkipKey" style="margin:8px 0">${keys.map(k => `<option ${k === key ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>` : `<div class="small" style="margin:4px 0 8px">${esc(key)}</div>`}
     <div class="small" style="margin-bottom:6px">Latest: ${fmtShort(cur.date)}${prev ? ` · compared with ${fmtShort(prev.date)}` : ''}</div>
     ${(() => { const T = lfSkipTot(cur.x), PT = prev ? lfSkipTot(prev.x) : (same.length > 1 ? lfSkipTot(same[same.length - 2].x) : null), F = first && first !== cur ? lfSkipTot(first.x) : (same.length > 1 && same[0] !== cur ? lfSkipTot(same[0].x) : null), F0 = same[0];
@@ -5286,22 +5495,30 @@ function lfSkipCard(){
         <div><div class="small">SKIPPING TIME</div><div class="v">${lfMs(T.secs)}</div></div><div><div class="small">PER MINUTE</div><div class="v">${T.spm || '–'}${PT && PT.spm && T.spm ? d(T.spm, PT.spm, false) : ''}</div></div></div>
         ${F && F.skips && T.skips && F0 !== cur ? `<div class="small" style="margin-bottom:6px">First time on this plan (${fmtShort(F0.date)}): ${F.skips.toLocaleString('en-IN')} skips (${F.spm}/min) → now <b>${T.skips.toLocaleString('en-IN')}</b> (${T.spm}/min), ${T.skips >= F.skips ? '+' : '−'}${Math.abs(T.skips - F.skips).toLocaleString('en-IN')}.</div>` : ''}`; })()}
     <div class="kpis">${kp('Avg HR in rounds', H.avg, 'bpm', P && d(H.avg, P.avg, true))}${kp('Peak HR', H.peak, 'bpm', P && d(H.peak, P.peak, true))}
-      ${kp('HR drop in rests', H.drop === '' || H.drop == null ? '' : '−' + H.drop, 'bpm', P && d(H.drop, P.drop, false))}${(() => { const br = cur.rs.map((t, k) => ({k, n: +t.reps || 0})).sort((a, b) => b.n - a.n)[0]; return kp('Best round', br && br.n ? br.n : '', br && br.n ? `skips (R${br.k + 1})` : ''); })()}</div>
+      ${kp('Avg HR in rests', H.rest, 'bpm', P && d(H.rest, P.rest, true))}${kp('HR drop in rests', H.drop === '' || H.drop == null ? '' : lfDropTxt(H.drop), 'bpm', P && d(H.drop, P.drop, false))}${(() => { const br = cur.rs.map((t, k) => ({k, n: +t.reps || 0})).sort((a, b) => b.n - a.n)[0]; return kp('Best round', br && br.n ? br.n : '', br && br.n ? `skips (R${br.k + 1})` : ''); })()}</div>
     ${first && first !== cur && cur.hr.avg ? `<div class="note" style="margin-top:8px">Since ${fmtShort(first.date)} on this plan: round HR ${first.hr.avg} → <b>${cur.hr.avg}</b> bpm${first.hr.drop !== '' && cur.hr.drop !== '' ? ` · rest drop ${first.hr.drop} → <b>${cur.hr.drop}</b> bpm` : ''}. ${cur.hr.avg < first.hr.avg - 2 ? 'Same work at a lower heart rate: your fitness is improving.' : cur.hr.avg > first.hr.avg + 2 ? 'Higher than at the start: check sleep, heat, or whether it came after a hard session.' : 'Holding steady.'}</div>` : ''}
-    ${!H.avg ? `<div class="note" style="margin-top:8px">No heart rate for this session yet. Start a <b>Jump Rope</b> workout on the Watch next time; Outdo reads it when you finish.${NATIVE ? ` <button class="ghost lfsm" id="lfSkipHrBtn">↻ Read heart rate now</button>` : ''}</div>` : ''}
-    ${bars}
+    ${!H.avg ? `<div class="note" style="margin-top:8px">No heart rate for this session yet. Start a <b>Jump Rope</b> workout on the Watch next time; Outdo reads it when you finish.${NATIVE ? ` <button class="ghost lfsm" id="lfSkipHrBtn">↻ Read heart rate now</button>` : ''}</div>`
+      : `<div class="small" style="margin-top:6px">${[H.warm ? `Warm-up ${H.warm} bpm` : '', H.cool ? `Cool-down ${H.cool} bpm` : '', NATIVE ? `<a href="#" id="lfSkipHrBtn">↻ Re-read heart rate</a>` : ''].filter(Boolean).join(' · ')}</div>`}
+    ${cur.x.hrOff ? `<div class="note" style="margin-top:8px">⏱ Your Watch workout started <b>${Math.abs(cur.x.hrOff)} s ${cur.x.hrOff > 0 ? 'after' : 'before'}</b> Outdo's timer, so the round windows differ by that much. Which timer did you skip to?
+        <div class="seg" style="margin-top:6px"><button data-lfal="outdo" class="${cur.x.hrAlign !== 'watch' ? 'on' : ''}">Outdo timer</button><button data-lfal="watch" class="${cur.x.hrAlign === 'watch' ? 'on' : ''}">Watch workout</button></div>
+        <div class="small" style="margin-top:4px">Next time, run only one timer: Outdo's (with a plain Jump Rope workout on the Watch) or the Watch's custom workout.</div></div>` : ''}
+    ${bars}${lfZoneBar(H.z)}
     ${(() => { const rs = cur.rs, pr = prev ? prev.rs : (same.length > 1 ? same[same.length - 2].rs : null); if(!rs.some(t => t.reps || t.hA)) return '';
         const dd = (a, b, inv) => a === '' || a == null || b === '' || b == null || !b ? '' : (() => { const x = a - b; if(!x) return ''; const good = inv ? x < 0 : x > 0; return `<span style="color:var(${good ? '--good' : '--bad'});font-size:10.5px"> ${x > 0 ? '+' : '−'}${Math.abs(x)}</span>`; })();
-        return `<table style="margin-top:10px"><tr><th>Round</th><th>Time</th><th>Skips</th><th>/min</th><th>Avg HR</th><th>Peak</th><th>Rest ↓</th></tr>${rs.map((t, k) => { const q = pr && pr[k], spm = t.reps && t.sec ? Math.round(t.reps / (t.sec / 60)) : '', qs = q && q.reps && q.sec ? Math.round(q.reps / (q.sec / 60)) : '';
-          return `<tr><td>R${k + 1}</td><td>${lfMs(t.sec)}</td><td><b>${t.reps || '–'}</b>${dd(+t.reps || '', q ? +q.reps || '' : '')}</td><td>${spm || '–'}${dd(spm, qs)}</td><td>${t.hA || '–'}${dd(t.hA, q && q.hA, true)}</td><td>${t.hP || '–'}</td><td>${t.hD != null ? '−' + t.hD : '–'}${dd(t.hD, q && q.hD)}</td></tr>`; }).join('')}</table>
+        return `<table style="margin-top:10px"><tr><th>Round</th><th>Time</th><th>Skips</th><th>/min</th><th>Avg HR</th><th>Peak</th><th>Rest HR</th><th>Rest ↓</th></tr>${rs.map((t, k) => { const q = pr && pr[k], spm = t.reps && t.sec ? Math.round(t.reps / (t.sec / 60)) : '', qs = q && q.reps && q.sec ? Math.round(q.reps / (q.sec / 60)) : '';
+          return `<tr><td>R${k + 1}</td><td>${lfMs(t.sec)}</td><td><b>${t.reps || '–'}</b>${dd(+t.reps || '', q ? +q.reps || '' : '')}</td><td>${spm || '–'}${dd(spm, qs)}</td><td>${t.hA || '–'}${dd(t.hA, q && q.hA, true)}</td><td>${t.hP || '–'}</td><td>${t.rA || '–'}${t.rE ? `<span class="small"> → ${t.rE}</span>` : ''}</td><td>${lfDropTxt(t.hD)}${dd(t.hD, q && q.hD)}</td></tr>`; }).join('')}</table>
+          <div class="small">Rest HR: average during the rest → at its end.</div>
           <div class="small">${pr ? `Small numbers: change vs the same round on ${fmtShort((prev || same[same.length - 2]).date)} (green = better: more skips, lower HR, bigger drop in rest).` : 'Next time on this plan, each round is compared with today.'}${rs.some(t => t.reps && t.hA) ? ' Watch for rounds where skips fall but HR keeps rising: that’s where fatigue starts.' : ''}</div>`; })()}
     ${withHr.length >= 2 ? lineChart([{name: 'Avg HR in rounds', color: 'var(--s5)', pts: withHr.map(o => ({x: o.t, y: o.hr.avg, tip: `<b>${fmtShort(o.date)}</b><br>Round HR ${o.hr.avg} · peak ${o.hr.peak}${o.hr.drop !== '' ? ` · rest drop ${o.hr.drop}` : ''}`}))}], withHr[0].t, withHr[withHr.length - 1].t, 'bpm') + '<div class="small">Average round HR over time on this plan (lower is fitter).</div>' : ''}
     ${same.length > 1 ? `<div class="small" style="margin-top:10px;font-weight:600">ALL SESSIONS ON THIS PLAN</div><table><tr><th>Date</th><th>Skips</th><th>Time</th><th>/min</th><th>Avg HR</th><th>Rest ↓</th></tr>${same.slice().reverse().map(o => { const T = lfSkipTot(o.x);
-        return `<tr ${o === cur ? 'style="font-weight:700"' : ''}><td>${fmtShort(o.date)}</td><td>${T.skips ? T.skips.toLocaleString('en-IN') : '–'}</td><td>${lfMs(T.secs)}</td><td>${T.spm || '–'}</td><td>${o.hr.avg || '–'}</td><td>${o.hr.drop !== '' && o.hr.drop != null ? '−' + o.hr.drop : '–'}</td></tr>`; }).join('')}</table>
+        return `<tr ${o === cur ? 'style="font-weight:700"' : ''}><td>${fmtShort(o.date)}</td><td>${T.skips ? T.skips.toLocaleString('en-IN') : '–'}</td><td>${lfMs(T.secs)}</td><td>${T.spm || '–'}</td><td>${o.hr.avg || '–'}</td><td>${lfDropTxt(o.hr.drop)}</td></tr>`; }).join('')}</table>
       ${same.filter(o => lfSkipTot(o.x).skips).length >= 2 ? lineChart([{name: 'Total skips', color: 'var(--s2)', pts: same.filter(o => lfSkipTot(o.x).skips).map(o => { const T = lfSkipTot(o.x); return {x: o.t, y: T.skips, tip: `<b>${fmtShort(o.date)}</b><br>${T.skips} skips in ${lfMs(T.secs)} (${T.spm}/min)`}; })}], same[0].t, same[same.length - 1].t, '') + '<div class="small">Total skips per session on this plan (higher is better).</div>' : ''}` : ''}
     <div class="note">Fair comparisons: same plan, same context. Wrist HR while skipping is noisier than on the treadmill, so read the trend over weeks rather than one session.</div>`;
-  if($('lfSkipKey')) $('lfSkipKey').onchange = e => { lfSkipSel = e.target.value; lfSkipCard(); bindTips('#tab-lift'); };
-  if($('lfSkipHrBtn')) $('lfSkipHrBtn').onclick = async () => { const s = lfAll().find(o => o.id === cur.s.id); if(s && await lfAttachHr(s)){ lfStore(s); renderLift(); } else showBanner('No heart-rate samples found in Apple Health for that session.'); };
+  if($('lfSkipKey')) $('lfSkipKey').onchange = e => { lfSkipSel = e.target.value; lfSkipCard(); bindTips('#tab-workouts'); };
+  if($('lfSkipCopy')) $('lfSkipCopy').onclick = ev => { ev.preventDefault(); const s = lfAll().find(o => o.id === cur.s.id); if(s) copyForClaude(lfSessionText(s)); };
+  c.querySelectorAll('[data-lfal]').forEach(b => b.onclick = () => { const s = lfAll().find(o => o.id === cur.s.id); if(!s) return; const xi = cur.s.ex.indexOf(cur.x); if(xi < 0 || !s.ex[xi]) return;
+    if(!s.hrRaw) return showBanner('Tap "Re-read heart rate" first.'); lfSkipRealign(s.id, xi, b.dataset.lfal); });
+  if($('lfSkipHrBtn')) $('lfSkipHrBtn').onclick = async (ev) => { if(ev && ev.preventDefault) ev.preventDefault(); const s = lfAll().find(o => o.id === cur.s.id); if(s && await lfAttachHr(s)){ lfStore(s); lfSkipCard(); } else showBanner('No heart-rate samples found in Apple Health for that session.'); };
 }
 // ---------- Workouts tab: Strength exercise library + custom Skipping workouts ----------
 const LF_KIND_NAME = {w: 'Weights', bw: 'Bodyweight', t: 'Timed hold', skip: 'Skipping (time + count)'};
@@ -5317,8 +5534,32 @@ function renderLibrary(){
   $('wkEditor').style.display = libTab === 'treadmill' && ED ? 'block' : 'none';
   $('libStrength').style.display = libTab === 'strength' ? '' : 'none';
   $('libSkip').style.display = libTab === 'skipping' ? '' : 'none';
+  if(libTab === 'skipping'){ try{ lfSkipCard(); }catch(e){ log('Skipping card', errText(e)); } } else $('lfSkipC').style.display = 'none';
   $('libPlan').style.display = libTab === 'plan' ? '' : 'none'; if(libTab === 'plan') renderWeekPlanner($('libPlan'));
   if(libTab === 'strength') renderExLib(); if(libTab === 'skipping') renderSkipLib();
+}
+// ---- text summary of a strength / skipping session to paste into a chat with Claude ----
+function lfSessionText(s){
+  const hm = t => t ? new Date(t).toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', hour12: false}) : '', dur = s.end && s.start ? Math.round((s.end - s.start) / 60000) : '';
+  const L = [`Outdo · ${s.name || 'Workout'} · ${s.date}${s.start ? ' ' + hm(s.start) + '–' + hm(s.end) : ''}${dur ? ` (${dur} min)` : ''}`];
+  if(s.hr && (s.hr.avg || s.hr.kcal)) L.push(`Session heart rate: avg ${s.hr.avg || '–'}, max ${s.hr.max || '–'}${s.hr.z4 !== '' && s.hr.z4 != null ? `, Zone 4+ ${s.hr.z4} min` : ''}${s.hr.kcal ? `, ${s.hr.kcal} kcal` : ''} (${s.hr.src === 'watch' ? 'Watch workout' : 'Apple Health'})`);
+  L.push(`HR zones used: Z1 ≤${ZONES[0].max}, Z2 ${ZONES[0].max + 1}–${ZONES[1].max}, Z3 ${ZONES[1].max + 1}–${ZONES[2].max}, Z4 ${ZONES[2].max + 1}–${ZONES[3].max}, Z5 ${ZONES[3].max + 1}+`);
+  (s.ex || []).forEach(x => { const k = lfKind(x.n);
+    if(k === 'skip'){ const p = x.prog || {}, rs = lfWork(x), T = lfSkipTot(x), H = x.hr || {};
+      L.push('', `SKIPPING · ${lfProgDesc ? lfProgDesc(p) : ''}`.trim());
+      L.push(`Total: ${T.skips || '–'} skips in ${lfMs(T.secs)} of skipping${T.spm ? ` (${T.spm}/min)` : ''} · warm-up ${lfMs(+p.warm || 0)}, cool-down ${lfMs(+p.cool || 0)}`);
+      if(H.avg) L.push(`HR: rounds avg ${H.avg}, peak ${H.peak}${H.rest ? `, rests avg ${H.rest}` : ''}${H.drop !== '' && H.drop != null ? `, avg drop in rests ${lfDropTxt(H.drop)} bpm` : ''}${H.warm ? `, warm-up ${H.warm}` : ''}${H.cool ? `, cool-down ${H.cool}` : ''}`);
+      if(H.z) L.push('Time in zones: ' + H.z.map((v, i) => `${ZONES[i].name} ${lfMs(v)}`).join(', '));
+      if(x.hrOff) L.push(`Note: the Watch workout started ${Math.abs(x.hrOff)} s ${x.hrOff > 0 ? 'after' : 'before'} Outdo's timer; round windows follow the ${x.hrAlign === 'watch' ? 'Watch workout' : 'Outdo timer'}.`);
+      L.push('Round | skip time | skips | /min | avg HR | peak | rest avg → end | rest drop');
+      rs.forEach((t, i) => L.push(`R${i + 1} | ${lfMs(t.sec)} | ${t.reps || '–'} | ${t.reps && t.sec ? Math.round(t.reps / (t.sec / 60)) : '–'} | ${t.hA || '–'} | ${t.hP || '–'} | ${t.rA ? t.rA + (t.rE ? ' → ' + t.rE : '') : '–'} | ${lfDropTxt(t.hD)}`));
+      const same = lfSkipSessions(), me = same.find(o => o.s.id === s.id && o.x === x) || same.find(o => o.s.id === s.id), prev = me ? same.filter(o => o.key === me.key && o.t < me.t).pop() : null;
+      if(prev){ const PT = lfSkipTot(prev.x); L.push(`Previous same plan (${prev.date}): ${PT.skips || '–'} skips${PT.spm ? ` (${PT.spm}/min)` : ''}, rounds avg HR ${prev.hr.avg || '–'}, rest drop ${lfDropTxt(prev.hr.drop)}`); } }
+    else { const sets = lfWork(x); if(!sets.length) return;
+      L.push('', `${x.n}${x.note ? ` (${x.note})` : ''}: ` + sets.map(t => k === 't' ? `${t.sec || '–'} s` : k === 'bw' ? `${t.reps || (t.l != null ? `L${t.l}/R${t.r}` : '–')}${t.kg ? ` +${t.kg} kg` : ''}` : `${t.kg || 0} kg × ${t.reps || (t.l != null ? `L${t.l}/R${t.r}` : '–')}`).join(', ')); } });
+  if(s.notes) L.push('', 'Notes: ' + s.notes);
+  L.push('', 'Profile: male, 37, 5′11″, ~75 kg; gallbladder removed; goals fat loss, muscle, VO2 max. Please review this session.');
+  return L.join('\n');
 }
 function lfRecentHtml(filter, title){
   const list = lfAll().filter(filter);
@@ -5326,10 +5567,11 @@ function lfRecentHtml(filter, title){
   return `<div class="card"><div class="h3">${title}</div>${list.slice(0, 5).map(s => { const dur = s.end && s.start ? Math.round((s.end - s.start) / 60000) : null, k = (s.ex || []).find(x => lfKind(x.n) === 'skip'), T = k ? lfSkipTot(k) : null;
       const sets = (s.ex || []).reduce((a, x) => a + (lfKind(x.n) === 'skip' ? 0 : lfWork(x).reduce((b, t) => b + (t.n || 1), 0)), 0);
       return `<div class="drv"><div style="min-width:0"><b style="text-decoration:none">${esc(s.name || 'Workout')}</b><div class="small">${fmtShort(s.date)}${dur ? ' · ' + dur + ' min' : ''}${sets ? ` · ${sets} sets` : ''}${T ? (T.skips ? ` · ❤️ ${T.skips.toLocaleString('en-IN')} skips in ${lfMs(T.secs)}` : ` · ❤️ ${T.rounds} rounds`) : ''}${s.hr && s.hr.avg ? ` · HR ${s.hr.avg}` : ''}</div></div>
-        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ghost lfsm" data-recedit="${s.id}">Edit</button><button class="ghost lfsm" data-recdel="${s.id}" style="color:var(--bad)">Delete</button></div></div>`; }).join('')}
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ghost lfsm" data-reccopy="${s.id}" aria-label="Copy for Claude">📋</button><button class="ghost lfsm" data-recedit="${s.id}">Edit</button><button class="ghost lfsm" data-recdel="${s.id}" style="color:var(--bad)">Delete</button></div></div>`; }).join('')}
     ${list.length > 5 ? `<button class="ghost lfsm" data-recall="1" style="width:100%;margin-top:8px">See all ${list.length} in Strength › History</button>` : ''}</div>`;
 }
 function lfRecentBind(root, redraw){
+  root.querySelectorAll('[data-reccopy]').forEach(b => b.onclick = () => { const s = lfAll().find(o => o.id === b.dataset.reccopy); if(s) copyForClaude(lfSessionText(s)); });
   root.querySelectorAll('[data-recedit]').forEach(b => b.onclick = () => { if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first.'); showTab('lift'); lfEdit(b.dataset.recedit); });
   root.querySelectorAll('[data-recdel]').forEach(b => b.onclick = () => { const s = lfAll().find(x => x.id === b.dataset.recdel); if(s && confirm(`Delete ${s.name} on ${fmtShort(s.date)}? This can't be undone.`)){ lfDelete(s.id); redraw(); showBanner('Workout deleted.'); } });
   root.querySelectorAll('[data-recall]').forEach(b => b.onclick = () => { showTab('lift'); setTimeout(() => { const h = $('lfHist'); if(h) h.scrollIntoView({behavior: 'smooth'}); }, 50); });
@@ -5376,14 +5618,16 @@ function renderSkipLib(){
       ${lfProgEditor(ed, 'w')}
       <div class="row" style="gap:6px;margin-top:10px"><button class="primary" id="skwSave" style="flex:2">Save</button><button class="ghost" id="skwCancel" style="flex:1">Cancel</button>${ed.id && !ed.preset ? `<button class="ghost" id="skwDel" style="color:var(--bad)">Delete</button>` : ''}</div></div>`
     : `<button class="primary" id="skwNew" style="width:100%;margin:10px 0">＋ New skipping workout</button>`)
-    + `<div class="card"><div class="h3">Skipping workouts</div>${list.map(p => `<div class="drv"><div style="min-width:0"><b>${esc(p.name)}</b>${p.preset ? ' <span class="pill" style="font-size:10.5px;padding:2px 7px">Built-in</span>' : ''}
+    + `<div class="card"><div class="h3">Skipping workouts</div>${(() => { const sg = lfSuggest('Skipping'); if(!sg) return ''; const pr = lfProgFor('Skipping', sg, true);
+        return `<div class="drv"><div style="min-width:0"><b>Next progression</b> <span class="pill" style="font-size:10.5px;padding:2px 7px">from your last session</span><div class="small">${lfProgDesc(pr)}<br>${esc(sg.text)}</div></div><button class="primary lfsm" data-skwauto="1">▶ Start</button></div>`; })()}${list.map(p => `<div class="drv"><div style="min-width:0"><b>${esc(p.name)}</b>${p.preset ? ' <span class="pill" style="font-size:10.5px;padding:2px 7px">Built-in</span>' : ''}
         <div class="small">${lfProgDesc(p)}${p.note ? ' · ' + esc(p.note) : ''}</div></div>
         <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ghost lfsm" data-skwe="${p.id}">${p.preset ? 'Copy' : 'Edit'}</button><button class="primary lfsm" data-skwgo="${p.id}">▶ Start</button></div></div>`).join('')}
-      <div class="note">Start opens the timer in Strength. Your progression suggestions still appear there and you can tweak the plan before pressing start. Add Skipping to any strength workout from its exercise list (Cardio).</div></div>${lfRecentHtml(s => (s.ex || []).some(x => lfKind(x.n) === 'skip'), '❤️ Your skipping sessions')}`;
+      <div class="note">▶ Start opens the skipping timer; you can still tweak rounds before pressing start. To finish a strength workout with skipping, add Skipping from that workout's exercise list (Cardio) or set it as a finisher in Strength → Settings. Finishers are compared separately ("after strength").</div></div>${lfRecentHtml(s => (s.ex || []).some(x => lfKind(x.n) === 'skip'), '❤️ Your skipping sessions')}`;
   const T = $('libSkip'), on = (sel, fn) => T.querySelectorAll(sel).forEach(b => b.onclick = fn.bind(null, b));
   if($('skwNew')) $('skwNew').onclick = () => { skwEdit = {name: '', warm: 300, rounds: 8, work: 30, rest: 30, cool: 0}; renderSkipLib(); };
   on('[data-skwe]', b => { const p = list.find(x => x.id === b.dataset.skwe); skwEdit = p.preset ? {...p, id: null, preset: false, name: p.name + ' (mine)'} : {...p}; renderSkipLib(); window.scrollTo({top: 0}); });
-  on('[data-skwgo]', b => { const p = list.find(x => x.id === b.dataset.skwgo); if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first (Strength section).');
+  on('[data-skwauto]', () => { if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first.'); lfStart(-2); showTab('lift'); });
+  on('[data-skwgo]', b => { const p = list.find(x => x.id === b.dataset.skwgo); if(LF && LF.mode === 'live') return showBanner('Finish the workout in progress first.');
     lfStart(-2, {prog: JSON.parse(JSON.stringify({warm: +p.warm || 0, rounds: p.rounds, work: p.work, rest: p.rest, cool: +p.cool || 0, ...(p.custom ? {custom: p.custom} : {})})), name: p.name}); showTab('lift'); });
   lfPeBind(T, renderSkipLib); lfRecentBind(T, renderSkipLib);
   if($('skwCancel')) $('skwCancel').onclick = () => { skwEdit = null; renderSkipLib(); };
@@ -5628,7 +5872,7 @@ function lfBind(){
   on('[data-split]', b => { const i = +b.dataset.split; $('lfTop').dataset.sel = i; T.querySelectorAll('[data-split]').forEach(x => x.classList.toggle('on', x === b)); $('lfGo').textContent = 'Start ' + LF_SPLITS[i].n; });
   if($('lfGo')) $('lfGo').onclick = () => lfStart(+$('lfTop').dataset.sel);
   if($('lfPast')) $('lfPast').onclick = () => lfEdit(null);
-  if($('lfSkip')) $('lfSkip').onclick = () => { lfSkipPick = !lfSkipPick; renderLift(); };
+  if($('lfSkip')) $('lfSkip').onclick = () => { lfSkipPick = false; libTab = 'skipping'; showTab('workouts'); };
   on('[data-skpick]', b => { lfSkipPick = false; const id = b.dataset.skpick; if(id === 'auto') return lfStart(-2);
     const p = lfSkipWorkouts().find(x => x.id === id); if(p) lfStart(-2, {prog: JSON.parse(JSON.stringify({warm: +p.warm || 0, rounds: p.rounds, work: p.work, rest: p.rest, cool: +p.cool || 0, ...(p.custom ? {custom: p.custom} : {})})), name: p.name}); });
   if($('lfSkipNew')) $('lfSkipNew').onclick = () => { lfSkipPick = false; libTab = 'skipping'; skwEdit = {name: '', warm: 300, rounds: 8, work: 30, rest: 30, cool: 0}; showTab('workouts'); };
@@ -5684,7 +5928,7 @@ function lfBind(){
 function renderLiftHome(){
   const c = $('liftCard'); if(!c) return;
   const all = lfAll(), today = localDate(new Date()), wsD = weekStart(new Date()), ws = localDate(wsD), wk = lfWeekStats(ws, localDate(new Date(wsD.getTime() + 6 * DAY)));
-  const nx = lfNextSplit(), sets = Object.values(wk.parts).reduce((a, b) => a + b, 0), last = all[0];
+  const nx = lfNextSplit(), sets = Object.values(wk.parts).reduce((a, b) => a + b, 0), last = all.find(s => !lfIsSolo(s));
   const days = [...Array(7)].map((_, i) => localDate(new Date(wsD.getTime() + i * DAY)));
   c.innerHTML = `<div class="row" style="justify-content:space-between;align-items:baseline"><div class="small">💪 STRENGTH</div><span class="small">${sets} working sets this week</span></div>
     <div class="row" style="margin:8px 0;flex-wrap:nowrap">${days.map((d, i) => { const p = wk.days[d] ? [...wk.days[d]] : []; return `<div style="flex:1;text-align:center"><div class="small">${'MTWTFSS'[i]}</div><div style="font-size:14px;min-height:20px;${d === today ? 'font-weight:700' : ''}">${p.length ? p.map(x => LF_ICON[x]).join('') : d > today ? '·' : '–'}</div></div>`; }).join('')}</div>
